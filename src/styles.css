@@ -52,6 +52,24 @@ html.theming, html.theming * , html.theming *::before, html.theming *::after {
   transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, fill 0.3s ease !important;
 }
 
+/* Theme switch: the new theme is revealed in a circle growing from the toggle (see switchTheme). */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-new(root) { z-index: 2; }
+::view-transition-old(root) { z-index: 1; }
+/* While the circle grows, nothing else animates: colours and the toggle icon swap
+   instantly underneath it, so the browser only has to draw the circle. */
+::view-transition-group(root) { animation: none; }
+html.theme-switching *,
+html.theme-switching *::before,
+html.theme-switching *::after {
+  transition: none !important;
+  animation-play-state: paused !important;
+}
+
 @theme inline {
   --color-background: var(--paper);
   --color-foreground: var(--ink);
@@ -405,6 +423,8 @@ html.js .hero-foot:not(.in) { opacity: 0; transform: translateY(6px); animation:
 .section {
   padding-block: clamp(3.5rem, 9vh, 6rem);
   border-top: 1px solid var(--rule);
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
 }
 .section-head {
   display: flex;

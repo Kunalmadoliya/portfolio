@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
+import { flushSync } from 'react-dom'
 import { SocialTile } from './SocialIcon'
 import { Link, useRouterState } from '@tanstack/react-router'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { PROFILE } from '@/content'
 import { cue, isSoundOn, onSoundChange, setSound } from '@/lib/feedback'
-import { applyTheme, setThemeColor, currentTheme, followSystem, type Theme } from '@/lib/theme'
+import { setThemeColor, currentTheme, followSystem, switchTheme, type Theme } from '@/lib/theme'
 
 const SECTIONS = [
   { href: '/#work', label: 'Work' },
@@ -98,11 +99,11 @@ export function Header() {
               aria-pressed={dark}
               aria-label="Dark mode"
               title={dark ? 'Switch to light mode' : 'Switch to dark mode'}
-              onClick={() => {
+              onClick={(e) => {
                 const next: Theme = dark ? 'light' : 'dark'
-                applyTheme(next, { persist: true })
-                setTheme(next)
                 cue(next === 'dark' ? 'toggleOff' : 'toggle')
+                // flushSync so the button's icon is already updated when the reveal is captured.
+                switchTheme(next, e.currentTarget, () => flushSync(() => setTheme(next)))
               }}
             >
               <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
