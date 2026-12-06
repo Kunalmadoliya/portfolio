@@ -1,4 +1,5 @@
 import { QueryClientProvider } from '@tanstack/react-query'
+import { THEME_SCRIPT } from "@/lib/theme";
 import type { QueryClient } from '@tanstack/react-query'
 
 import {
@@ -9,6 +10,7 @@ import {
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
+import type { ErrorComponentProps } from "@tanstack/react-router";
 
 import { useEffect } from "react";
 import appCss from "../styles.css?url";
@@ -40,7 +42,7 @@ function NotFoundComponent() {
   );
 }
 
-function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
+function ErrorComponent({ error, reset }: ErrorComponentProps) {
   console.error(error);
   const router = useRouter();
 
@@ -81,7 +83,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
       { name: "theme-color", content: "#eef0ec" },
-      { name: "color-scheme", content: "light" },
+      { name: "color-scheme", content: "light dark" },
       { name: "author", content: "Kunal Madoliya" },
       { name: "creator", content: "Kunal Madoliya" },
       { name: "application-name", content: "Kunal Madoliya" },
@@ -131,7 +133,7 @@ function RootShell({ children }: { children: React.ReactNode }) {
     <html lang="en-IN" suppressHydrationWarning>
       <head>
         <script
-          dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }}
+          dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }}
         />
         <HeadContent />
       </head>

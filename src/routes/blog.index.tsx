@@ -129,7 +129,6 @@ function BlogPage() {
   const pages = Math.max(1, Math.ceil(filtered.length / PER_PAGE))
   const page = Math.min(search.page ?? 1, pages)
   const items = filtered.slice((page - 1) * PER_PAGE, page * PER_PAGE)
-  const isFirst = page === 1 && !search.q && !search.tag
   const key = `${page}|${search.q ?? ''}|${search.tag ?? ''}`
 
   const goTo = (p: number) => {
@@ -201,36 +200,50 @@ function BlogPage() {
       </p>
 
       <AnimatePresence mode="wait" initial={false}>
-        <motion.ul
+        <motion.div
           key={key}
-          className={`posts${isFirst ? ' has-feature' : ''}`}
+          className="index"
           initial="hidden"
           animate="show"
           exit="exit"
           variants={{
             hidden: {},
-            show: { transition: { staggerChildren: reduce ? 0 : 0.045 } },
+            show: { transition: { staggerChildren: reduce ? 0 : 0.04 } },
             exit: { opacity: 0, transition: { duration: 0.12 } },
           }}
         >
-          {items.map((a, i) => (
-            <motion.li
-              key={a.id}
-              className={isFirst && i === 0 ? 'post-feature' : undefined}
-              variants={{
-                hidden: reduce ? { opacity: 0 } : { opacity: 0, y: 14, filter: 'blur(4px)' },
-                show: {
-                  opacity: 1,
-                  y: 0,
-                  filter: 'blur(0px)',
-                  transition: { duration: 0.35, ease: [0.2, 0.7, 0.2, 1] },
-                },
-              }}
-            >
-              <PostCard article={a} feature={isFirst && i === 0} eager={i < 3} />
-            </motion.li>
+          {groupByMonth(items).map((g) => (
+            <section key={g.label} className="month" aria-label={g.label}>
+              <motion.h2
+                className="month-label"
+                variants={{
+                  hidden: { opacity: 0 },
+                  show: { opacity: 1, transition: { duration: 0.3 } },
+                }}
+              >
+                {g.label}
+              </motion.h2>
+              <ol className="entries">
+                {g.items.map((a) => (
+                  <motion.li
+                    key={a.id}
+                    variants={{
+                      hidden: reduce ? { opacity: 0 } : { opacity: 0, x: -10, filter: 'blur(3px)' },
+                      show: {
+                        opacity: 1,
+                        x: 0,
+                        filter: 'blur(0px)',
+                        transition: { duration: 0.32, ease: [0.2, 0.7, 0.2, 1] },
+                      },
+                    }}
+                  >
+                    <Entry article={a} />
+                  </motion.li>
+                ))}
+              </ol>
+            </section>
           ))}
-        </motion.ul>
+        </motion.div>
       </AnimatePresence>
 
       {items.length === 0 && (
@@ -315,53 +328,46 @@ function BlogPage() {
   )
 }
 
-function PostCard({
-  article: a,
-  feature,
-  eager,
-}: {
-  article: ArticleSummary
-  feature: boolean
-  eager: boolean
-}) {
+function groupByMonth(items: ArticleSummary[]) {
+  const groups: { label: string; items: ArticleSummary[] }[] = []
+  for (const a of items) {
+    const label = new Date(a.publishedAt).toLocaleDateString('en-GB', { month: 'long', year: 'numeric' })
+    const last = groups[groups.length - 1]
+    if (last && last.label === label) last.items.push(a)
+    else groups.push({ label, items: [a] })
+  }
+  return groups
+}
+
+function Entry({ article: a }: { article: ArticleSummary }) {
+  const day = new Date(a.publishedAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })
   return (
-    <Link to="/blog/$slug" params={{ slug: a.slug }} className="post" data-hover>
-      <span className="post-cover">
-        {a.cover ? (
-          <img
-            src={a.cover}
-            alt=""
-            loading={eager ? 'eager' : 'lazy'}
-            decoding="async"
-            width={1000}
-            height={420}
-          />
-        ) : (
-          <span className="post-cover-empty" aria-hidden="true">
-            {a.tags[0] ? `#${a.tags[0]}` : 'Article'}
-          </span>
-        )}
+    <Link
+      to="/blog/$slug"
+      params={{ slug: a.slug }}
+      className="entry"
+      data-hover
+      data-preview={a.cover ?? undefined}
+      data-preview-label={`${a.reactions} reactions`}
+    >
+      <span className="entry-when">
+        <time dateTime={a.publishedAt}>{day}</time>
+        <span>{a.readingMinutes} min read</span>
       </span>
-      <span className="post-body">
-        <span className="post-meta">
-          <time dateTime={a.publishedAt}>{a.date}</time>
-          <span>{a.readingMinutes} min read</span>
-        </span>
-        {feature ? (
-          <span className="post-title post-title-lg">{a.title}</span>
-        ) : (
-          <span className="post-title">{a.title}</span>
-        )}
-        <span className="post-desc">{a.description}</span>
-        <span className="post-foot">
-          <span>{a.reactions} reactions</span>
+      <span className="entry-main">
+        <span className="entry-title">{a.title}</span>
+        <span className="entry-desc">{a.description}</span>
+        <span className="entry-tags">
           {a.tags.slice(0, 3).map((t) => (
-            <span key={t} className="post-tag">
-              #{t}
-            </span>
+            <span key={t}>#{t}</span>
           ))}
         </span>
       </span>
+      {a.cover && (
+        <span className="entry-thumb" aria-hidden="true">
+          <img src={a.cover} alt="" loading="lazy" decoding="async" width={1000} height={420} />
+        </span>
+      )}
     </Link>
   )
 }
