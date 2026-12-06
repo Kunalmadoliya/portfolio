@@ -51,6 +51,10 @@ I take notes by hand. Everything I studied in 2026 is on my site, with a short p
 - **GenAI with JavaScript**, ChaiCode, 2026 ([verify](https://courses.chaicode.com/learn/certificate/10355358-270594))
 - **Full Stack Web Development Cohort**, ChaiCode, 2026 ([verify](https://courses.chaicode.com/learn/certificate/10355358-250927))
 
+## Credits
+
+- UI sounds: the "sine" kit from [SND](https://snd.dev), free for personal and commercial use.
+
 ## Say hi
 
 - Email: [madoliyakunal2005@gmail.com](mailto:madoliyakunal2005@gmail.com)

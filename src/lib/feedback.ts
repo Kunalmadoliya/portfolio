@@ -1,14 +1,46 @@
-// Subtle UI sound and haptics. Every sound is synthesized with Web Audio,
-// so there are no files to load. Audio starts only after the first user
-// gesture, as browsers require.
+// UI sounds and haptics.
+//
+// The sounds are the "sine" kit from SND (https://snd.dev), free for personal and
+// commercial use. The kit's audio is one short sprite file, self-hosted in
+// /public/sounds, and each cue plays a slice of it through Web Audio. The file is
+// fetched only after the visitor first interacts with the page, as browsers require
+// for audio, so it never slows down the first load.
 
-type Cue = 'hover' | 'press' | 'open' | 'close' | 'toggle'
+type Cue = 'hover' | 'press' | 'open' | 'close' | 'toggle' | 'toggleOff'
 
 const STORAGE_KEY = 'km-sound'
 const listeners = new Set<(on: boolean) => void>()
 
+/** Where each sound sits in the sprite, in seconds: [start, end]. */
+const SPRITE = {
+  button: [0, 0.1],
+  tap_01: [30, 30.01],
+  tap_02: [32, 32.01],
+  tap_03: [34, 34.01],
+  tap_04: [36, 36.01],
+  tap_05: [38, 38.01],
+  toggle_on: [42, 42.1],
+  toggle_off: [40, 40.1],
+  transition_up: [46, 46.101],
+  transition_down: [44, 44.1],
+} as const
+type Sound = keyof typeof SPRITE
+const TAPS: Sound[] = ['tap_01', 'tap_02', 'tap_03', 'tap_04', 'tap_05']
+
+/** How loud each cue plays, from 0 to 1. Hover stays barely audible. */
+const VOLUME: Record<Cue, number> = {
+  hover: 0.1,
+  press: 0.45,
+  toggle: 0.5,
+  toggleOff: 0.5,
+  open: 0.45,
+  close: 0.4,
+}
+
 let ctx: AudioContext | null = null
 let master: GainNode | null = null
+let sprite: AudioBuffer | null = null
+let loading: Promise<void> | null = null
 let enabled = true
 let lastHover = 0
 
@@ -38,60 +70,64 @@ function audio() {
   if (ctx) return ctx
   const AC =
     window.AudioContext ||
-    (window as unknown as { webkitAudioContext?: typeof AudioContext })
-      .webkitAudioContext
+    (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext
   if (!AC) return null
   ctx = new AC()
   master = ctx.createGain()
-  master.gain.value = 0.5
+  master.gain.value = 0.6
   master.connect(ctx.destination)
   return ctx
 }
 
-function tone(
-  freq: number,
-  endFreq: number,
-  start: number,
-  dur: number,
-  peak: number,
-  type: OscillatorType = 'sine',
-) {
-  const ac = ctx!
-  const osc = ac.createOscillator()
-  const gain = ac.createGain()
-  osc.type = type
-  osc.frequency.setValueAtTime(freq, start)
-  osc.frequency.exponentialRampToValueAtTime(endFreq, start + dur)
-  gain.gain.setValueAtTime(0.0001, start)
-  gain.gain.exponentialRampToValueAtTime(peak, start + 0.004)
-  gain.gain.exponentialRampToValueAtTime(0.0001, start + dur)
-  osc.connect(gain).connect(master!)
-  osc.start(start)
-  osc.stop(start + dur + 0.02)
+/** Ogg is smallest; Safari gets the m4a copy. */
+function spriteUrl() {
+  const probe = document.createElement('audio')
+  return probe.canPlayType('audio/ogg; codecs="vorbis"') ? '/sounds/snd-sine.ogg' : '/sounds/snd-sine.m4a'
 }
 
-function noiseTick(start: number, peak: number) {
-  const ac = ctx!
-  const len = Math.floor(ac.sampleRate * 0.012)
-  const buf = ac.createBuffer(1, len, ac.sampleRate)
-  const data = buf.getChannelData(0)
-  for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / len) ** 3
+function loadSprite(ac: AudioContext) {
+  loading ??= fetch(spriteUrl())
+    .then((r) => r.arrayBuffer())
+    .then((buf) => ac.decodeAudioData(buf))
+    .then((decoded) => {
+      sprite = decoded
+    })
+    .catch(() => {
+      // Sound is a nicety: if it fails to load, the site simply stays quiet.
+      loading = null
+    })
+  return loading
+}
+
+/**
+ * Play one slice of the sprite. `pitch` below 1 lowers it (0.6 is about a fifth
+ * down), and `lowpass` cuts the bright top end, in Hz.
+ */
+function play(sound: Sound, volume: number, { pitch = 1, lowpass = 0 } = {}) {
+  const ac = ctx
+  if (!ac || !master || !sprite) return
+  const [start, end] = SPRITE[sound]
   const src = ac.createBufferSource()
-  src.buffer = buf
-  const filter = ac.createBiquadFilter()
-  filter.type = 'bandpass'
-  filter.frequency.value = 3200
-  filter.Q.value = 1.4
+  src.buffer = sprite
   const gain = ac.createGain()
-  gain.gain.value = peak
-  src.connect(filter).connect(gain).connect(master!)
-  src.start(start)
+  gain.gain.value = volume
+  src.playbackRate.value = pitch
+  if (lowpass) {
+    const filter = ac.createBiquadFilter()
+    filter.type = 'lowpass'
+    filter.frequency.value = lowpass
+    filter.Q.value = 0.7
+    src.connect(filter).connect(gain).connect(master)
+  } else {
+    src.connect(gain).connect(master)
+  }
+  src.start(ac.currentTime, start, end - start)
 }
 
-function vibrate(pattern: number | number[]) {
+function vibrate(ms: number) {
   if (typeof navigator !== 'undefined' && 'vibrate' in navigator) {
     try {
-      navigator.vibrate(pattern)
+      navigator.vibrate(ms)
     } catch {
       /* unsupported */
     }
@@ -101,38 +137,43 @@ function vibrate(pattern: number | number[]) {
 export function cue(kind: Cue) {
   if (typeof window === 'undefined') return
 
-  if (kind === 'press' || kind === 'toggle') vibrate(8)
-  if (kind === 'open') vibrate([6, 30, 10])
-  if (kind === 'close') vibrate(6)
+  if (kind === 'press' || kind === 'toggle' || kind === 'toggleOff') vibrate(4)
+  if (kind === 'open') vibrate(5)
+  if (kind === 'close') vibrate(3)
 
   if (!enabled) return
   const ac = audio()
-  if (!ac || !master) return
+  if (!ac) return
   if (ac.state === 'suspended') void ac.resume()
-  const t = ac.currentTime + 0.005
+  if (!sprite) {
+    // The first interaction starts the download; this one cue stays silent.
+    void loadSprite(ac)
+    return
+  }
 
   switch (kind) {
     case 'hover': {
       const now = performance.now()
-      if (now - lastHover < 60) return
+      if (now - lastHover < 120) return
       lastHover = now
-      noiseTick(t, 0.05)
+      // Lower and darker than the kit's tap, so hover is a soft, bassy thud.
+      play(TAPS[Math.floor(Math.random() * TAPS.length)], VOLUME.hover, { pitch: 0.6, lowpass: 900 })
       break
     }
     case 'press':
-      tone(1800, 1100, t, 0.045, 0.06)
+      play('button', VOLUME.press)
       break
     case 'toggle':
-      tone(900, 900, t, 0.05, 0.05, 'triangle')
-      tone(1350, 1350, t + 0.05, 0.06, 0.05, 'triangle')
+      play('toggle_on', VOLUME.toggle)
+      break
+    case 'toggleOff':
+      play('toggle_off', VOLUME.toggleOff)
       break
     case 'open':
-      tone(660, 660, t, 0.07, 0.05, 'triangle')
-      tone(990, 990, t + 0.06, 0.09, 0.045, 'triangle')
+      play('transition_up', VOLUME.open)
       break
     case 'close':
-      tone(990, 990, t, 0.06, 0.04, 'triangle')
-      tone(660, 660, t + 0.05, 0.08, 0.035, 'triangle')
+      play('transition_down', VOLUME.close)
       break
   }
 }
@@ -141,6 +182,19 @@ export function cue(kind: Cue) {
 // anything marked data-hover ticks under a fine pointer.
 export function attachGlobalFeedback() {
   const fine = window.matchMedia('(pointer: fine)').matches
+
+  // Start fetching the sprite on the first real interaction, so the very first
+  // click already has its sound.
+  const warm = () => {
+    if (!enabled) return
+    const ac = audio()
+    if (ac) {
+      if (ac.state === 'suspended') void ac.resume()
+      void loadSprite(ac)
+    }
+  }
+  window.addEventListener('pointerdown', warm, { once: true, capture: true })
+  window.addEventListener('keydown', warm, { once: true, capture: true })
 
   const onClick = (e: MouseEvent) => {
     const el = (e.target as HTMLElement).closest<HTMLElement>('a, button')
@@ -159,6 +213,8 @@ export function attachGlobalFeedback() {
   document.addEventListener('click', onClick)
   document.addEventListener('pointerover', onOver)
   return () => {
+    window.removeEventListener('pointerdown', warm, { capture: true })
+    window.removeEventListener('keydown', warm, { capture: true })
     document.removeEventListener('click', onClick)
     document.removeEventListener('pointerover', onOver)
   }

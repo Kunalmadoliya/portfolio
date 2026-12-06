@@ -102,7 +102,7 @@ export function Header() {
                 const next: Theme = dark ? 'light' : 'dark'
                 applyTheme(next, { persist: true })
                 setTheme(next)
-                cue('toggle')
+                cue(next === 'dark' ? 'toggleOff' : 'toggle')
               }}
             >
               <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
