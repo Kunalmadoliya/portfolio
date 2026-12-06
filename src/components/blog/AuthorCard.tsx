@@ -1,4 +1,5 @@
 import { Link } from '@tanstack/react-router'
+import { SocialTile } from '@/components/site/SocialIcon'
 import { MANUAL_STATS, PROFILE } from '@/content'
 import type { Stats } from '@/lib/data'
 
@@ -42,16 +43,20 @@ export function AuthorCard({ stats, compact = false }: { stats?: Stats; compact?
           </ul>
         )}
         <div className="author-links">
-          <a href={PROFILE.devto} target="_blank" rel="noopener noreferrer me" itemProp="sameAs" data-hover>
+          <a href={PROFILE.devto} target="_blank" rel="noopener noreferrer me" itemProp="sameAs" data-hover className="with-icon">
+            <SocialTile name="devto" size={20} />
             dev.to
           </a>
-          <a href={PROFILE.x} target="_blank" rel="noopener noreferrer me" itemProp="sameAs" data-hover>
+          <a href={PROFILE.x} target="_blank" rel="noopener noreferrer me" itemProp="sameAs" data-hover className="with-icon">
+            <SocialTile name="x" size={20} />
             X
           </a>
-          <a href={PROFILE.github} target="_blank" rel="noopener noreferrer me" itemProp="sameAs" data-hover>
+          <a href={PROFILE.github} target="_blank" rel="noopener noreferrer me" itemProp="sameAs" data-hover className="with-icon">
+            <SocialTile name="github" size={20} />
             GitHub
           </a>
-          <a href={PROFILE.linkedin} target="_blank" rel="noopener noreferrer me" itemProp="sameAs" data-hover>
+          <a href={PROFILE.linkedin} target="_blank" rel="noopener noreferrer me" itemProp="sameAs" data-hover className="with-icon">
+            <SocialTile name="linkedin" size={20} />
             LinkedIn
           </a>
         </div>

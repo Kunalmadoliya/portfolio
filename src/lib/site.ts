@@ -1,4 +1,4 @@
-import { CLIENT_WORK, EXPERIENCE, PROFILE, PROJECTS, CERTIFICATES } from '@/content'
+import { CLIENT_WORK, EXPERIENCE, MANUAL_STATS, PROFILE, PROJECTS, CERTIFICATES } from '@/content'
 
 export const SITE_URL = 'https://www.kunalmadoliya.me'
 export const SITE_NAME = 'Kunal Madoliya'
@@ -81,6 +81,15 @@ export function ldScript(data: unknown) {
 
 export const PERSON_ID = `${SITE_URL}/#person`
 
+function followers(count: number, name: string, url: string) {
+  return {
+    '@type': 'InteractionCounter',
+    interactionType: 'https://schema.org/FollowAction',
+    userInteractionCount: count,
+    interactionService: { '@type': 'WebSite', name, url },
+  }
+}
+
 export function personSchema() {
   const nimit = EXPERIENCE[0]
   return {
@@ -101,7 +110,25 @@ export function personSchema() {
     alumniOf: {
       '@type': 'CollegeOrUniversity',
       name: 'Dr. Akhilesh Das Gupta Institute of Professional Studies',
+      parentOrganization: { '@type': 'CollegeOrUniversity', name: 'Guru Gobind Singh Indraprastha University' },
     },
+    // Follower counts, as Google's ProfilePage markup expects them.
+    interactionStatistic: [
+      ...(MANUAL_STATS.linkedinFollowers
+        ? [followers(MANUAL_STATS.linkedinFollowers, 'LinkedIn', PROFILE.linkedin)]
+        : []),
+      ...(MANUAL_STATS.xFollowers ? [followers(MANUAL_STATS.xFollowers, 'X', PROFILE.x)] : []),
+    ],
+    ...(MANUAL_STATS.xFollowing
+      ? {
+          agentInteractionStatistic: {
+            '@type': 'InteractionCounter',
+            interactionType: 'https://schema.org/FollowAction',
+            userInteractionCount: MANUAL_STATS.xFollowing,
+            interactionService: { '@type': 'WebSite', name: 'X', url: 'https://x.com' },
+          },
+        }
+      : {}),
     hasCredential: [
     ...CERTIFICATES.map((c) => ({
         '@type': 'EducationalOccupationalCredential',

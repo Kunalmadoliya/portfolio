@@ -1,4 +1,5 @@
 import { Link } from '@tanstack/react-router'
+import { SocialTile } from './SocialIcon'
 import { PROFILE } from '@/content'
 import type { ArticleSummary } from '@/lib/data'
 
@@ -54,13 +55,17 @@ export function Writing({ articles }: { articles: ArticleSummary[] }) {
 
         <aside className="elsewhere" aria-label="Elsewhere">
           <a className="channel" href={PROFILE.x} target="_blank" rel="noopener noreferrer me" data-hover>
-            <span className="channel-name">X</span>
+            <span className="channel-name with-icon">
+              <SocialTile name="x" size={24} />X
+            </span>
             <span className="channel-handle">{PROFILE.xHandle}</span>
             <span className="channel-note">Short posts about what I’m building.</span>
             <span className="channel-cta">Follow on X</span>
           </a>
           <a className="channel" href={PROFILE.devto} target="_blank" rel="noopener noreferrer me" data-hover>
-            <span className="channel-name">dev.to</span>
+            <span className="channel-name with-icon">
+              <SocialTile name="devto" size={24} />dev.to
+            </span>
             <span className="channel-handle">@{PROFILE.devtoUser}</span>
             <span className="channel-note">Where my articles are first published.</span>
             <span className="channel-cta">Follow on dev.to</span>

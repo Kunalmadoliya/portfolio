@@ -1,12 +1,13 @@
 import { useState } from 'react'
+import { SocialTile, type Social } from './SocialIcon'
 import { PROFILE } from '@/content'
 import { cue } from '@/lib/feedback'
 
-const LINKS = [
-  { label: 'GitHub', href: PROFILE.github },
-  { label: 'LinkedIn', href: PROFILE.linkedin },
-  { label: 'X', href: PROFILE.x },
-  { label: 'dev.to', href: PROFILE.devto },
+const LINKS: { label: string; href: string; icon: Social }[] = [
+  { label: 'GitHub', href: PROFILE.github, icon: 'github' },
+  { label: 'LinkedIn', href: PROFILE.linkedin, icon: 'linkedin' },
+  { label: 'X', href: PROFILE.x, icon: 'x' },
+  { label: 'dev.to', href: PROFILE.devto, icon: 'devto' },
 ]
 
 export function Contact() {
@@ -46,7 +47,8 @@ export function Contact() {
       <ul className="links">
         {LINKS.map((l) => (
           <li key={l.label}>
-            <a href={l.href} target="_blank" rel="noopener noreferrer" data-hover>
+            <a href={l.href} target="_blank" rel="noopener noreferrer" data-hover className="with-icon">
+              <SocialTile name={l.icon} size={22} />
               {l.label}
             </a>
           </li>

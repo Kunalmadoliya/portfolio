@@ -15,40 +15,12 @@ export function ClientWork() {
       <ol className="cases">
         {CLIENT_WORK.map((c) => (
           <li key={c.name} className="case">
-            <figure className="case-shot">
-              {c.preview && c.href ? (
-                <a
-                  className="browser"
-                  href={c.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  tabIndex={-1}
-                  data-cue="none"
-                >
-                  <span className="browser-bar" aria-hidden="true">
-                    <i />
-                    <i />
-                    <i />
-                    <span className="browser-url">{domain(c.href)}</span>
-                  </span>
-                  <img
-                    src={c.preview}
-                    alt={`Screenshot of ${domain(c.href)}`}
-                    loading="lazy"
-                    decoding="async"
-                    width={800}
-                    height={500}
-                  />
-                </a>
-              ) : null}
-              {c.shotNote && <figcaption>{c.shotNote}</figcaption>}
-            </figure>
+            <p className="case-meta">
+              <span className="case-role">{c.role}</span>
+              <span>{c.when}</span>
+            </p>
 
             <div className="case-body">
-              <p className="case-meta">
-                <span className="case-role">{c.role}</span>
-                <span>{c.when}</span>
-              </p>
               <h3 className="case-name">{c.name}</h3>
               <p className="case-what">{c.what}</p>
               <ul className="case-points">
@@ -57,11 +29,31 @@ export function ClientWork() {
                 ))}
               </ul>
               {c.href && (
-                <a className="btn" href={c.href} target="_blank" rel="noopener noreferrer" data-hover>
-                  {c.hrefLabel}
+                <a className="case-link" href={c.href} target="_blank" rel="noopener noreferrer" data-hover>
+                  {domain(c.href)}
                 </a>
               )}
             </div>
+
+            {c.preview && c.href && (
+              <a
+                className="browser case-shot"
+                href={c.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                tabIndex={-1}
+                aria-hidden="true"
+                data-cue="none"
+              >
+                <span className="browser-bar">
+                  <i />
+                  <i />
+                  <i />
+                  <span className="browser-url">{domain(c.href)}</span>
+                </span>
+                <img src={c.preview} alt="" loading="lazy" decoding="async" width={800} height={500} />
+              </a>
+            )}
           </li>
         ))}
       </ol>

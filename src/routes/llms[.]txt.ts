@@ -1,6 +1,6 @@
 import { NOTE_TOPICS } from '@/notes'
 import { createFileRoute } from '@tanstack/react-router'
-import { CLIENT_WORK, EXPERIENCE, PROFILE, PROJECTS, CERTIFICATES } from '@/content'
+import { CLIENT_WORK, EXPERIENCE, MANUAL_STATS, PROFILE, PROJECTS, CERTIFICATES } from '@/content'
 import { loadArticles } from '@/lib/data'
 import { SITE_URL } from '@/lib/site'
 
@@ -19,8 +19,8 @@ export const Route = createFileRoute('/llms.txt')({
           `- Website: ${SITE_URL}`,
           `- Resume (PDF): ${SITE_URL}${PROFILE.cv}`,
           `- GitHub: ${PROFILE.github}`,
-          `- LinkedIn: ${PROFILE.linkedin}`,
-          `- X: ${PROFILE.x}`,
+          `- LinkedIn: ${PROFILE.linkedin}${MANUAL_STATS.linkedinFollowers ? ` (${MANUAL_STATS.linkedinFollowers} followers)` : ''}`,
+          `- X: ${PROFILE.x}${MANUAL_STATS.xFollowers ? ` (${MANUAL_STATS.xFollowers} followers)` : ''}`,
           `- dev.to: ${PROFILE.devto}`,
           ``,
           `## AI projects`,

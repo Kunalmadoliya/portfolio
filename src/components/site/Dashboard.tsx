@@ -1,9 +1,20 @@
 import { useEffect, useRef, useState } from 'react'
-import { useInView, useReducedMotion } from 'framer-motion'
+import { motion, useInView, useReducedMotion } from 'framer-motion'
 import { MANUAL_STATS, PROFILE } from '@/content'
 import type { Stats } from '@/lib/data'
+import { SocialTile, type Social } from './SocialIcon'
 
-type Metric = { label: string; value: number | string }
+type Figure = { value: number | string; label: string }
+
+type Platform = {
+  icon: Social
+  name: string
+  handle: string
+  href: string
+  cta: string
+  live: boolean
+  figures: Figure[]
+}
 
 function CountUp({ value }: { value: number | string }) {
   const ref = useRef<HTMLSpanElement>(null)
@@ -18,8 +29,7 @@ function CountUp({ value }: { value: number | string }) {
     let raf = 0
     const tick = (now: number) => {
       const t = Math.min(1, (now - start) / dur)
-      const eased = 1 - (1 - t) ** 3
-      setShown(Math.round(value * eased))
+      setShown(Math.round(value * (1 - (1 - t) ** 3)))
       if (t < 1) raf = requestAnimationFrame(tick)
     }
     raf = requestAnimationFrame(tick)
@@ -27,132 +37,125 @@ function CountUp({ value }: { value: number | string }) {
   }, [inView, reduce, value])
 
   return (
-    <span ref={ref} className="metric-value">
+    <span ref={ref} className="fig-value">
       {typeof shown === 'number' ? shown.toLocaleString('en-IN') : shown}
     </span>
   )
 }
 
-function Panel({
-  name,
-  handle,
-  href,
-  cta,
-  live,
-  metrics,
-  note,
-}: {
-  name: string
-  handle: string
-  href: string
-  cta: string
-  live: boolean
-  metrics: Metric[]
-  note?: string
-}) {
-  return (
-    <div className="panel">
-      <div className="panel-top">
-        <h3 className="panel-name">{name}</h3>
-        {live && (
-          <span className="live-badge" title="Fetched live from the public API">
-            <i aria-hidden="true" /> Live
-          </span>
-        )}
-      </div>
-      <p className="panel-handle">{handle}</p>
-      {metrics.length > 0 ? (
-        <dl className="metrics">
-          {metrics.map((m) => (
-            <div key={m.label} className="metric">
-              <dt>{m.label}</dt>
-              <dd>
-                <CountUp value={m.value} />
-              </dd>
-            </div>
-          ))}
-        </dl>
-      ) : (
-        note && <p className="panel-note">{note}</p>
-      )}
-      <a className="panel-cta" href={href} target="_blank" rel="noopener noreferrer me" data-hover>
-        {cta}
-      </a>
-    </div>
-  )
+function figures(...items: Array<Figure | false | null | undefined | 0 | ''>): Figure[] {
+  return items.filter((f): f is Figure => !!f && f.value !== null && f.value !== undefined)
 }
 
 export function Dashboard({ stats }: { stats: Stats }) {
   const gh = stats.github
   const dv = stats.devto
+  const reduce = useReducedMotion()
 
-  const xMetrics: Metric[] = []
-  if (MANUAL_STATS.xFollowers) xMetrics.push({ label: 'Followers', value: MANUAL_STATS.xFollowers })
-  if (MANUAL_STATS.xFollowing) xMetrics.push({ label: 'Following', value: MANUAL_STATS.xFollowing })
-
-  const liMetrics: Metric[] = []
-  if (MANUAL_STATS.linkedinFollowers)
-    liMetrics.push({ label: 'Followers', value: MANUAL_STATS.linkedinFollowers })
-
-  const devMetrics: Metric[] = []
-  if (MANUAL_STATS.blogViews) devMetrics.push({ label: 'Article views', value: MANUAL_STATS.blogViews })
-  if (dv) {
-    devMetrics.push({ label: 'Articles', value: dv.articles })
-    devMetrics.push({ label: 'Reactions', value: dv.reactions })
-  }
+  const platforms: Platform[] = [
+    {
+      icon: 'linkedin',
+      name: 'LinkedIn',
+      handle: 'Kunal Madoliya',
+      href: PROFILE.linkedin,
+      cta: 'Connect on LinkedIn',
+      live: false,
+      figures: figures(
+        MANUAL_STATS.linkedinFollowers != null && { value: MANUAL_STATS.linkedinFollowers, label: 'Followers' },
+        MANUAL_STATS.linkedinConnections != null && { value: MANUAL_STATS.linkedinConnections, label: 'Connections' },
+      ),
+    },
+    {
+      icon: 'x',
+      name: 'X',
+      handle: PROFILE.xHandle,
+      href: PROFILE.x,
+      cta: 'Follow on X',
+      live: false,
+      figures: figures(
+        MANUAL_STATS.xFollowers != null && { value: MANUAL_STATS.xFollowers, label: 'Followers' },
+        MANUAL_STATS.xFollowing != null && { value: MANUAL_STATS.xFollowing, label: 'Following' },
+      ),
+    },
+    {
+      icon: 'github',
+      name: 'GitHub',
+      handle: `@${PROFILE.githubUser}`,
+      href: PROFILE.github,
+      cta: 'Follow on GitHub',
+      live: !!gh,
+      figures: figures(
+        gh && { value: gh.followers, label: 'Followers' },
+        gh && { value: gh.repos, label: 'Public repos' },
+      ),
+    },
+    {
+      icon: 'devto',
+      name: 'dev.to',
+      handle: `@${PROFILE.devtoUser}`,
+      href: PROFILE.devto,
+      cta: 'Read on dev.to',
+      live: !!dv,
+      figures: figures(
+        dv && { value: dv.articles, label: 'Articles' },
+        !!MANUAL_STATS.blogViews && { value: MANUAL_STATS.blogViews, label: 'Article views' },
+      ),
+    },
+  ]
 
   return (
     <section id="dashboard" className="section wrap" aria-labelledby="dash-title">
       <div className="section-head">
         <h2 id="dash-title">Dashboard</h2>
-        <p className="section-note">Where I build and write, in numbers. GitHub and dev.to update live.</p>
+        <p className="section-note">
+          Where I share my work, and how many people follow along.
+          <span className="live-badge">
+            <i aria-hidden="true" /> GitHub and dev.to update live
+          </span>
+        </p>
       </div>
 
-      <div className="dash">
-        <Panel
-          name="GitHub"
-          handle={`@${PROFILE.githubUser}`}
-          href={PROFILE.github}
-          cta="Follow on GitHub"
-          live={!!gh}
-          metrics={
-            gh
-              ? [
-                  { label: 'Followers', value: gh.followers },
-                  { label: 'Following', value: gh.following },
-                  { label: 'Public repos', value: gh.repos },
-                ]
-              : []
-          }
-          note="Open source projects and experiments."
-        />
-        <Panel
-          name="dev.to"
-          handle={`@${PROFILE.devtoUser}`}
-          href={PROFILE.devto}
-          cta="Follow on dev.to"
-          live={!!dv}
-          metrics={devMetrics}
-        />
-        <Panel
-          name="X"
-          handle={PROFILE.xHandle}
-          href={PROFILE.x}
-          cta="Follow on X"
-          live={false}
-          metrics={xMetrics}
-          note="Short posts about what I’m building."
-        />
-        <Panel
-          name="LinkedIn"
-          handle="Kunal Madoliya"
-          href={PROFILE.linkedin}
-          cta="Connect on LinkedIn"
-          live={false}
-          metrics={liMetrics}
-          note="Work updates and longer posts."
-        />
-      </div>
+      <motion.ul
+        className="platforms"
+        initial={reduce ? false : 'hidden'}
+        whileInView="shown"
+        viewport={{ once: true, margin: '-60px' }}
+        variants={{ shown: { transition: { staggerChildren: 0.09 } } }}
+      >
+        {platforms.map((p) => (
+          <motion.li
+            key={p.name}
+            className={`platform platform-${p.icon}`}
+            variants={{
+              hidden: { opacity: 0, y: 18 },
+              shown: { opacity: 1, y: 0, transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] } },
+            }}
+          >
+            <span className="platform-tile">
+              <SocialTile name={p.icon} size={44} />
+            </span>
+            <div className="platform-id">
+              <h3 className="platform-name">{p.name}</h3>
+              <p className="platform-handle">{p.handle}</p>
+            </div>
+
+            <dl className="figures">
+              {p.figures.map((f) => (
+                <div key={f.label} className="figure">
+                  <dt>{f.label}</dt>
+                  <dd>
+                    <CountUp value={f.value} />
+                  </dd>
+                </div>
+              ))}
+            </dl>
+
+            <a className="platform-cta" href={p.href} target="_blank" rel="noopener noreferrer me" data-hover>
+              {p.cta}
+            </a>
+          </motion.li>
+        ))}
+      </motion.ul>
 
       <div className="activity">
         <div className="activity-head">

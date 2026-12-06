@@ -13,11 +13,13 @@ export const PROFILE = {
 }
 
 // Numbers that can't be fetched from a public API. Set a value to null to hide it.
+// Numbers the public APIs don't give us. Update them by hand now and then.
 export const MANUAL_STATS = {
   blogViews: '2k+',
-  xFollowers: null as string | null,
-  xFollowing: null as string | null,
-  linkedinFollowers: null as string | null,
+  xFollowers: 266 as number | null,
+  xFollowing: 70 as number | null,
+  linkedinFollowers: 442 as number | null,
+  linkedinConnections: 410 as number | null,
 }
 
 export type Stage = { name: string; detail: string }
@@ -240,8 +242,8 @@ export const CLIENT_WORK: ClientWork[] = [
     when: 'Nov 2026 – Jan 2027',
     what: 'Custom web apps for businesses whose work doesn’t fit off-the-shelf software.',
     points: [
-      'Nimit is an Authorized Zoho Partner that builds CRM, ERP and automation tools for businesses.',
-      'I work on the whole app: the screens people use, the server and the database. The apps are for private clients, so they aren’t public.',
+      'Nimit is an Authorized Zoho Partner that builds CRM, ERP and automation tools.',
+      'I work on the whole app: the screens, the server and the database. The apps are private, so I can’t link them.',
     ],
     href: 'https://nimittech.com',
     hrefLabel: 'Visit nimittech.com',

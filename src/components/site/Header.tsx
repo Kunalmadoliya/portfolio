@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { SocialTile } from './SocialIcon'
 import { Link, useRouterState } from '@tanstack/react-router'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { PROFILE } from '@/content'
@@ -204,13 +205,16 @@ export function Header() {
               <a href={PROFILE.cv} target="_blank" rel="noopener noreferrer">
                 Resume
               </a>
-              <a href={PROFILE.github} target="_blank" rel="noopener noreferrer">
+              <a href={PROFILE.github} target="_blank" rel="noopener noreferrer" className="with-icon">
+                <SocialTile name="github" size={22} />
                 GitHub
               </a>
-              <a href={PROFILE.linkedin} target="_blank" rel="noopener noreferrer">
+              <a href={PROFILE.linkedin} target="_blank" rel="noopener noreferrer" className="with-icon">
+                <SocialTile name="linkedin" size={22} />
                 LinkedIn
               </a>
-              <a href={PROFILE.x} target="_blank" rel="noopener noreferrer">
+              <a href={PROFILE.x} target="_blank" rel="noopener noreferrer" className="with-icon">
+                <SocialTile name="x" size={22} />
                 X
               </a>
             </div>
