@@ -1,6 +1,8 @@
 import { Link, createFileRoute, notFound } from '@tanstack/react-router'
 import { motion, useReducedMotion, useScroll, useSpring } from 'framer-motion'
+import { useRef } from 'react'
 import { AuthorCard } from '@/components/blog/AuthorCard'
+import { Highlighter } from '@/components/blog/Highlighter'
 import { getArticle } from '@/lib/data'
 import { notesForTags } from '@/notes'
 import { ShareLinks } from '@/components/site/ShareLinks'
@@ -96,6 +98,7 @@ function ArticlePage() {
   const reduce = useReducedMotion()
   const { scrollYProgress } = useScroll()
   const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 30 })
+  const proseRef = useRef<HTMLDivElement>(null)
 
   return (
     <main id="main" className="blog wrap">
@@ -143,7 +146,7 @@ function ArticlePage() {
           <img className="post-hero" src={a.cover} alt="" width={1000} height={420} fetchPriority="high" />
         )}
 
-        <div className="prose" dangerouslySetInnerHTML={{ __html: a.html }} />
+        <div className="prose" ref={proseRef} dangerouslySetInnerHTML={{ __html: a.html }} />
 
         {notesForTags(a.tags).length > 0 && (
           <aside className="post-notes" aria-label="Related notes">
@@ -173,6 +176,8 @@ function ArticlePage() {
           </a>
         </footer>
       </article>
+
+      <Highlighter key={a.slug} slug={a.slug} title={a.title} url={`${SITE_URL}/blog/${a.slug}`} proseRef={proseRef} />
 
       {more.length > 0 && (
         <section className="more-posts" aria-labelledby="more-title">

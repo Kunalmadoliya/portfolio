@@ -1,5 +1,6 @@
 import { createServerFn } from '@tanstack/react-start'
 import { PROFILE } from '@/content'
+import { cleanDevtoHtml } from '@/lib/devtoEmbeds'
 
 // All third-party data is fetched on the server, cached in memory, and
 // rendered into the HTML, so search engines and AI crawlers see it.
@@ -116,7 +117,7 @@ export function loadArticle(slug: string) {
     )
     return {
       ...toSummary(a),
-      html: a.body_html ?? '',
+      html: cleanDevtoHtml(a.body_html ?? ''),
       canonical: a.canonical_url,
     } satisfies Article
   })
