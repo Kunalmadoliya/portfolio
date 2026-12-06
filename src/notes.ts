@@ -4,8 +4,6 @@ const DRIVE = 'https://drive.google.com/drive/folders/'
 
 export const NOTES_FOLDER = `${DRIVE}1NOdZ6jQmTP1m5MuWSEmDdpmSECsoDv6C`
 
-export type NoteGroup = { title: string; points: string[] }
-
 export type NoteTopic = {
   slug: string
   name: string
@@ -14,7 +12,8 @@ export type NoteTopic = {
   started: string
   size: string
   summary: string
-  groups: NoteGroup[]
+  /** Short index of what the notes cover */
+  covered: string[]
   href: string
 }
 
@@ -25,45 +24,21 @@ export const NOTE_TOPICS: NoteTopic[] = [
     when: 'Oct – Dec 2026',
     started: '2026-10',
     size: '28 pages',
-    summary:
-      'How language models actually work, how to talk to them, how to keep them safe, and how to make them answer from your own documents.',
-    groups: [
-      {
-        title: 'How a model thinks',
-        points: [
-          'A model reads text as tokens and predicts the next one, over and over',
-          'Embeddings turn words into numbers that carry meaning',
-          'Positional encoding is why “Kunal eats banana” and “banana eats Kunal” mean different things',
-          'The context window is a hard limit, and stuffing it too full makes answers worse',
-        ],
-      },
-      {
-        title: 'Prompting',
-        points: [
-          'Zero-shot, few-shot, chain of thought and role-play prompts, and when each helps',
-          'Self-consistency: ask several times and keep the answer that agrees most',
-          'Structured output, so the reply comes back in a shape code can use',
-        ],
-      },
-      {
-        title: 'Answering from your own documents (RAG)',
-        points: [
-          'Indexing: split documents into chunks, embed them, store them in a vector database',
-          'Fixing vague questions: step-back prompts, sub-questions, rewriting, and HyDE',
-          'Query routing to the right source, then reciprocal rank fusion and reranking',
-          'Corrective RAG, which checks an answer and fetches again when it is weak',
-          'Vectorless RAG and the LLM wiki idea, for when chunking loses the context',
-        ],
-      },
-      {
-        title: 'Agents and safety',
-        points: [
-          'Why agents need memory: short-term, long-term, facts and episodes',
-          'MCP, a standard way to give a model tools like files, GitHub and email',
-          'Prompt injection and jailbreaks, and how input and output guardrails stop them',
-          'Letting each user call only the tools they are allowed to',
-        ],
-      },
+    summary: 'How language models work, and how to make them answer from your own documents.',
+    covered: [
+      'Tokens and embeddings',
+      'Context windows',
+      'Prompting styles',
+      'Structured output',
+      'RAG pipeline',
+      'Query rewriting and HyDE',
+      'Reranking',
+      'Corrective RAG',
+      'Vectorless RAG',
+      'Agent memory',
+      'MCP',
+      'Prompt injection',
+      'Guardrails',
     ],
     href: `${DRIVE}1PqP_o7d7tpMYWeoNCm7rjRHlMIs0pY5K`,
   },
@@ -73,43 +48,20 @@ export const NOTE_TOPICS: NoteTopic[] = [
     when: 'Nov 2026',
     started: '2026-11',
     size: '38 pages',
-    summary:
-      'What happens to an app as it grows from a hundred users to millions, and the trade-off behind every fix.',
-    groups: [
-      {
-        title: 'Measuring a system',
-        points: [
-          'Latency, throughput and bandwidth, and why you judge by p95 and p99, never the average',
-          'Estimating load on the back of a page, worked through for a WhatsApp-sized app',
-          'Read-heavy versus write-heavy apps, and why that choice drives the design',
-        ],
-      },
-      {
-        title: 'Growing step by step',
-        points: [
-          'Splitting the app into layers, then scaling up, then scaling out',
-          'Load balancers: round robin, weighted, and least-loaded',
-          'Stateless servers with tokens, so any server can answer any request',
-          'Replicas for reads, object storage for files, queues for slow jobs',
-        ],
-      },
-      {
-        title: 'Caching, and its five new problems',
-        points: [
-          'Cache-aside, read-through, write-through and write-back',
-          'Eviction: LRU, LFU, FIFO and TTL',
-          'Race conditions, thundering herds, cache penetration, hot keys and avalanches',
-          'Keeping the cache and database in sync: update the database, then delete the key',
-        ],
-      },
-      {
-        title: 'Databases at scale',
-        points: [
-          'Indexes, and what they cost on every write',
-          'Sharding by hash, range, directory or region, and how requests find the right shard',
-          'SQL or NoSQL, ACID or BASE, and when each one fits',
-        ],
-      },
+    summary: 'What changes as an app grows from a hundred users to millions.',
+    covered: [
+      'Latency and throughput',
+      'Estimating load',
+      'Scaling up and out',
+      'Load balancers',
+      'Stateless servers',
+      'Caching',
+      'Cache problems',
+      'Replication',
+      'Queues',
+      'Sharding',
+      'Indexes',
+      'SQL vs NoSQL',
     ],
     href: `${DRIVE}17VvXu0ofP3a8cMyJ5e6G07UMUyJAIr06`,
   },
@@ -119,71 +71,37 @@ export const NOTE_TOPICS: NoteTopic[] = [
     when: 'Oct 2026',
     started: '2026-10',
     size: '13 pages',
-    summary: 'Packaging an app once so it runs the same on my laptop, a teammate’s laptop and a server.',
-    groups: [
-      {
-        title: 'What I covered',
-        points: [
-          'Containers versus virtual machines, and what a hypervisor does',
-          'Images are the blueprint, containers are the running copy',
-          'What happens between typing “docker run” and the app starting',
-          'Writing a Dockerfile line by line, and why package files are copied first',
-          'Port mapping, and the five network types from bridge to macvlan',
-          'Docker Compose to run several services with one command',
-        ],
-      },
-    ],
+    summary: 'Packaging an app so it runs the same everywhere.',
+    covered: ['Containers vs VMs', 'Images', 'Commands', 'Dockerfile', 'Port mapping', 'Networks', 'Docker Compose'],
     href: `${DRIVE}1Rh7v4FFJvkFm6p0zbwzjmVkgb2-8O30q`,
   },
   {
     slug: 'javascript',
-    name: 'JavaScript, under the hood',
+    name: 'JavaScript',
     when: 'Sep – Oct 2026',
     started: '2026-09',
     size: '40 pages',
-    summary: 'Not the syntax, but what the engine does with my code and why it sometimes surprises me.',
-    groups: [
-      {
-        title: 'How code runs',
-        points: [
-          'Parsing, the syntax tree, execution contexts and the call stack',
-          'Hoisting, and the temporal dead zone for let and const',
-          'Why sync code runs first, then promises, then timers',
-        ],
-      },
-      {
-        title: 'The tricky parts',
-        points: [
-          'Closures, and pure versus impure functions',
-          '“this”, arrow functions, and call, bind and apply',
-          'Prototypes, classes, the new keyword and factory functions',
-          'Shallow and deep copies, Symbols, and null versus undefined',
-          'From callback hell to promises, promise helpers and error handling',
-        ],
-      },
+    summary: 'What the engine actually does with my code.',
+    covered: [
+      'Execution context',
+      'Call stack',
+      'Hoisting',
+      'Closures',
+      'this, call, bind, apply',
+      'Prototypes and classes',
+      'Promises',
+      'Event loop',
     ],
     href: `${DRIVE}1gAfvdAnxBKcMSaYpqm4pVBET8X5aHYoB`,
   },
   {
     slug: 'html',
-    name: 'HTML, properly',
+    name: 'HTML',
     when: 'Sep 2026',
     started: '2026-09',
     size: '36 pages',
-    summary: 'The questions interviewers ask about HTML, answered in my own words.',
-    groups: [
-      {
-        title: 'What I covered',
-        points: [
-          'Semantic tags, and why they matter for screen readers and search engines',
-          'Accessibility: ARIA labels, tabindex, and em versus i',
-          'SEO: alt text, hreflang, rel="alternate" and lazy loading',
-          'Forms, encoding types, and GET versus POST',
-          'Scripts: defer versus async, noscript, template and canvas',
-          'Data attributes, local and session storage, URL encoding and entities',
-        ],
-      },
-    ],
+    summary: 'Common interview questions, answered in my own words.',
+    covered: ['Semantic tags', 'Accessibility', 'SEO', 'Forms', 'Defer vs async', 'Web storage'],
     href: `${DRIVE}1-DlK6gywaDxXv7qBrl9pDjCHgbBYgFr5`,
   },
   {
@@ -192,21 +110,8 @@ export const NOTE_TOPICS: NoteTopic[] = [
     when: 'Aug – Sep 2026',
     started: '2026-08',
     size: '15 chapters',
-    summary: 'Databases from the first table to keeping data safe and queries fast.',
-    groups: [
-      {
-        title: 'Chapters',
-        points: [
-          'Tables, data types and constraints',
-          'Foreign keys and what happens on delete or update',
-          'Clauses, comparison operators and functions',
-          'Transactions, users and permissions',
-          'Backups and restoring them',
-          'Normalisation, denormalisation, indexes and views',
-          'Making slow queries fast',
-        ],
-      },
-    ],
+    summary: 'From the first table to fast queries.',
+    covered: ['Tables and constraints', 'Clauses and functions', 'Transactions', 'Users', 'Backups', 'Normalisation', 'Indexes and views', 'Query optimisation'],
     href: `${DRIVE}1PKCm_wavr3a31SxzwNWCLGwOeFfnLB9c`,
   },
   {
@@ -215,19 +120,8 @@ export const NOTE_TOPICS: NoteTopic[] = [
     when: 'Jun – Aug 2026',
     started: '2026-06',
     size: '6 topics',
-    summary: 'Where the year started: the basics of solving problems with code, and how to tell if a solution is fast.',
-    groups: [
-      {
-        title: 'Topics',
-        points: [
-          'Time and space complexity',
-          'Arrays and hashing',
-          'Stacks and queues',
-          'Linked lists',
-          'Heaps',
-        ],
-      },
-    ],
+    summary: 'Where the year started.',
+    covered: ['Time and space complexity', 'Arrays', 'Hashing', 'Stacks and queues', 'Linked lists', 'Heaps'],
     href: `${DRIVE}1NVPX_7lX6I1BLG3dG78kXbT5LNqeWy3q`,
   },
 ]
@@ -246,4 +140,82 @@ const TAG_TO_TOPIC: Record<string, string> = {
 export function notesForTags(tags: string[]) {
   const slugs = [...new Set(tags.map((t) => TAG_TO_TOPIC[t.toLowerCase()]).filter(Boolean))]
   return slugs.map((s) => NOTE_TOPICS.find((t) => t.slug === s)!).slice(0, 2)
+}
+
+export type NoteSeo = {
+  /** Page title, written the way people search for it */
+  title: string
+  description: string
+  /** Two or three plain sentences about what the notes cover */
+  intro: string
+  keywords: string[]
+}
+
+export const NOTE_SEO: Record<string, NoteSeo> = {
+  genai: {
+    title: 'Generative AI Notes: LLMs, Prompting, RAG and AI Agents',
+    description:
+      'Free handwritten Generative AI notes in plain English: how LLMs work, prompt engineering, RAG pipelines, reranking, agent memory, MCP and guardrails.',
+    intro:
+      'These are my notes from learning how AI models work and how to build with them. They start with tokens and embeddings, move through prompting, and spend most of their pages on RAG: getting a model to answer from your own documents and fixing it when it answers badly. They end with agents, MCP and keeping AI apps safe from prompt injection.',
+    keywords: ['generative AI notes', 'GenAI notes', 'RAG notes', 'LLM notes', 'prompt engineering notes', 'AI agents notes', 'MCP notes', 'handwritten AI notes'],
+  },
+  'system-design': {
+    title: 'System Design Notes: Caching, Sharding, Load Balancing',
+    description:
+      'Free handwritten system design notes for beginners and interviews: scaling, load balancers, caching and its problems, replication, queues, sharding and indexes.',
+    intro:
+      'These notes follow one app as it grows from a hundred users to millions, and what breaks at each step. They cover measuring a system, scaling up and out, load balancers, caching (and the five problems it brings), replication, queues, sharding and database indexes, with the trade-off behind each choice.',
+    keywords: ['system design notes', 'system design notes for beginners', 'system design interview notes', 'caching notes', 'sharding notes', 'load balancing notes', 'handwritten system design notes'],
+  },
+  docker: {
+    title: 'Docker Notes: Images, Containers, Dockerfile and Compose',
+    description:
+      'Free handwritten Docker notes for beginners: containers vs virtual machines, images, common commands, writing a Dockerfile, port mapping, networks and Docker Compose.',
+    intro:
+      'These notes cover Docker from zero: what a container is and how it differs from a virtual machine, images and containers, the commands I use most, writing a Dockerfile line by line, port mapping, Docker networks and running several services with Docker Compose.',
+    keywords: ['Docker notes', 'Docker notes for beginners', 'Dockerfile notes', 'Docker Compose notes', 'DevOps notes', 'handwritten Docker notes'],
+  },
+  javascript: {
+    title: 'JavaScript Notes: Event Loop, Closures, Promises, Hoisting',
+    description:
+      'Free handwritten JavaScript notes on how JS really works: execution context, call stack, hoisting, closures, this, call/bind/apply, prototypes, promises and the event loop.',
+    intro:
+      'These notes are about what the JavaScript engine does with your code, the parts that come up in interviews and in real bugs. They cover execution context and the call stack, hoisting, closures, how "this" works, call, bind and apply, prototypes and classes, promises and the event loop.',
+    keywords: ['JavaScript notes', 'JavaScript interview notes', 'event loop notes', 'closures notes', 'promises notes', 'hoisting notes', 'handwritten JavaScript notes'],
+  },
+  html: {
+    title: 'HTML Interview Questions and Notes: Semantics, SEO, Forms',
+    description:
+      'Free handwritten HTML notes and interview questions with answers: semantic tags, accessibility and ARIA, SEO basics, forms, defer vs async and web storage.',
+    intro:
+      'These notes answer the HTML questions interviewers actually ask, in my own words. They cover semantic tags, accessibility and ARIA, SEO basics like alt text and hreflang, forms and how their data is sent, defer versus async, and local and session storage.',
+    keywords: ['HTML notes', 'HTML interview questions', 'HTML interview questions and answers', 'semantic HTML notes', 'handwritten HTML notes'],
+  },
+  sql: {
+    title: 'SQL Notes: Queries, Transactions, Indexes, Normalisation',
+    description:
+      'Free handwritten SQL notes in 15 chapters: tables and constraints, clauses and functions, transactions, users, backups, normalisation, indexes, views and query optimisation.',
+    intro:
+      'These notes take SQL from the first table to fast queries, in fifteen chapters. They cover tables, data types and constraints, foreign keys, clauses and functions, transactions, users and permissions, backups, normalisation, indexes and views, and making slow queries fast.',
+    keywords: ['SQL notes', 'SQL notes for beginners', 'DBMS notes', 'database notes', 'normalisation notes', 'handwritten SQL notes'],
+  },
+  dsa: {
+    title: 'DSA Notes: Arrays, Hashing, Linked Lists, Stacks, Heaps',
+    description:
+      'Free handwritten DSA notes for beginners: time and space complexity, arrays, hashing, stacks and queues, linked lists and heaps.',
+    intro:
+      'This is where my year started: the basics of solving problems with code and telling whether a solution is fast. The notes cover time and space complexity, arrays, hashing, stacks and queues, linked lists and heaps.',
+    keywords: ['DSA notes', 'data structures notes', 'DSA notes for beginners', 'time complexity notes', 'linked list notes', 'handwritten DSA notes'],
+  },
+}
+
+export function topicBySlug(slug: string) {
+  const t = NOTE_TOPICS.find((x) => x.slug === slug)
+  return t ? { ...t, seo: NOTE_SEO[slug] } : null
+}
+
+/** Article tags that belong to a topic, for "related articles". */
+export function articleMatchesTopic(tags: string[], slug: string) {
+  return tags.some((t) => TAG_TO_TOPIC[t.toLowerCase()] === slug)
 }

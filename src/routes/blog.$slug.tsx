@@ -151,8 +151,8 @@ function ArticlePage() {
               {notesForTags(a.tags).map((t, i) => (
                 <span key={t.slug}>
                   {i > 0 && ' and '}
-                  <Link to="/notes" hash={t.slug} data-hover>
-                    {t.name}
+                  <Link to="/notes/$topic" params={{ topic: t.slug }} data-hover>
+                    {t.name} notes
                   </Link>
                 </span>
               ))}

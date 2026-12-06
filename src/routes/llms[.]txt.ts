@@ -47,7 +47,7 @@ export const Route = createFileRoute('/llms.txt')({
           ``,
           `Summaries of my handwritten study notes: ${SITE_URL}/notes`,
           ``,
-          ...NOTE_TOPICS.map((t) => `- [${t.name}](${SITE_URL}/notes#${t.slug}) (${t.when}, ${t.size}): ${t.summary}`),
+          ...NOTE_TOPICS.map((t) => `- [${t.name} notes](${SITE_URL}/notes/${t.slug}) (${t.when}, ${t.size}): ${t.summary} Covers ${t.covered.join(', ')}.`),
           ``,
           `## Optional`,
           ``,

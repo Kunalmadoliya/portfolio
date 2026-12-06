@@ -1,6 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { loadArticles } from '@/lib/data'
 import { SITE_URL } from '@/lib/site'
+import { NOTE_TOPICS } from '@/notes'
 
 const PER_PAGE = 9
 
@@ -21,6 +22,7 @@ export const Route = createFileRoute('/sitemap.xml')({
           { loc: `${SITE_URL}/`, lastmod: today, changefreq: 'weekly', priority: '1.0', image: `${SITE_URL}/og-image.jpg` },
           { loc: `${SITE_URL}/blog`, lastmod: newest, changefreq: 'weekly', priority: '0.9' },
           { loc: `${SITE_URL}/notes`, lastmod: today, changefreq: 'monthly', priority: '0.8' },
+          ...NOTE_TOPICS.map((t) => ({ loc: `${SITE_URL}/notes/${t.slug}`, lastmod: today, changefreq: 'monthly', priority: '0.7' })),
           ...Array.from({ length: pages - 1 }, (_, i) => ({
             loc: `${SITE_URL}/blog?page=${i + 2}`,
             lastmod: newest,

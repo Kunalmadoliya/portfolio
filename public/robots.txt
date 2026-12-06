@@ -35,4 +35,4 @@ Allow: /
 User-agent: CCBot
 Allow: /
 
-Sitemap: https://kunalmadoliya.me/sitemap.xml
+Sitemap: https://www.kunalmadoliya.me/sitemap.xml

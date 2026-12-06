@@ -4,7 +4,7 @@ Hi, I'm Kunal. I build AI apps for problems I've run into myself.
 
 I'm an AI engineer from New Delhi, India. When something annoys me, I usually end up building a fix for it. Google Forms felt slow, so I made a form builder that writes the whole form for you from one sentence. Nobody wanted to read a thick company policy booklet, so I made an app you can just ask, and it shows you the exact page the answer came from.
 
-This repository is my personal website: **[kunalmadoliya.me](https://kunalmadoliya.me)**
+This repository is my personal website: **[kunalmadoliya.me](https://www.kunalmadoliya.me)**
 
 ## What I'm doing now
 
@@ -31,12 +31,12 @@ This repository is my personal website: **[kunalmadoliya.me](https://kunalmadoli
 
 I write about what I learn while building with AI, in plain English. There are 40+ articles so far, with 2k+ views.
 
-- On my site: [kunalmadoliya.me/blog](https://kunalmadoliya.me/blog)
+- On my site: [kunalmadoliya.me/blog](https://www.kunalmadoliya.me/blog)
 - On dev.to: [dev.to/kunal_dev](https://dev.to/kunal_dev)
 
 ## My notes
 
-I take notes by hand. Everything I studied in 2026 is on my site, with a short plain-English summary of each topic and the photos of every page: **[kunalmadoliya.me/notes](https://kunalmadoliya.me/notes)**
+I take notes by hand. Everything I studied in 2026 is on my site, with a short plain-English summary of each topic and the photos of every page: **[kunalmadoliya.me/notes](https://www.kunalmadoliya.me/notes)**
 
 - **Generative AI**: how language models work, prompting, RAG, AI agents and keeping them safe
 - **System design**: what happens to an app as it grows from a hundred users to millions
@@ -57,4 +57,4 @@ I take notes by hand. Everything I studied in 2026 is on my site, with a short p
 - LinkedIn: [Kunal Madoliya](https://www.linkedin.com/in/kunal-madoliya-0378133b4/)
 - X: [@Kunalmadoliya](https://x.com/Kunalmadoliya)
 - GitHub: [@Kunalmadoliya](https://github.com/Kunalmadoliya)
-- Resume: [kunalmadoliya.me/kunalmadoliya-resume.pdf](https://kunalmadoliya.me/kunalmadoliya-resume.pdf)
+- Resume: [kunalmadoliya.me/kunalmadoliya-resume.pdf](https://www.kunalmadoliya.me/kunalmadoliya-resume.pdf)

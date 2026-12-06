@@ -1,6 +1,6 @@
 import { CLIENT_WORK, EXPERIENCE, PROFILE, PROJECTS } from '@/content'
 
-export const SITE_URL = 'https://kunalmadoliya.me'
+export const SITE_URL = 'https://www.kunalmadoliya.me'
 export const SITE_NAME = 'Kunal Madoliya'
 export const OG_IMAGE = `${SITE_URL}/og-image.jpg`
 
