@@ -12,6 +12,7 @@ type Platform = {
   handle: string
   href: string
   cta: string
+  short: string
   live: boolean
   figures: Figure[]
 }
@@ -51,6 +52,13 @@ export function Dashboard({ stats }: { stats: Stats }) {
   const gh = stats.github
   const dv = stats.devto
   const reduce = useReducedMotion()
+  const graphRef = useRef<HTMLDivElement>(null)
+  // On narrow screens the graph scrolls sideways; start at the latest months, not January.
+  const showLatest = () => {
+    const el = graphRef.current
+    if (el) el.scrollLeft = el.scrollWidth
+  }
+  useEffect(showLatest, [])
 
   const platforms: Platform[] = [
     {
@@ -59,6 +67,7 @@ export function Dashboard({ stats }: { stats: Stats }) {
       handle: 'Kunal Madoliya',
       href: PROFILE.linkedin,
       cta: 'Connect on LinkedIn',
+      short: 'Connect',
       live: false,
       figures: figures(
         MANUAL_STATS.linkedinFollowers != null && { value: MANUAL_STATS.linkedinFollowers, label: 'Followers' },
@@ -71,6 +80,7 @@ export function Dashboard({ stats }: { stats: Stats }) {
       handle: PROFILE.xHandle,
       href: PROFILE.x,
       cta: 'Follow on X',
+      short: 'Follow',
       live: false,
       figures: figures(
         MANUAL_STATS.xFollowers != null && { value: MANUAL_STATS.xFollowers, label: 'Followers' },
@@ -83,6 +93,7 @@ export function Dashboard({ stats }: { stats: Stats }) {
       handle: `@${PROFILE.githubUser}`,
       href: PROFILE.github,
       cta: 'Follow on GitHub',
+      short: 'Follow',
       live: !!gh,
       figures: figures(
         gh && { value: gh.followers, label: 'Followers' },
@@ -95,6 +106,7 @@ export function Dashboard({ stats }: { stats: Stats }) {
       handle: `@${PROFILE.devtoUser}`,
       href: PROFILE.devto,
       cta: 'Read on dev.to',
+      short: 'Read',
       live: !!dv,
       figures: figures(
         dv && { value: dv.articles, label: 'Articles' },
@@ -151,7 +163,10 @@ export function Dashboard({ stats }: { stats: Stats }) {
             </dl>
 
             <a className="platform-cta" href={p.href} target="_blank" rel="noopener noreferrer me" data-hover>
-              {p.cta}
+              <span className="cta-long">{p.cta}</span>
+              <span className="cta-short" aria-hidden="true">
+                {p.short}
+              </span>
             </a>
           </motion.li>
         ))}
@@ -164,8 +179,9 @@ export function Dashboard({ stats }: { stats: Stats }) {
             github.com/{PROFILE.githubUser}
           </a>
         </div>
-        <div className="activity-graph">
+        <div className="activity-graph" ref={graphRef}>
           <img
+            onLoad={showLatest}
             src={`https://ghchart.rshah.org/2a3bff/${PROFILE.githubUser}`}
             alt={`GitHub contribution graph for ${PROFILE.githubUser} over the last year`}
             loading="lazy"
