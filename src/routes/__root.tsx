@@ -22,23 +22,25 @@ import { KEYWORDS, SITE_NAME } from "@/lib/site";
 
 function NotFoundComponent() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
-        <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
-        <p className="mt-2 text-sm text-muted-foreground">
-          The page you're looking for doesn't exist or has been moved.
-        </p>
-        <div className="mt-6">
-          <Link
-            to="/"
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
-          >
-            Go home
+    <main id="main" className="blog wrap">
+      <title>Page not found | Kunal Madoliya</title>
+      <meta name="robots" content="noindex, follow" />
+      <div className="empty not-found">
+        <h1 className="blog-title">This page doesn’t exist</h1>
+        <p>The link may be old or mistyped. These pages are the best places to start.</p>
+        <div className="empty-actions">
+          <Link to="/" className="btn btn-solid">
+            Home
+          </Link>
+          <Link to="/blog" className="btn">
+            Blog
+          </Link>
+          <Link to="/notes" className="btn">
+            Notes
           </Link>
         </div>
       </div>
-    </div>
+    </main>
   );
 }
 
@@ -82,7 +84,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
-      { name: "theme-color", content: "#eef0ec" },
       { name: "color-scheme", content: "light dark" },
       { name: "author", content: "Kunal Madoliya" },
       { name: "creator", content: "Kunal Madoliya" },

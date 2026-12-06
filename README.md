@@ -34,6 +34,18 @@ I write about what I learn while building with AI, in plain English. There are 4
 - On my site: [kunalmadoliya.me/blog](https://kunalmadoliya.me/blog)
 - On dev.to: [dev.to/kunal_dev](https://dev.to/kunal_dev)
 
+## My notes
+
+I take notes by hand. Everything I studied in 2026 is on my site, with a short plain-English summary of each topic and the photos of every page: **[kunalmadoliya.me/notes](https://kunalmadoliya.me/notes)**
+
+- **Generative AI**: how language models work, prompting, RAG, AI agents and keeping them safe
+- **System design**: what happens to an app as it grows from a hundred users to millions
+- **Docker**: packaging an app so it runs the same everywhere
+- **JavaScript**: what the engine actually does with my code
+- **HTML**: the questions interviewers ask, answered in my own words
+- **SQL and databases**: from the first table to fast queries
+- **Data structures and algorithms**: where the year started
+
 ## Certifications
 
 - Full Stack Web Development, Chai Code

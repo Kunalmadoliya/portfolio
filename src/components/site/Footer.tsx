@@ -9,6 +9,9 @@ export function Footer() {
         <Link to="/blog" data-hover>
           Blog
         </Link>
+        <Link to="/notes" data-hover>
+          Notes
+        </Link>
         <a href={PROFILE.cv} target="_blank" rel="noopener noreferrer" data-hover>
           Resume
         </a>

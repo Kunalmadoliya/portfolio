@@ -1,3 +1,4 @@
+import { NOTE_TOPICS } from '@/notes'
 import { createFileRoute } from '@tanstack/react-router'
 import { CLIENT_WORK, EXPERIENCE, PROFILE, PROJECTS } from '@/content'
 import { loadArticles } from '@/lib/data'
@@ -41,6 +42,12 @@ export const Route = createFileRoute('/llms.txt')({
           `## Articles`,
           ``,
           ...articles.map((a) => `- [${a.title}](${SITE_URL}/blog/${a.slug}): ${a.description}`),
+          ``,
+          `## Notes: what I learned in 2026`,
+          ``,
+          `Summaries of my handwritten study notes: ${SITE_URL}/notes`,
+          ``,
+          ...NOTE_TOPICS.map((t) => `- [${t.name}](${SITE_URL}/notes#${t.slug}) (${t.when}, ${t.size}): ${t.summary}`),
           ``,
           `## Optional`,
           ``,

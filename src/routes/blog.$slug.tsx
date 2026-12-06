@@ -2,6 +2,7 @@ import { Link, createFileRoute, notFound } from '@tanstack/react-router'
 import { motion, useReducedMotion, useScroll, useSpring } from 'framer-motion'
 import { AuthorCard } from '@/components/blog/AuthorCard'
 import { getArticle } from '@/lib/data'
+import { notesForTags } from '@/notes'
 import { PERSON_ID, SITE_URL, pageMeta, personSchema, ldScript } from '@/lib/site'
 
 export const Route = createFileRoute('/blog/$slug')({
@@ -18,7 +19,7 @@ export const Route = createFileRoute('/blog/$slug')({
     const a = loaderData.article
     const path = `/blog/${params.slug}`
     const base = pageMeta({
-      title: `${a.title} | Kunal Madoliya`,
+      title: `${a.title} | Kunal Madoliya`.length <= 62 ? `${a.title} | Kunal Madoliya` : a.title,
       description: a.description,
       path,
       image: a.cover ?? undefined,
@@ -142,6 +143,23 @@ function ArticlePage() {
         )}
 
         <div className="prose" dangerouslySetInnerHTML={{ __html: a.html }} />
+
+        {notesForTags(a.tags).length > 0 && (
+          <aside className="post-notes" aria-label="Related notes">
+            <p>
+              From my notes:{' '}
+              {notesForTags(a.tags).map((t, i) => (
+                <span key={t.slug}>
+                  {i > 0 && ' and '}
+                  <Link to="/notes" hash={t.slug} data-hover>
+                    {t.name}
+                  </Link>
+                </span>
+              ))}
+              , summarised in plain English.
+            </p>
+          </aside>
+        )}
 
         <footer className="post-end">
           <p>

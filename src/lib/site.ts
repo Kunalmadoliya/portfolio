@@ -6,7 +6,7 @@ export const OG_IMAGE = `${SITE_URL}/og-image.jpg`
 
 export const TITLE = 'Kunal Madoliya | AI Engineer building RAG apps and AI agents'
 export const DESCRIPTION =
-  "Hi, I'm Kunal Madoliya, an AI engineer from New Delhi. I build AI apps for problems I've run into myself: a form builder that writes your form from one sentence, a policy reader that cites the exact page, and more."
+  "Kunal Madoliya is an AI engineer in New Delhi. I build AI apps for real problems: RAG systems, AI agents, and a form builder that writes forms from one sentence."
 
 export const KEYWORDS = [
   'Kunal Madoliya',
@@ -115,6 +115,15 @@ export function personSchema() {
       'Prompt engineering',
       'AI guardrails',
       'LLM evaluation',
+      'Model Context Protocol',
+      'Prompt injection',
+      'System design',
+      'Caching',
+      'Database sharding',
+      'Docker',
+      'SQL',
+      'Data structures and algorithms',
+      'JavaScript',
       'TypeScript',
       'Next.js',
       'Node.js',

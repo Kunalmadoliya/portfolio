@@ -65,6 +65,12 @@ export function Writing({ articles }: { articles: ArticleSummary[] }) {
             <span className="channel-note">Where my articles are first published.</span>
             <span className="channel-cta">Follow on dev.to</span>
           </a>
+          <Link className="channel" to="/notes" data-hover>
+            <span className="channel-name">Notes</span>
+            <span className="channel-handle">2026 learning recap</span>
+            <span className="channel-note">Everything I studied this year, from RAG to system design, summarised.</span>
+            <span className="channel-cta">Read my notes</span>
+          </Link>
         </aside>
       </div>
     </section>
