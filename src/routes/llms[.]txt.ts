@@ -1,0 +1,60 @@
+import { createFileRoute } from '@tanstack/react-router'
+import { CLIENT_WORK, EXPERIENCE, PROFILE, PROJECTS } from '@/content'
+import { loadArticles } from '@/lib/data'
+import { SITE_URL } from '@/lib/site'
+
+// A plain-text summary for AI assistants and agents (https://llmstxt.org).
+export const Route = createFileRoute('/llms.txt')({
+  server: {
+    handlers: {
+      GET: async () => {
+        const articles = await loadArticles().catch(() => [])
+        const lines = [
+          `# Kunal Madoliya`,
+          ``,
+          `> AI engineer in New Delhi, India. Builds AI apps for problems he has run into himself: retrieval-augmented generation (RAG), AI agents, LLM evaluation and voice AI, on a full-stack TypeScript foundation. Open to AI engineer and full-stack roles.`,
+          ``,
+          `- Email: ${PROFILE.email}`,
+          `- Website: ${SITE_URL}`,
+          `- Resume (PDF): ${SITE_URL}${PROFILE.cv}`,
+          `- GitHub: ${PROFILE.github}`,
+          `- LinkedIn: ${PROFILE.linkedin}`,
+          `- X: ${PROFILE.x}`,
+          `- dev.to: ${PROFILE.devto}`,
+          ``,
+          `## AI projects`,
+          ``,
+          ...PROJECTS.map(
+            (p) =>
+              `- [${p.name}](${p.demo ?? p.code}): ${p.summary} ${p.why}` +
+              (p.code && p.demo ? ` Code: ${p.code}` : ''),
+          ),
+          ``,
+          `## Internship and freelance work`,
+          ``,
+          ...CLIENT_WORK.map((c) => `- ${c.name} (${c.role}, ${c.when}): ${c.what}${c.href ? ` ${c.href}` : ''}`),
+          ``,
+          `## Experience and education`,
+          ``,
+          ...EXPERIENCE.map((e) => `- ${e.when}: ${e.title}, ${e.org}. ${e.note}`),
+          ``,
+          `## Articles`,
+          ``,
+          ...articles.map((a) => `- [${a.title}](${SITE_URL}/blog/${a.slug}): ${a.description}`),
+          ``,
+          `## Optional`,
+          ``,
+          `- [Sitemap](${SITE_URL}/sitemap.xml)`,
+          `- [All articles](${SITE_URL}/blog)`,
+          ``,
+        ]
+        return new Response(lines.join('\n'), {
+          headers: {
+            'Content-Type': 'text/plain; charset=utf-8',
+            'Cache-Control': 'public, max-age=3600, s-maxage=3600',
+          },
+        })
+      },
+    },
+  },
+})

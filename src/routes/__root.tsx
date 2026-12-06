@@ -10,8 +10,13 @@ import {
   Scripts,
 } from "@tanstack/react-router";
 
+import { useEffect } from "react";
 import appCss from "../styles.css?url";
-import { ThemeProvider } from "@/components/theme-provider";
+import { Header } from "@/components/site/Header";
+import { Footer } from "@/components/site/Footer";
+import { HoverPreview } from "@/components/site/HoverPreview";
+import { attachGlobalFeedback, initFeedback } from "@/lib/feedback";
+import { KEYWORDS, SITE_NAME } from "@/lib/site";
 
 function NotFoundComponent() {
   return (
@@ -74,24 +79,45 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   head: () => ({
     meta: [
       { charSet: "utf-8" },
-      { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-      { name: "twitter:site", content: "@Lovable" },
+      { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
+      { name: "theme-color", content: "#eef0ec" },
+      { name: "color-scheme", content: "light" },
+      { name: "author", content: "Kunal Madoliya" },
+      { name: "creator", content: "Kunal Madoliya" },
+      { name: "application-name", content: "Kunal Madoliya" },
+      { name: "keywords", content: KEYWORDS },
+      { name: "robots", content: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" },
+      { name: "googlebot", content: "index, follow, max-image-preview:large, max-snippet:-1" },
+      { name: "format-detection", content: "telephone=no" },
+      { property: "og:site_name", content: SITE_NAME },
+      { property: "og:locale", content: "en_IN" },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { property: "og:image:type", content: "image/jpeg" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:site", content: "@Kunalmadoliya" },
+      { name: "twitter:creator", content: "@Kunalmadoliya" },
     ],
     links: [
-      { rel: "stylesheet", href: appCss },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Space+Mono:wght@400;700&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap",
       },
+      { rel: "stylesheet", href: appCss },
+      { rel: "icon", href: "/favicon.ico", sizes: "32x32" },
+      { rel: "icon", type: "image/png", sizes: "32x32", href: "/favicon-32.png" },
+      { rel: "icon", type: "image/png", sizes: "192x192", href: "/icon-192.png" },
+      { rel: "apple-touch-icon", sizes: "180x180", href: "/apple-touch-icon.png" },
+      { rel: "manifest", href: "/site.webmanifest" },
+      { rel: "author", href: "/llms.txt" },
+      { rel: "alternate", type: "text/plain", href: "/llms.txt", title: "LLM-readable summary" },
+      { rel: "sitemap", type: "application/xml", href: "/sitemap.xml" },
+      { rel: "me", href: "https://github.com/Kunalmadoliya" },
+      { rel: "me", href: "https://x.com/Kunalmadoliya" },
+      { rel: "me", href: "https://dev.to/kunal_dev" },
+      { rel: "me", href: "https://www.linkedin.com/in/kunal-madoliya-0378133b4/" },
     ],
   }),
   shellComponent: RootShell,
@@ -102,8 +128,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en-IN" suppressHydrationWarning>
       <head>
+        <script
+          dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }}
+        />
         <HeadContent />
       </head>
       <body suppressHydrationWarning>
@@ -117,11 +146,20 @@ function RootShell({ children }: { children: React.ReactNode }) {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
 
+  useEffect(() => {
+    initFeedback();
+    return attachGlobalFeedback();
+  }, []);
+
   return (
     <QueryClientProvider client={queryClient}>
-      <ThemeProvider>
-        <Outlet />
-      </ThemeProvider>
+      <a className="skip" href="#main">
+        Skip to content
+      </a>
+      <Header />
+      <Outlet />
+      <Footer />
+      <HoverPreview />
     </QueryClientProvider>
   );
 }

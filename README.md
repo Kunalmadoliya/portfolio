@@ -1,47 +1,48 @@
 # Kunal Madoliya
 
-## Full-Stack Developer in Progress
+Hi, I'm Kunal. I build AI apps for problems I've run into myself.
 
-I am Kunal, a Computer Science student and aspiring full-stack developer based in India. I enjoy turning small ideas into working products, learning through each build, and improving one feature at a time.
+I'm an AI engineer from New Delhi, India. When something annoys me, I usually end up building a fix for it. Google Forms felt slow, so I made a form builder that writes the whole form for you from one sentence. Nobody wanted to read a thick company policy booklet, so I made an app you can just ask, and it shows you the exact page the answer came from.
 
-I am currently looking for my first internship, where I can work with experienced engineers, contribute to real products, and keep growing as a developer.
+This repository is my personal website: **[kunalmadoliya.me](https://kunalmadoliya.me)**
 
-## What I Work With
+## What I'm doing now
 
-- HTML, CSS, and JavaScript
-- React and TypeScript
-- Node.js
-- PostgreSQL and Redis
-- Socket.IO
-- Git and modern web development tools
+- **Software Development Engineer Intern at [Nimit Technologies](https://nimittech.com)** (Nov 2026 – Jan 2027). I build web apps for businesses whose work doesn't fit off-the-shelf software.
+- **Studying for a B.Tech in Information Technology** at Dr. Akhilesh Das Gupta Institute of Professional Studies, New Delhi. I graduate in 2027.
+- **Looking for my next role** as an AI engineer, where I can keep building things that solve real problems.
 
-## Selected Projects
+## Things I've built
 
-### Fill the Form
+- **[PolicyExtract](https://company.kunalmadoliya.me)**: ask a question about your company's policies and get the answer with the exact clause and page. It reads scanned documents too, and can turn a one-paragraph idea into a short pitch deck.
+- **[FillTheForm](https://ftheform.kunalmadoliya.me)**: type one sentence and get a complete form, ready to share.
+- **[CopyPenLM](https://github.com/Kunalmadoliya/copy-pen-lm)**: a study space that answers from your own PDFs, websites and YouTube videos, and makes flashcards, quizzes and summaries for you.
+- **[AlmostFiesta](https://judge-app-teal.vercel.app)**: asks three AI models the same question and lets a fourth one judge which answer is best.
+- **[GitWiki](https://github.com/Kunalmadoliya/Git-wikki)**: paste a GitHub link and ask questions about the code.
+- **[Voice agent](https://github.com/Kunalmadoliya/real-voice-agent)**: talk to an AI in English or Hinglish and hear it start replying almost right away.
+- **[Persona](https://persona.kunalmadoliya.me)**: chat with AI versions of coding teachers, in their own teaching style.
 
-A focused form-filling project built with a modern frontend stack.
+## Work for clients
 
-- [View the source on GitHub](https://github.com/Kunalmadoliya/ftheform)
-- [Open the project](https://chatgpt.kunalmadoliya.me/)
+- **[Singaway Career](https://www.singawaycareer.com)**: the website for a Singapore work-permit and visa consultancy. I made it load fast and show up in Google and AI search.
+- **[Dairyfy](https://www.dairyfy.me)**: the brand and investor website for a startup that delivers farm-fresh milk to homes.
 
-### ChatGPT
+## I also write
 
-A project exploring practical AI workflows and ChatGPT-powered experiences.
+I write about what I learn while building with AI, in plain English. There are 40+ articles so far, with 2k+ views.
 
-- [Open the project](https://chatgpt.kunalmadoliya.me/)
+- On my site: [kunalmadoliya.me/blog](https://kunalmadoliya.me/blog)
+- On dev.to: [dev.to/kunal_dev](https://dev.to/kunal_dev)
 
-## A Few Numbers
+## Certifications
 
-- 20+ mini projects
-- 10+ technologies explored
-- 100% curiosity
+- Full Stack Web Development, Chai Code
+- Generative AI with JavaScript, Chai Code
 
-## Connect
+## Say hi
 
-- [GitHub](https://github.com/Kunalmadoliya)
-- [LinkedIn](https://www.linkedin.com/in/kunal-madoliya-0378133b4/)
-- [X](https://x.com/Kunalmadoliya)
-- [Dev.to](https://dev.to/kunal_dev)
-- [Email](mailto:madoliyakunal2005@gmail.com)
-
-> Building small things, learning big things.
+- Email: [madoliyakunal2005@gmail.com](mailto:madoliyakunal2005@gmail.com)
+- LinkedIn: [Kunal Madoliya](https://www.linkedin.com/in/kunal-madoliya-0378133b4/)
+- X: [@Kunalmadoliya](https://x.com/Kunalmadoliya)
+- GitHub: [@Kunalmadoliya](https://github.com/Kunalmadoliya)
+- Resume: [kunalmadoliya.me/kunalmadoliya-resume.pdf](https://kunalmadoliya.me/kunalmadoliya-resume.pdf)

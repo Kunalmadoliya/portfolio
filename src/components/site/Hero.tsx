@@ -1,0 +1,120 @@
+import { useEffect, useMemo, useState } from 'react'
+import { PROFILE, PROJECTS } from '@/content'
+import { ResumePopover } from './ResumePopover'
+
+type Part = string | { cite: number }
+
+const ANSWER: Part[] = [
+  "Hi, I'm Kunal. I build AI apps for problems I've run into myself.",
+  { cite: 1 },
+  ' Google Forms felt slow, so I made a form builder that writes the whole form from one sentence. Nobody wanted to read a thick policy booklet, so I made an app you can just ask, and it shows you the exact page.',
+  { cite: 2 },
+  ' I write about what I learn along the way.',
+  { cite: 3 },
+]
+
+const SOURCES = [
+  { n: 1, href: '#work', title: 'Work', note: `${PROJECTS.length} AI apps, most of them live` },
+  { n: 2, href: '#work', title: 'Projects', note: 'FillTheForm and PolicyExtract' },
+  { n: 3, href: '/blog', title: 'Writing', note: 'Articles on AI and the web' },
+]
+
+type Token = { text: string } | { cite: number }
+
+function tokenize(parts: Part[]): Token[] {
+  const out: Token[] = []
+  for (const p of parts) {
+    if (typeof p === 'string') {
+      for (const m of p.match(/\s*\S+/g) ?? []) out.push({ text: m })
+    } else out.push(p)
+  }
+  return out
+}
+
+export function Hero({ articleCount }: { articleCount: number }) {
+  const tokens = useMemo(() => tokenize(ANSWER), [])
+  // Server render shows the full answer; the client replays the stream.
+  const [shown, setShown] = useState(tokens.length)
+  const [live, setLive] = useState(false)
+  const done = shown >= tokens.length
+
+  useEffect(() => {
+    setLive(true)
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    setShown(0)
+    let i = 0
+    let timer = 0
+    const step = () => {
+      i += Math.random() < 0.35 ? 2 : 1
+      setShown(Math.min(i, tokens.length))
+      if (i < tokens.length) timer = window.setTimeout(step, 26 + Math.random() * 34)
+    }
+    timer = window.setTimeout(step, 220)
+    return () => window.clearTimeout(timer)
+  }, [tokens.length])
+
+  return (
+    <section id="top" className="hero wrap" aria-labelledby="hero-answer">
+      <div className="message">
+        <img
+          className="avatar"
+          src={PROFILE.avatar}
+          alt="Pixel-art portrait of Kunal giving a thumbs up"
+          width={160}
+          height={160}
+          fetchPriority="high"
+          decoding="async"
+        />
+
+      <h1 id="hero-answer" className={`answer${live ? ' live' : ''}`} aria-label={ANSWER.map((p) => (typeof p === 'string' ? p : '')).join('')}>
+        {tokens.map((t, i) => {
+          const visible = i < shown
+          const isLast = i === shown - 1 && !done
+          if ('cite' in t) {
+            const src = SOURCES[t.cite - 1]
+            return (
+              <a
+                key={i}
+                href={src.href}
+                className={`cite${visible ? '' : ' pending'}${isLast ? ' caret' : ''}`}
+                aria-hidden="true"
+                tabIndex={-1}
+                data-hover
+              >
+                {t.cite}
+              </a>
+            )
+          }
+          return (
+            <span key={i} aria-hidden="true" className={`${visible ? '' : 'pending'}${isLast ? ' caret' : ''}`}>
+              {t.text}
+            </span>
+          )
+        })}
+      </h1>
+      </div>
+
+      <div className={`hero-foot${live && done ? ' in' : ''}`}>
+        <ol className="sources" aria-label="Sources">
+          {SOURCES.map((s) => (
+            <li key={s.n}>
+              <a href={s.href} data-hover>
+                <span className="source-n">{s.n}</span>
+                <span className="source-title">{s.title}</span>
+                <span className="source-note">
+                  {s.n === 3 && articleCount > 0 ? `${articleCount} articles on AI and the web` : s.note}
+                </span>
+              </a>
+            </li>
+          ))}
+        </ol>
+        <div className="hero-actions">
+          <a className="btn btn-solid" href={`mailto:${PROFILE.email}`} data-hover>
+            Email me
+          </a>
+          <ResumePopover />
+        </div>
+      </div>
+    </section>
+  )
+}
