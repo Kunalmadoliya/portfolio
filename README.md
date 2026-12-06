@@ -46,10 +46,10 @@ I take notes by hand. Everything I studied in 2026 is on my site, with a short p
 - **SQL and databases**: from the first table to fast queries
 - **Data structures and algorithms**: where the year started
 
-## Certifications
+## Certificates
 
-- Full Stack Web Development, Chai Code
-- Generative AI with JavaScript, Chai Code
+- **GenAI with JavaScript**, ChaiCode, 2026 ([verify](https://courses.chaicode.com/learn/certificate/10355358-270594))
+- **Full Stack Web Development Cohort**, ChaiCode, 2026 ([verify](https://courses.chaicode.com/learn/certificate/10355358-250927))
 
 ## Say hi
 

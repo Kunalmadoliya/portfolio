@@ -54,7 +54,7 @@ export function Hero({ articleCount }: { articleCount: number }) {
   }, [tokens.length])
 
   return (
-    <section id="top" className="hero wrap" aria-labelledby="hero-answer">
+    <section id="top" className="hero wrap" aria-labelledby="hero-name">
       <div className="message">
         <img
           className="avatar"
@@ -66,7 +66,12 @@ export function Hero({ articleCount }: { articleCount: number }) {
           decoding="async"
         />
 
-      <h1 id="hero-answer" className={`answer${live ? ' live' : ''}`} aria-label={ANSWER.map((p) => (typeof p === 'string' ? p : '')).join('')}>
+      <div>
+      <h1 id="hero-name" className="hero-name">
+        <strong>Kunal Madoliya</strong>, AI engineer building RAG apps and AI agents
+      </h1>
+      <p id="hero-answer" className={`answer${live ? ' live' : ''}`}>
+        <span className="sr-only">{ANSWER.map((p) => (typeof p === 'string' ? p : '')).join('')}</span>
         {tokens.map((t, i) => {
           const visible = i < shown
           const isLast = i === shown - 1 && !done
@@ -91,7 +96,8 @@ export function Hero({ articleCount }: { articleCount: number }) {
             </span>
           )
         })}
-      </h1>
+      </p>
+      </div>
       </div>
 
       <div className={`hero-foot${live && done ? ' in' : ''}`}>

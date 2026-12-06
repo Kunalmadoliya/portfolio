@@ -1,10 +1,14 @@
 import { Link } from '@tanstack/react-router'
 import { PROFILE } from '@/content'
+import { ShareLinks } from './ShareLinks'
 
 export function Footer() {
   return (
     <footer className="wrap footer">
-      <span>© {new Date().getFullYear()} Kunal Madoliya, AI engineer in New Delhi, India.</span>
+      <div className="footer-main">
+        <span>© {new Date().getFullYear()} Kunal Madoliya, AI engineer in New Delhi, India.</span>
+        <ShareLinks label="Share this page" />
+      </div>
       <nav aria-label="Footer" className="footer-links">
         <Link to="/blog" data-hover>
           Blog

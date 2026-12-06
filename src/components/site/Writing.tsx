@@ -21,9 +21,9 @@ export function Writing({ articles }: { articles: ArticleSummary[] }) {
           {sorted.length > 0 ? (
             <ul className="article-list">
               {sorted.map((a) => (
-                <li key={a.id}>
+                <li key={a.id} className="article">
                   <Link
-                    className="article"
+                    className="article-link"
                     to="/blog/$slug"
                     params={{ slug: a.slug }}
                     data-hover
@@ -31,10 +31,10 @@ export function Writing({ articles }: { articles: ArticleSummary[] }) {
                     data-preview-label={`${a.reactions} reactions`}
                   >
                     <span className="article-title">{a.title}</span>
-                    <span className="article-meta">
-                      {a.date}, {a.readingMinutes} min read
-                    </span>
                   </Link>
+                  <span className="article-meta">
+                      {a.date}, {a.readingMinutes} min read
+                  </span>
                 </li>
               ))}
             </ul>

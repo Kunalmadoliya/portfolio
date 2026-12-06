@@ -3,6 +3,7 @@ import { motion, useReducedMotion, useScroll, useSpring } from 'framer-motion'
 import { AuthorCard } from '@/components/blog/AuthorCard'
 import { getArticle } from '@/lib/data'
 import { notesForTags } from '@/notes'
+import { ShareLinks } from '@/components/site/ShareLinks'
 import { PERSON_ID, SITE_URL, pageMeta, personSchema, ldScript } from '@/lib/site'
 
 export const Route = createFileRoute('/blog/$slug')({
@@ -161,6 +162,8 @@ function ArticlePage() {
           </aside>
         )}
 
+        <ShareLinks label="Share this article" text={a.title} />
+
         <footer className="post-end">
           <p>
             First published on dev.to, where you can react and leave a comment.
@@ -178,19 +181,19 @@ function ArticlePage() {
           </h2>
           <ul>
             {more.map((m) => (
-              <li key={m.id}>
+              <li key={m.id} className="article">
                 <Link
                   to="/blog/$slug"
                   params={{ slug: m.slug }}
-                  className="article"
+                  className="article-link"
                   data-hover
                   data-preview={m.cover ?? undefined}
                 >
                   <span className="article-title">{m.title}</span>
-                  <span className="article-meta">
-                    {m.date}, {m.readingMinutes} min read
-                  </span>
                 </Link>
+                <span className="article-meta">
+                    {m.date}, {m.readingMinutes} min read
+                </span>
               </li>
             ))}
           </ul>

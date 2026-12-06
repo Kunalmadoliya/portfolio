@@ -1,4 +1,4 @@
-import { CLIENT_WORK, EXPERIENCE, PROFILE, PROJECTS } from '@/content'
+import { CLIENT_WORK, EXPERIENCE, PROFILE, PROJECTS, CERTIFICATES } from '@/content'
 
 export const SITE_URL = 'https://www.kunalmadoliya.me'
 export const SITE_NAME = 'Kunal Madoliya'
@@ -103,8 +103,14 @@ export function personSchema() {
       name: 'Dr. Akhilesh Das Gupta Institute of Professional Studies',
     },
     hasCredential: [
-      { '@type': 'EducationalOccupationalCredential', name: 'Full Stack Web Development', recognizedBy: { '@type': 'Organization', name: 'Chai Code' } },
-      { '@type': 'EducationalOccupationalCredential', name: 'Generative AI with JavaScript', recognizedBy: { '@type': 'Organization', name: 'Chai Code' } },
+    ...CERTIFICATES.map((c) => ({
+        '@type': 'EducationalOccupationalCredential',
+        name: `${c.name} ${c.year}`,
+        credentialCategory: 'certificate',
+        url: c.verify,
+        image: absolute(c.image),
+        recognizedBy: { '@type': 'Organization', name: c.issuer, url: 'https://chaicode.com' },
+      })),
     ],
     knowsAbout: [
       'Generative AI',

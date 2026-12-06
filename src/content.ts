@@ -250,6 +250,34 @@ export const CLIENT_WORK: ClientWork[] = [
   },
 ]
 
+export type Certificate = {
+  name: string
+  issuer: string
+  year: string
+  note: string
+  verify: string
+  image: string
+}
+
+export const CERTIFICATES: Certificate[] = [
+  {
+    name: 'GenAI with JavaScript',
+    issuer: 'ChaiCode',
+    year: '2026',
+    note: 'Building AI apps with JavaScript: prompting, RAG, agents and guardrails.',
+    verify: 'https://courses.chaicode.com/learn/certificate/10355358-270594',
+    image: '/certificates/genai-with-javascript-2026.webp',
+  },
+  {
+    name: 'Full Stack Web Development Cohort',
+    issuer: 'ChaiCode',
+    year: '2026',
+    note: 'A hands-on program covering the whole web stack, from the browser to the database.',
+    verify: 'https://courses.chaicode.com/learn/certificate/10355358-250927',
+    image: '/certificates/web-dev-cohort-2026.webp',
+  },
+]
+
 export type Job = {
   when: string
   title: string
@@ -283,12 +311,6 @@ export const EXPERIENCE: Job[] = [
     note: 'Built their brand and investor website. See it above in my freelance work.',
     href: 'https://www.dairyfy.me',
     preview: '/previews/dairyfy.webp',
-  },
-  {
-    when: '2026',
-    title: 'Certifications',
-    org: 'Chai Code',
-    note: 'Full Stack Web Development, and Generative AI with JavaScript.',
   },
   {
     when: '2023 – 2027',

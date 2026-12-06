@@ -267,6 +267,15 @@ a { color: inherit; text-decoration: none; }
   .avatar { width: 4.5rem; }
 }
 
+.hero-name {
+  margin: 0 0 0.85rem;
+  font-size: var(--t-sm);
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: 0;
+  color: var(--graphite);
+}
+.hero-name strong { color: var(--ink); font-weight: 650; }
 .answer {
   margin: 0;
   max-width: 24em;
@@ -587,14 +596,19 @@ html.js .hero-foot:not(.in) { opacity: 0; transform: translateY(6px); animation:
 }
 .article-list { list-style: none; margin: 0; padding: 0; border-top: 1.5px solid var(--ink); }
 .article {
+  position: relative;
   display: grid;
   gap: 0.25rem;
   padding: 1rem 0.25rem;
   border-bottom: 1px solid var(--rule);
 }
+/* The title is the link; it stretches over the whole row so the row stays clickable. */
+.article-link::after { content: ""; position: absolute; inset: 0; }
+.article-link:focus-visible { outline: none; }
+.article:has(.article-link:focus-visible) { outline: 2px solid var(--signal); outline-offset: 2px; border-radius: 4px; }
 .article-title { font-size: var(--t-md); font-weight: 500; letter-spacing: -0.01em; line-height: 1.3; }
 .article-meta { font-size: var(--t-sm); color: var(--graphite); }
-a.article:hover .article-title { color: var(--signal); }
+.article:hover .article-title { color: var(--signal); }
 
 .skeleton { height: 4.4rem; position: relative; overflow: hidden; }
 .skeleton::before {
@@ -735,6 +749,28 @@ a.article:hover .article-title { color: var(--signal); }
   font-size: var(--t-sm);
   color: var(--graphite);
 }
+.footer-main { display: grid; gap: 0.6rem; }
+
+/* ---------- Certificates ---------- */
+.certs { margin-top: 3rem; }
+.cert-list { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 2.5rem; margin: 1rem 0 0; padding: 0; }
+.cert { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 1.1rem; align-items: start; padding-top: 1rem; border-top: 1px solid var(--rule); }
+.cert-shot { display: block; overflow: hidden; border: 1px solid var(--rule); border-radius: 6px; background: #fff; }
+.cert-shot img { display: block; width: 100%; height: auto; transition: transform 0.3s cubic-bezier(.2,.7,.2,1); }
+.cert:hover .cert-shot img { transform: scale(1.04); }
+.cert-meta { margin: 0; font: 400 0.78rem/1.4 var(--mono); color: var(--graphite); }
+.cert-name { margin: 0.2rem 0 0; font-size: var(--t-md); font-weight: 600; letter-spacing: -0.015em; line-height: 1.25; }
+.cert-note { margin: 0.35rem 0 0; font-size: var(--t-sm); color: var(--graphite); }
+.cert-verify { display: inline-block; margin-top: 0.5rem; font-size: var(--t-sm); font-weight: 600; color: var(--signal); }
+.cert-verify:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+@media (max-width: 860px) { .cert-list { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 460px) { .cert { grid-template-columns: 6.5rem minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .cert-shot img { transition: none; } .cert:hover .cert-shot img { transform: none; } }
+.share { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 1rem; font-size: var(--t-sm); }
+.share-label { color: var(--graphite); }
+.share a, .share button { padding: 0; border: 0; background: none; font: inherit; font-weight: 600; color: var(--signal); cursor: pointer; }
+.share a:hover, .share button:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+.post-page > .share, .topic-page > .share { margin-top: 2.5rem; }
 .footer-links { display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem; }
 .footer-links a:hover { color: var(--ink); }
 

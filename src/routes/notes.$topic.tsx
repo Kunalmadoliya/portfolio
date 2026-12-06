@@ -1,6 +1,7 @@
 import { Link, createFileRoute, notFound } from '@tanstack/react-router'
 import { getBlogData } from '@/lib/data'
 import { NOTE_TOPICS, articleMatchesTopic, topicBySlug } from '@/notes'
+import { ShareLinks } from '@/components/site/ShareLinks'
 import { PERSON_ID, SITE_URL, ldScript, pageMeta, personSchema } from '@/lib/site'
 
 export const Route = createFileRoute('/notes/$topic')({
@@ -114,6 +115,8 @@ function TopicPage() {
           </a>
         </div>
 
+        <ShareLinks label="Share these notes" text={`${t.name} notes, free and in plain English`} />
+
         {related.length > 0 && (
           <section className="more-posts topic-related" aria-labelledby="related-title">
             <h2 id="related-title" className="sub-title">
@@ -121,19 +124,19 @@ function TopicPage() {
             </h2>
             <ul>
               {related.map((a) => (
-                <li key={a.id}>
+                <li key={a.id} className="article">
                   <Link
                     to="/blog/$slug"
                     params={{ slug: a.slug }}
-                    className="article"
+                    className="article-link"
                     data-hover
                     data-preview={a.cover ?? undefined}
                   >
                     <span className="article-title">{a.title}</span>
-                    <span className="article-meta">
-                      {a.date}, {a.readingMinutes} min read
-                    </span>
                   </Link>
+                  <span className="article-meta">
+                      {a.date}, {a.readingMinutes} min read
+                  </span>
                 </li>
               ))}
             </ul>
