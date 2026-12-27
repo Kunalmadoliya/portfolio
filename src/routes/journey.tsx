@@ -13,6 +13,7 @@ import { getLearnState } from '@/lib/learn.functions'
 import {
   PERSON_ID,
   SITE_URL,
+  breadcrumbs,
   ldScript,
   pageMeta,
   personSchema,
@@ -48,6 +49,7 @@ export const Route = createFileRoute('/journey')({
               })),
             },
           },
+          breadcrumbs([{ name: 'Journey', path: '/journey' }]),
           personSchema(),
         ],
       }),
@@ -83,8 +85,8 @@ function JourneyPage() {
         </h1>
         <p className="journey-lede">
           {count} classes, {TRACKS.length} subjects and{' '}
-          {UPCOMING_CERTIFICATES.length} certificates to earn. Every step on
-          this road is a class. The ones I miss stay on it too.
+          {UPCOMING_CERTIFICATES.length} certificates to earn. One step at a
+          time.
         </p>
       </header>
 
@@ -102,30 +104,19 @@ function JourneyPage() {
         </div>
       </section>
 
-      {known ? (
+      {known && (
         <section aria-labelledby="streaks-title" className="journey-block">
           <h2 id="streaks-title">Am I keeping up?</h2>
           <p className="journey-note">
-            A class I don’t mark by the end of the next day counts as missed.
-            Notes and assignments get {WORK_DAYS} days. Blogs are a bonus, so
-            they never break a streak. A tick is done, a cross is missed, a
-            clock is still open, and a dash means nothing was due.
+            If I miss a class, it shows here. I get {WORK_DAYS} days to finish
+            the notes and assignment for each one.
           </p>
           <Streaks classes={classes} work={work} now={now} />
         </section>
-      ) : (
-        <p className="learn-rule">
-          My attendance couldn’t be loaded right now, so the road only shows the
-          schedule.
-        </p>
       )}
 
       <section aria-labelledby="subjects-title" className="journey-block">
         <h2 id="subjects-title">What I’m learning</h2>
-        <p className="journey-note">
-          Each bar is a subject, cut into its stages. It fills up as I finish
-          topics.
-        </p>
         <Subjects done={new Set(done)} />
       </section>
 

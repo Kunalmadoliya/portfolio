@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { RefObject } from 'react'
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import { AnimatePresence, m, useReducedMotion } from 'framer-motion'
 import { cue } from '@/lib/feedback'
 
 type Mode = 'off' | 'highlight' | 'erase'
@@ -304,7 +304,7 @@ export function Highlighter({
     <div className="hl-dock" data-print="hide">
       <AnimatePresence>
         {mode !== 'off' && (
-          <motion.div
+          <m.div
             key={mode}
             className="hl-hint"
             role="status"
@@ -325,7 +325,7 @@ export function Highlighter({
                 Erase all
               </button>
             )}
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
 

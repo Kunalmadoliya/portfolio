@@ -10,6 +10,9 @@ export function Footer() {
         <ShareLinks label="Share this page" />
       </div>
       <nav aria-label="Footer" className="footer-links">
+        <Link to="/work" data-hover>
+          Projects
+        </Link>
         <Link to="/blog" data-hover>
           Blog
         </Link>
@@ -21,12 +24,6 @@ export function Footer() {
         </Link>
         <a href={PROFILE.cv} target="_blank" rel="noopener noreferrer" data-hover>
           Resume
-        </a>
-        <a href="/llms.txt" data-hover>
-          llms.txt
-        </a>
-        <a href="/sitemap.xml" data-hover>
-          Sitemap
         </a>
       </nav>
     </footer>

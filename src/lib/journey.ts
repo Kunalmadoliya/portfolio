@@ -4,12 +4,9 @@ import type { ClassRow } from '@/lib/attendance'
 import { cohortClasses } from '@/learn'
 
 export type Stop =
-  | { kind: 'earned'; id: string; name: string; note: string; href: string; image: string }
+  | { kind: 'earned'; id: string; name: string; note: string; href: string; image: string; tiny: string }
   | { kind: 'class'; id: string; row: ClassRow; month: string | null }
-  | { kind: 'start'; id: string; name: string; date: string; month: null }
-  | { kind: 'goal'; id: string; name: string; note: string; href: string }
-
-const SYSTEM_DESIGN_START = '2027-02-01'
+  | { kind: 'goal'; id: string; name: string; short: string; note: string; href: string }
 
 const monthOf = (date: string) => new Date(`${date}T00:00:00Z`).toLocaleDateString('en-GB', { month: 'short', timeZone: 'UTC' })
 
@@ -18,25 +15,27 @@ export function plannedClasses(): ClassRow[] {
 }
 
 export function journeyStops(classes: ClassRow[], now: number) {
-  const stops: Stop[] = CERTIFICATES.map((c) => ({ kind: 'earned', id: c.verify, name: c.name, note: `${c.issuer}, ${c.year}. ${c.note}`, href: c.verify, image: c.image }))
+  const stops: Stop[] = CERTIFICATES.map((c) => ({ kind: 'earned', id: c.verify, name: c.name, note: `${c.issuer}, ${c.year}. ${c.note}`, href: c.verify, image: c.image, tiny: c.tiny }))
   let here = stops.length - 1
   let month = ''
-  let started = false
   for (const row of classes) {
-    if (!started && row.date >= SYSTEM_DESIGN_START) {
-      started = true
-      stops.push({ kind: 'start', id: 'system-design', name: 'System design starts', date: SYSTEM_DESIGN_START, month: null })
-      if (daysUntil(SYSTEM_DESIGN_START, now) <= 0) here = stops.length - 1
-    }
     const label = monthOf(row.date)
     stops.push({ kind: 'class', id: row.id, row, month: label === month ? null : label })
     month = label
     if (daysUntil(row.date, now) <= 0) here = stops.length - 1
   }
   for (const c of UPCOMING_CERTIFICATES) {
-    stops.push({ kind: 'goal', id: c.href, name: c.name, note: `${c.issuer}, ${c.starts}. Not earned yet. The certificate goes here when I finish.`, href: c.href })
+    stops.push({ kind: 'goal', id: c.href, name: c.name, short: c.short, note: `${c.issuer}, ${c.starts}. The certificate goes here when I finish.`, href: c.href })
   }
   return { stops, here }
+}
+
+export function nearbyStops(stops: Stop[], here: number, count: number) {
+  const goals = stops.filter((s) => s.kind === 'goal')
+  const road = stops.slice(0, stops.length - goals.length)
+  const size = count - goals.length
+  const from = Math.max(0, Math.min(here - 4, road.length - size))
+  return { stops: [...road.slice(from, from + size), ...goals], here: here - from }
 }
 
 export type Point = { x: number; y: number }

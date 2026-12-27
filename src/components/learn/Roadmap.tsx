@@ -1,5 +1,5 @@
 import { useRef } from 'react'
-import { motion, useReducedMotion, useScroll } from 'framer-motion'
+import { m, useReducedMotion, useScroll } from 'framer-motion'
 import type { Track } from '@/learn'
 
 export function Roadmap({ track, done }: { track: Track; done: Set<string> }) {
@@ -10,14 +10,14 @@ export function Roadmap({ track, done }: { track: Track; done: Set<string> }) {
   return (
     <div className="road" ref={ref}>
       <span className="road-line" aria-hidden="true" />
-      <motion.span className="road-line road-drawn" style={{ scaleY: reduce ? 1 : scrollYProgress }} aria-hidden="true" />
+      <m.span className="road-line road-drawn" style={{ scaleY: reduce ? 1 : scrollYProgress }} aria-hidden="true" />
       <ol className="road-list">
-        {track.modules.map((m) => {
-          const n = m.topics.filter((t) => done.has(t.id)).length
-          const state = n === 0 ? 'todo' : n === m.topics.length ? 'done' : 'doing'
+        {track.modules.map((stage) => {
+          const n = stage.topics.filter((t) => done.has(t.id)).length
+          const state = n === 0 ? 'todo' : n === stage.topics.length ? 'done' : 'doing'
           return (
-            <motion.li
-              key={m.slug}
+            <m.li
+              key={stage.slug}
               className={`stop stop-${state}`}
               initial={reduce ? false : { opacity: 0.35 }}
               whileInView={{ opacity: 1 }}
@@ -26,20 +26,20 @@ export function Roadmap({ track, done }: { track: Track; done: Set<string> }) {
             >
               <span className="stop-node" aria-hidden="true" />
               <div className="stop-head">
-                <h3 className="stop-name">{m.name}</h3>
+                <h3 className="stop-name">{stage.name}</h3>
                 <span className="stop-count">
-                  {n} of {m.topics.length} topics done
+                  {n} of {stage.topics.length} topics done
                 </span>
               </div>
               <ul className="stop-topics">
-                {m.topics.map((t) => (
+                {stage.topics.map((t) => (
                   <li key={t.id} className={done.has(t.id) ? 'is-done' : undefined}>
                     {t.name}
                     {done.has(t.id) && <span className="sr-only">, done</span>}
                   </li>
                 ))}
               </ul>
-            </motion.li>
+            </m.li>
           )
         })}
       </ol>

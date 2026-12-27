@@ -3,6 +3,8 @@ export const PROFILE = {
   email: 'madoliyakunal2005@gmail.com',
   cv: '/kunalmadoliya-resume.pdf',
   avatar: '/kunal-pixel.webp',
+  avatarHero: '/kunal-pixel-288.webp',
+  avatarSmall: '/kunal-pixel-108.webp',
   github: 'https://github.com/Kunalmadoliya',
   githubUser: 'Kunalmadoliya',
   linkedin: 'https://www.linkedin.com/in/kunal-madoliya-0378133b4/',
@@ -36,6 +38,29 @@ export type Project = {
 }
 
 export const PROJECTS: Project[] = [
+  {
+    slug: 'joblessly',
+    name: 'Joblessly',
+    summary: 'Find a company’s HR email and phone number, then write to them from your own Gmail.',
+    kind: 'AI job search',
+    why: 'Job portals turn most freshers away before a person reads a word, and referrals need contacts most people don’t have. A call or a direct email still works, but finding the right person takes hours. Joblessly does the finding.',
+    pipeline: [
+      { name: 'Search', detail: 'Type a company name or website' },
+      { name: 'Read', detail: 'Reads its contact, careers, about and team pages' },
+      { name: 'Label', detail: 'Marks every contact as Official, Web or Guessed' },
+      { name: 'Write', detail: 'AI drafts a short email using only facts from your resume' },
+      { name: 'Send', detail: 'You edit it, and it goes out from your own Gmail' },
+      { name: 'Follow up', detail: 'Reminds you to call back, with the number ready' },
+    ],
+    results: [
+      'Shows the page each email and phone number came from.',
+      'Nothing is sent until you press send, and it can’t read your inbox.',
+      'Free to start. Paid passes last 30 days and never renew on their own.',
+    ],
+    preview: '/previews/joblessly.webp',
+    demo: 'https://joblessly.kunalmadoliya.me',
+    code: 'https://github.com/Kunalmadoliya/Joblessly',
+  },
   {
     slug: 'policyextract',
     name: 'PolicyExtract',
@@ -192,6 +217,60 @@ export const PROJECTS: Project[] = [
     demo: 'https://chatgpt.kunalmadoliya.me/',
     code: 'https://github.com/Kunalmadoliya/chatGpt-clone',
   },
+  {
+    slug: 'pr-inspector',
+    name: 'PR Inspector',
+    summary: 'Reviews a GitHub pull request with AI and comments on the exact lines.',
+    kind: 'AI code review',
+    why: 'Code review takes time, and a lot of it goes on small mistakes a machine can catch. This does the first pass, so people can spend their time on the bigger decisions.',
+    pipeline: [
+      { name: 'Open', detail: 'Someone opens a pull request on GitHub' },
+      { name: 'Verify', detail: 'Checks that the message really came from GitHub' },
+      { name: 'Read', detail: 'Gets only the lines that changed' },
+      { name: 'Review', detail: 'AI looks for bugs and security risks' },
+      { name: 'Comment', detail: 'Posts what it found next to the code' },
+    ],
+    results: ['Works inside GitHub, so there is no new tool to check.'],
+    preview: '/previews/prinspector.webp',
+    demo: 'https://coderabbit-blue.vercel.app',
+    code: 'https://github.com/Kunalmadoliya/PR-Inspector',
+  },
+  {
+    slug: 'platter',
+    name: 'Platter',
+    summary: 'A food ordering app that tests two checkouts and keeps the better one.',
+    kind: 'Hackathon',
+    why: 'Built for the Flagsmith Toggle Wars hackathon. I wanted to answer one question properly: do more people order when checkout takes one step instead of two?',
+    pipeline: [
+      { name: 'Split', detail: 'Half the customers see a one-step checkout, half see two steps' },
+      { name: 'Record', detail: 'Counts a person only when the cart is really on screen' },
+      { name: 'Order', detail: 'The server records each order, so it can’t be faked' },
+      { name: 'Compare', detail: 'The admin page shows how both versions are doing' },
+      { name: 'Ship', detail: 'One button gives the winner to everyone' },
+    ],
+    results: [
+      'The admin can pause all ordering or switch features off without a new release.',
+      'The test ran on 2,000 simulated customers, not real ones.',
+    ],
+    preview: '/previews/platter.webp',
+    code: 'https://github.com/Kunalmadoliya/hackathon',
+  },
+  {
+    slug: 'spamurai',
+    name: 'Spamurai',
+    summary: 'One place for your Gmail and calendar, with an AI assistant. Still in progress.',
+    kind: 'Hackathon',
+    why: 'Email, calendar and AI tools all live in different tabs. I wanted one place where you can just say what you need.',
+    pipeline: [
+      { name: 'Sign in', detail: 'Use your email or Google account' },
+      { name: 'Connect', detail: 'Link your Gmail' },
+      { name: 'Ask', detail: 'Tell the assistant what you need in plain words' },
+      { name: 'Act', detail: 'It works with your email and calendar for you' },
+    ],
+    results: ['Sign-in and connecting Gmail are done. Calendar and inbox sync are still being built.'],
+    preview: '/previews/spamurai.webp',
+    code: 'https://github.com/Kunalmadoliya/corsair-hackathon',
+  },
 ]
 
 export type ClientWork = {
@@ -256,6 +335,8 @@ export type Certificate = {
   note: string
   verify: string
   image: string
+  thumb: string
+  tiny: string
 }
 
 export const CERTIFICATES: Certificate[] = [
@@ -266,6 +347,8 @@ export const CERTIFICATES: Certificate[] = [
     note: 'Building AI apps with JavaScript: prompting, RAG, agents and guardrails.',
     verify: 'https://courses.chaicode.com/learn/certificate/10355358-270594',
     image: '/certificates/genai-with-javascript-2026.webp',
+    thumb: '/certificates/genai-with-javascript-2026-600.webp',
+    tiny: '/certificates/genai-with-javascript-2026-240.webp',
   },
   {
     name: 'Full Stack Web Development Cohort',
@@ -274,18 +357,22 @@ export const CERTIFICATES: Certificate[] = [
     note: 'A hands-on program covering the whole web stack, from the browser to the database.',
     verify: 'https://courses.chaicode.com/learn/certificate/10355358-250927',
     image: '/certificates/web-dev-cohort-2026.webp',
+    thumb: '/certificates/web-dev-cohort-2026-600.webp',
+    tiny: '/certificates/web-dev-cohort-2026-240.webp',
   },
 ]
 
 export const UPCOMING_CERTIFICATES = [
   {
     name: 'Software Development Cohort',
+    short: 'Software Dev',
     issuer: 'ChaiCode',
     starts: 'starts 16 Jan 2027',
     href: 'https://www.chaicode.com/cohorts/software-dev',
   },
   {
     name: 'System Design Cohort',
+    short: 'System Design',
     issuer: 'ChaiCode',
     starts: 'starts 1 Feb 2027',
     href: 'https://www.chaicode.com/cohorts/system-design',

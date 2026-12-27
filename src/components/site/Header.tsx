@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
 import { SocialTile } from './SocialIcon'
 import { Link, useRouterState } from '@tanstack/react-router'
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import { AnimatePresence, m, useReducedMotion } from 'framer-motion'
 import { PROFILE } from '@/content'
 import { cue, isSoundOn, onSoundChange, setSound } from '@/lib/feedback'
 import { setThemeColor, currentTheme, followSystem, switchTheme, type Theme } from '@/lib/theme'
@@ -161,7 +161,7 @@ export function Header() {
 
       <AnimatePresence>
         {open && (
-          <motion.div
+          <m.div
             ref={menuRef}
             id="mobile-menu"
             className="mobile-menu"
@@ -173,14 +173,14 @@ export function Header() {
             exit={{ opacity: 0, transition: { duration: 0.15 } }}
           >
             <nav aria-label="Menu">
-              <motion.ul
+              <m.ul
                 initial="hidden"
                 animate="show"
                 variants={{ hidden: {}, show: { transition: { staggerChildren: reduce ? 0 : 0.035 } } }}
               >
                 {[...SECTIONS.map((s) => ({ ...s, kind: 'hash' as const })), ...PAGES.map((p) => ({ ...p, kind: 'page' as const }))].map(
                   (item) => (
-                    <motion.li
+                    <m.li
                       key={item.label}
                       variants={{
                         hidden: reduce ? { opacity: 0 } : { opacity: 0, x: -10 },
@@ -197,10 +197,10 @@ export function Header() {
                           {item.label}
                         </a>
                       )}
-                    </motion.li>
+                    </m.li>
                   ),
                 )}
-              </motion.ul>
+              </m.ul>
             </nav>
             <div className="mobile-menu-foot">
               <a href={PROFILE.cv} target="_blank" rel="noopener noreferrer">
@@ -219,7 +219,7 @@ export function Header() {
                 X
               </a>
             </div>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </>

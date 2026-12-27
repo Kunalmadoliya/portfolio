@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { classState, daysUntil, liveStreak, tally, workState, workStreak } from '@/lib/attendance'
-import { journeyStops, trailLayout } from '@/lib/journey'
+import { journeyStops, nearbyStops, trailLayout } from '@/lib/journey'
 import { TOPIC_IDS, TRACKS, cohortClasses, topicCount } from '@/learn'
 
 const at = (iso: string) => Date.parse(iso)
@@ -71,8 +71,16 @@ describe('journey', () => {
     const { stops, here } = journeyStops(rows, at('2026-12-27T21:00:00+05:30'))
     expect(stops[here].id).toBe('sde-2026-12-27')
     expect(stops.filter((s) => s.kind === 'goal')).toHaveLength(2)
-    expect(stops.filter((s) => s.kind === 'start')).toHaveLength(1)
     expect(new Set(stops.map((s) => s.id)).size).toBe(stops.length)
+  })
+  it('always ends the short road with the certificates to earn', () => {
+    for (const day of ['2026-12-27', '2027-04-10', '2027-12-01']) {
+      const all = journeyStops(rows, at(`${day}T21:00:00+05:30`))
+      const near = nearbyStops(all.stops, all.here, 10)
+      expect(near.stops).toHaveLength(10)
+      expect(near.stops[near.here].id).toBe(all.stops[all.here].id)
+      expect(near.stops.slice(-2).every((s) => s.kind === 'goal')).toBe(true)
+    }
   })
   it('turns back at the end of every row', () => {
     const { points } = trailLayout(12, 5, 1)

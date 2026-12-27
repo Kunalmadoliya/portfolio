@@ -4,7 +4,7 @@ import { Roadmap } from '@/components/learn/Roadmap'
 import { Stages, doneIn, progressLine } from '@/components/learn/Subjects'
 import { useLearn } from '@/components/learn/useLearn'
 import { getLearnState } from '@/lib/learn.functions'
-import { PERSON_ID, SITE_URL, ldScript, pageMeta, personSchema } from '@/lib/site'
+import { PERSON_ID, SITE_URL, breadcrumbs, ldScript, pageMeta, personSchema } from '@/lib/site'
 
 export const Route = createFileRoute('/learn/$track')({
   loader: ({ params }) => {
@@ -34,6 +34,10 @@ export const Route = createFileRoute('/learn/$track')({
               teaches: t.modules.map((m) => m.name),
               author: { '@id': PERSON_ID },
             },
+            breadcrumbs([
+              { name: 'Journey', path: '/journey' },
+              { name: t.name, path },
+            ]),
             personSchema(),
           ],
         }),

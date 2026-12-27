@@ -15,8 +15,8 @@ const ANSWER: Part[] = [
 ]
 
 const SOURCES = [
-  { n: 1, href: '#work', title: 'Work', note: `${PROJECTS.length} AI apps, most of them live` },
-  { n: 2, href: '#work', title: 'Projects', note: 'FillTheForm and PolicyExtract' },
+  { n: 1, href: '#work', title: 'Work', note: `${PROJECTS.length} apps, ${PROJECTS.filter((p) => p.demo).length} of them live` },
+  { n: 2, href: '/work', title: 'Projects', note: 'FillTheForm, PolicyExtract and more' },
   { n: 3, href: '/blog', title: 'Writing', note: 'Articles on AI and the web' },
 ]
 
@@ -62,7 +62,7 @@ export function Hero({ articleCount }: { articleCount: number }) {
       <div className="message">
         <img
           className="avatar"
-          src={PROFILE.avatar}
+          src={PROFILE.avatarHero}
           alt="Pixel-art portrait of Kunal giving a thumbs up"
           width={160}
           height={160}

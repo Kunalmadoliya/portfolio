@@ -20,6 +20,8 @@ import { Route as LearnTrackRouteImport } from './routes/learn.$track'
 import { Route as LogintheblogIndexRouteImport } from './routes/logintheblog.index'
 import { Route as NotesIndexRouteImport } from './routes/notes.index'
 import { Route as NotesTopicRouteImport } from './routes/notes.$topic'
+import { Route as WorkIndexRouteImport } from './routes/work.index'
+import { Route as WorkSlugRouteImport } from './routes/work.$slug'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
 import { Route as ApiImageIdRouteImport } from './routes/api/image.$id'
 import { Route as LogintheblogWriteIdRouteImport } from './routes/logintheblog.write.$id'
@@ -79,6 +81,16 @@ const NotesTopicRoute = NotesTopicRouteImport.update({
   path: '/notes/$topic',
   getParentRoute: () => rootRouteImport,
 } as any)
+const WorkIndexRoute = WorkIndexRouteImport.update({
+  id: '/work/',
+  path: '/work/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WorkSlugRoute = WorkSlugRouteImport.update({
+  id: '/work/$slug',
+  path: '/work/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
   id: '/api/auth/$',
   path: '/api/auth/$',
@@ -103,10 +115,12 @@ export interface FileRoutesByFullPath {
   '/blog/$slug': typeof BlogSlugRoute
   '/learn/$track': typeof LearnTrackRoute
   '/notes/$topic': typeof NotesTopicRoute
+  '/work/$slug': typeof WorkSlugRoute
   '/blog/': typeof BlogIndexRoute
   '/learn/': typeof LearnIndexRoute
   '/logintheblog/': typeof LogintheblogIndexRoute
   '/notes/': typeof NotesIndexRoute
+  '/work/': typeof WorkIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/image/$id': typeof ApiImageIdRoute
   '/logintheblog/write/$id': typeof LogintheblogWriteIdRoute
@@ -119,10 +133,12 @@ export interface FileRoutesByTo {
   '/blog/$slug': typeof BlogSlugRoute
   '/learn/$track': typeof LearnTrackRoute
   '/notes/$topic': typeof NotesTopicRoute
+  '/work/$slug': typeof WorkSlugRoute
   '/blog': typeof BlogIndexRoute
   '/learn': typeof LearnIndexRoute
   '/logintheblog': typeof LogintheblogIndexRoute
   '/notes': typeof NotesIndexRoute
+  '/work': typeof WorkIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/image/$id': typeof ApiImageIdRoute
   '/logintheblog/write/$id': typeof LogintheblogWriteIdRoute
@@ -136,10 +152,12 @@ export interface FileRoutesById {
   '/blog/$slug': typeof BlogSlugRoute
   '/learn/$track': typeof LearnTrackRoute
   '/notes/$topic': typeof NotesTopicRoute
+  '/work/$slug': typeof WorkSlugRoute
   '/blog/': typeof BlogIndexRoute
   '/learn/': typeof LearnIndexRoute
   '/logintheblog/': typeof LogintheblogIndexRoute
   '/notes/': typeof NotesIndexRoute
+  '/work/': typeof WorkIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/image/$id': typeof ApiImageIdRoute
   '/logintheblog/write/$id': typeof LogintheblogWriteIdRoute
@@ -154,10 +172,12 @@ export interface FileRouteTypes {
     | '/blog/$slug'
     | '/learn/$track'
     | '/notes/$topic'
+    | '/work/$slug'
     | '/blog/'
     | '/learn/'
     | '/logintheblog/'
     | '/notes/'
+    | '/work/'
     | '/api/auth/$'
     | '/api/image/$id'
     | '/logintheblog/write/$id'
@@ -170,10 +190,12 @@ export interface FileRouteTypes {
     | '/blog/$slug'
     | '/learn/$track'
     | '/notes/$topic'
+    | '/work/$slug'
     | '/blog'
     | '/learn'
     | '/logintheblog'
     | '/notes'
+    | '/work'
     | '/api/auth/$'
     | '/api/image/$id'
     | '/logintheblog/write/$id'
@@ -186,10 +208,12 @@ export interface FileRouteTypes {
     | '/blog/$slug'
     | '/learn/$track'
     | '/notes/$topic'
+    | '/work/$slug'
     | '/blog/'
     | '/learn/'
     | '/logintheblog/'
     | '/notes/'
+    | '/work/'
     | '/api/auth/$'
     | '/api/image/$id'
     | '/logintheblog/write/$id'
@@ -203,10 +227,12 @@ export interface RootRouteChildren {
   BlogSlugRoute: typeof BlogSlugRoute
   LearnTrackRoute: typeof LearnTrackRoute
   NotesTopicRoute: typeof NotesTopicRoute
+  WorkSlugRoute: typeof WorkSlugRoute
   BlogIndexRoute: typeof BlogIndexRoute
   LearnIndexRoute: typeof LearnIndexRoute
   LogintheblogIndexRoute: typeof LogintheblogIndexRoute
   NotesIndexRoute: typeof NotesIndexRoute
+  WorkIndexRoute: typeof WorkIndexRoute
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
   ApiImageIdRoute: typeof ApiImageIdRoute
   LogintheblogWriteIdRoute: typeof LogintheblogWriteIdRoute
@@ -291,6 +317,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof NotesTopicRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/work/': {
+      id: '/work/'
+      path: '/work'
+      fullPath: '/work/'
+      preLoaderRoute: typeof WorkIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/work/$slug': {
+      id: '/work/$slug'
+      path: '/work/$slug'
+      fullPath: '/work/$slug'
+      preLoaderRoute: typeof WorkSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/auth/$': {
       id: '/api/auth/$'
       path: '/api/auth/$'
@@ -323,10 +363,12 @@ const rootRouteChildren: RootRouteChildren = {
   BlogSlugRoute: BlogSlugRoute,
   LearnTrackRoute: LearnTrackRoute,
   NotesTopicRoute: NotesTopicRoute,
+  WorkSlugRoute: WorkSlugRoute,
   BlogIndexRoute: BlogIndexRoute,
   LearnIndexRoute: LearnIndexRoute,
   LogintheblogIndexRoute: LogintheblogIndexRoute,
   NotesIndexRoute: NotesIndexRoute,
+  WorkIndexRoute: WorkIndexRoute,
   ApiAuthSplatRoute: ApiAuthSplatRoute,
   ApiImageIdRoute: ApiImageIdRoute,
   LogintheblogWriteIdRoute: LogintheblogWriteIdRoute,

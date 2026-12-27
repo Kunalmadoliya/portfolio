@@ -1,4 +1,3 @@
-import { Link } from '@tanstack/react-router'
 import {
   STATE_LABEL,
   WORK_KINDS,
@@ -72,31 +71,18 @@ export function StopDetail({
       <div className="stop-detail-main">
         <p className="stop-detail-name">{stop.name}</p>
         <p className="stop-detail-note">
-          {stop.kind === 'start'
-            ? `${formatClassDate(stop.date)}. My second cohort joins the road here.`
-            : stop.note}
+          {stop.note}
         </p>
       </div>
-      {stop.kind === 'start' ? (
-        <Link
-          to="/learn/$track"
-          params={{ track: 'system-design' }}
-          className="btn"
-          data-hover
-        >
-          See the roadmap
-        </Link>
-      ) : (
-        <a
-          href={stop.href}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="btn"
-          data-hover
-        >
-          {stop.kind === 'earned' ? 'Verify certificate' : 'See the cohort'}
-        </a>
-      )}
+      <a
+        href={stop.href}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="btn"
+        data-hover
+      >
+        {stop.kind === 'earned' ? 'Verify certificate' : 'See the cohort'}
+      </a>
     </div>
   )
 }

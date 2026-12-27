@@ -23,12 +23,13 @@ export const Route = createFileRoute('/llms.txt')({
           `- X: ${PROFILE.x}${MANUAL_STATS.xFollowers ? ` (${MANUAL_STATS.xFollowers} followers)` : ''}`,
           `- dev.to: ${PROFILE.devto}`,
           ``,
-          `## AI projects`,
+          `## Projects`,
           ``,
           ...PROJECTS.map(
             (p) =>
-              `- [${p.name}](${p.demo ?? p.code}): ${p.summary} ${p.why}` +
-              (p.code && p.demo ? ` Code: ${p.code}` : ''),
+              `- [${p.name}](${SITE_URL}/work/${p.slug}): ${p.summary} ${p.why}` +
+              (p.demo ? ` Live: ${p.demo}` : '') +
+              (p.code ? ` Code: ${p.code}` : ''),
           ),
           ``,
           `## Internship and freelance work`,

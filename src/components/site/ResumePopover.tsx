@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react'
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import { AnimatePresence, m, useReducedMotion } from 'framer-motion'
 import { PROFILE } from '@/content'
 import { cue } from '@/lib/feedback'
 
@@ -76,7 +76,7 @@ export function ResumePopover() {
 
       <AnimatePresence>
         {open && (
-          <motion.div
+          <m.div
             id={id}
             role="dialog"
             aria-label="Resume preview"
@@ -103,7 +103,7 @@ export function ResumePopover() {
                 Open full
               </a>
             </div>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </div>

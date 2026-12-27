@@ -30,7 +30,7 @@ export const Route = createFileRoute('/')({
       ],
       links: [
         ...base.links,
-        { rel: 'preload', as: 'image', href: PROFILE.avatar, fetchPriority: 'high' },
+        { rel: 'preload', as: 'image', href: PROFILE.avatarHero, fetchPriority: 'high' },
       ],
     }
   },

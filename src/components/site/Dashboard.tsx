@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { motion, useInView, useReducedMotion } from 'framer-motion'
+import { m, useInView, useReducedMotion } from 'framer-motion'
 import { MANUAL_STATS, PROFILE } from '@/content'
 import type { Stats } from '@/lib/data'
 import { SocialTile, type Social } from './SocialIcon'
@@ -126,7 +126,7 @@ export function Dashboard({ stats }: { stats: Stats }) {
         </p>
       </div>
 
-      <motion.ul
+      <m.ul
         className="platforms"
         initial={reduce ? false : 'hidden'}
         whileInView="shown"
@@ -134,7 +134,7 @@ export function Dashboard({ stats }: { stats: Stats }) {
         variants={{ shown: { transition: { staggerChildren: 0.09 } } }}
       >
         {platforms.map((p) => (
-          <motion.li
+          <m.li
             key={p.name}
             className={`platform platform-${p.icon}`}
             variants={{
@@ -167,9 +167,9 @@ export function Dashboard({ stats }: { stats: Stats }) {
                 {p.short}
               </span>
             </a>
-          </motion.li>
+          </m.li>
         ))}
-      </motion.ul>
+      </m.ul>
 
       <div className="activity">
         <div className="activity-head">

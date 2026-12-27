@@ -1,6 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { loadAllArticles } from '@/lib/articles.server'
-import { SITE_URL } from '@/lib/site'
+import { PROJECTS } from '@/content'
+import { SITE_URL, UPDATED } from '@/lib/site'
 import { NOTE_TOPICS } from '@/notes'
 import { TRACKS } from '@/learn'
 
@@ -15,17 +16,18 @@ export const Route = createFileRoute('/sitemap.xml')({
     handlers: {
       GET: async () => {
         const articles = await loadAllArticles().catch(() => [])
-        const today = new Date().toISOString().slice(0, 10)
-        const newest = articles[0]?.publishedAt.slice(0, 10) ?? today
+        const newest = articles[0]?.publishedAt.slice(0, 10) ?? UPDATED
         const pages = Math.max(1, Math.ceil(articles.length / PER_PAGE))
 
         const urls: { loc: string; lastmod: string; changefreq: string; priority: string; image?: string }[] = [
-          { loc: `${SITE_URL}/`, lastmod: today, changefreq: 'weekly', priority: '1.0', image: `${SITE_URL}/og-image.jpg` },
+          { loc: `${SITE_URL}/`, lastmod: UPDATED, changefreq: 'weekly', priority: '1.0', image: `${SITE_URL}/og-image.jpg` },
           { loc: `${SITE_URL}/blog`, lastmod: newest, changefreq: 'weekly', priority: '0.9' },
-          { loc: `${SITE_URL}/notes`, lastmod: today, changefreq: 'monthly', priority: '0.8' },
-          { loc: `${SITE_URL}/journey`, lastmod: today, changefreq: 'daily', priority: '0.8' },
-          ...TRACKS.map((t) => ({ loc: `${SITE_URL}/learn/${t.slug}`, lastmod: today, changefreq: 'weekly', priority: '0.7' })),
-          ...NOTE_TOPICS.map((t) => ({ loc: `${SITE_URL}/notes/${t.slug}`, lastmod: today, changefreq: 'monthly', priority: '0.7' })),
+          { loc: `${SITE_URL}/notes`, lastmod: UPDATED, changefreq: 'monthly', priority: '0.8' },
+          { loc: `${SITE_URL}/journey`, lastmod: UPDATED, changefreq: 'daily', priority: '0.8' },
+          { loc: `${SITE_URL}/work`, lastmod: UPDATED, changefreq: 'monthly', priority: '0.9' },
+          ...PROJECTS.map((p) => ({ loc: `${SITE_URL}/work/${p.slug}`, lastmod: UPDATED, changefreq: 'monthly', priority: '0.8', image: `${SITE_URL}${p.preview}` })),
+          ...TRACKS.map((t) => ({ loc: `${SITE_URL}/learn/${t.slug}`, lastmod: UPDATED, changefreq: 'weekly', priority: '0.7' })),
+          ...NOTE_TOPICS.map((t) => ({ loc: `${SITE_URL}/notes/${t.slug}`, lastmod: UPDATED, changefreq: 'monthly', priority: '0.7' })),
           ...Array.from({ length: pages - 1 }, (_, i) => ({
             loc: `${SITE_URL}/blog?page=${i + 2}`,
             lastmod: newest,
@@ -39,7 +41,7 @@ export const Route = createFileRoute('/sitemap.xml')({
             priority: '0.7',
             image: a.cover ?? undefined,
           })),
-          { loc: `${SITE_URL}/kunalmadoliya-resume.pdf`, lastmod: today, changefreq: 'monthly', priority: '0.5' },
+          { loc: `${SITE_URL}/kunalmadoliya-resume.pdf`, lastmod: UPDATED, changefreq: 'monthly', priority: '0.5' },
         ]
 
         const body =

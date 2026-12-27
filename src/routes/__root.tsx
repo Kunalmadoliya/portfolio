@@ -1,5 +1,6 @@
 import { QueryClientProvider } from '@tanstack/react-query'
 import { THEME_SCRIPT } from "@/lib/theme";
+import { LazyMotion } from 'framer-motion'
 import type { QueryClient } from '@tanstack/react-query'
 
 import {
@@ -19,6 +20,8 @@ import { Footer } from "@/components/site/Footer";
 import { HoverPreview } from "@/components/site/HoverPreview";
 import { attachGlobalFeedback, initFeedback } from "@/lib/feedback";
 import { KEYWORDS, SITE_NAME } from "@/lib/site";
+
+const loadMotion = () => import("@/lib/motion").then((m) => m.default);
 
 function NotFoundComponent() {
   return (
@@ -102,12 +105,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:creator", content: "@Kunalmadoliya" },
     ],
     links: [
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap",
-      },
+      { rel: "preload", as: "font", type: "font/woff2", href: "/fonts/schibsted-grotesk.woff2", crossOrigin: "anonymous" },
       { rel: "stylesheet", href: appCss },
       { rel: "icon", href: "/favicon.ico", sizes: "32x32" },
       { rel: "icon", type: "image/png", sizes: "32x32", href: "/favicon-32.png" },
@@ -156,6 +154,7 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
+      <LazyMotion features={loadMotion} strict>
       <a className="skip" href="#main">
         Skip to content
       </a>
@@ -163,6 +162,7 @@ function RootComponent() {
       <Outlet />
       <Footer />
       <HoverPreview />
+      </LazyMotion>
     </QueryClientProvider>
   );
 }

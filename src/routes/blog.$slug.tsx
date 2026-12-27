@@ -1,5 +1,5 @@
 import { Link, createFileRoute, notFound } from '@tanstack/react-router'
-import { motion, useReducedMotion, useScroll, useSpring } from 'framer-motion'
+import { m, useReducedMotion, useScroll, useSpring } from 'framer-motion'
 import { useRef } from 'react'
 import { AuthorCard } from '@/components/blog/AuthorCard'
 import { Highlighter } from '@/components/blog/Highlighter'
@@ -107,7 +107,7 @@ function ArticlePage() {
 
   return (
     <main id="main" className="blog wrap">
-      {!reduce && <motion.div className="read-progress" style={{ scaleX: progress }} aria-hidden="true" />}
+      {!reduce && <m.div className="read-progress" style={{ scaleX: progress }} aria-hidden="true" />}
 
       <nav aria-label="Breadcrumb" className="crumbs">
         <Link to="/" data-hover>
@@ -130,7 +130,7 @@ function ArticlePage() {
             <p className="post-lead">{a.description}</p>
           )}
           <div className="byline">
-            <img src={PROFILE.avatar} alt="" width={96} height={96} />
+            <img src={PROFILE.avatarHero} alt="" width={96} height={96} />
             <p>
               <Link to="/" data-hover>
                 Kunal Madoliya

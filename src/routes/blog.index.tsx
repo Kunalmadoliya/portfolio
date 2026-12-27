@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, createFileRoute, useNavigate } from '@tanstack/react-router'
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import { AnimatePresence, m, useReducedMotion } from 'framer-motion'
 import { AuthorCard } from '@/components/blog/AuthorCard'
 import { getBlogData } from '@/lib/data'
 import type { ArticleSummary } from '@/lib/data'
@@ -171,7 +171,7 @@ function BlogPage() {
             to="/blog"
             search={(s: BlogSearch) => ({ ...s, tag: undefined, page: undefined })}
             className="tag"
-            aria-pressed={!search.tag}
+            data-on={!search.tag}
             resetScroll={false}
             data-hover
           >
@@ -183,7 +183,7 @@ function BlogPage() {
               to="/blog"
               search={(s: BlogSearch) => ({ ...s, tag: search.tag === t ? undefined : t, page: undefined })}
               className="tag"
-              aria-pressed={search.tag === t}
+              data-on={search.tag === t}
               resetScroll={false}
               data-hover
             >
@@ -200,7 +200,7 @@ function BlogPage() {
       </p>
 
       <AnimatePresence mode="wait" initial={false}>
-        <motion.ol
+        <m.ol
           key={key}
           className="posts"
           initial="hidden"
@@ -209,7 +209,7 @@ function BlogPage() {
           variants={{ show: { transition: { staggerChildren: reduce ? 0 : 0.04 } } }}
         >
           {items.map((a, i) => (
-            <motion.li
+            <m.li
               key={a.id}
               className={i === 0 ? 'post-card post-lead-card' : 'post-card'}
               variants={{
@@ -218,9 +218,9 @@ function BlogPage() {
               }}
             >
               <PostCard article={a} first={i === 0} />
-            </motion.li>
+            </m.li>
           ))}
-        </motion.ol>
+        </m.ol>
       </AnimatePresence>
 
       {items.length === 0 && (
@@ -273,7 +273,7 @@ function BlogPage() {
                   data-hover
                 >
                   {p}
-                  {p === page && <motion.span layoutId="page-dot" className="page-dot" aria-hidden="true" />}
+                  {p === page && <m.span layoutId="page-dot" className="page-dot" aria-hidden="true" />}
                 </Link>
               </li>
             ))}
@@ -305,13 +305,18 @@ function BlogPage() {
   )
 }
 
+function coverSizes(cover: string) {
+  if (!cover.includes('width=1000,height=420')) return undefined
+  return [500, 750, 1000].map((w) => `${cover.replace('width=1000,height=420', `width=${w},height=${w * 0.42}`)} ${w}w`).join(', ')
+}
+
 function PostCard({ article: a, first }: { article: ArticleSummary; first: boolean }) {
   const day = new Date(a.publishedAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata' })
   return (
     <Link to="/blog/$slug" params={{ slug: a.slug }} className="post-card-link" data-hover>
       <span className="post-card-cover" aria-hidden="true">
         {a.cover ? (
-          <img src={a.cover} alt="" loading={first ? 'eager' : 'lazy'} fetchPriority={first ? 'high' : 'auto'} decoding="async" width={1000} height={420} />
+          <img src={a.cover} srcSet={coverSizes(a.cover)} sizes={first ? '(max-width: 820px) 92vw, 40rem' : '(max-width: 640px) 92vw, 34rem'} alt="" loading={first ? 'eager' : 'lazy'} fetchPriority={first ? 'high' : 'auto'} decoding="async" width={1000} height={420} />
         ) : (
           <span className="post-card-blank">{a.tags[0] ?? 'blog'}</span>
         )}

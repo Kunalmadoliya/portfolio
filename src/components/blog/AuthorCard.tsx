@@ -14,7 +14,7 @@ export function AuthorCard({ stats, compact = false }: { stats?: Stats; compact?
     <div className={`author${compact ? ' author-compact' : ''}`} itemScope itemType="https://schema.org/Person">
       <Link to="/" className="author-photo" aria-label="Kunal Madoliya, home page">
         <img
-          src={PROFILE.avatar}
+          src={PROFILE.avatarHero}
           alt="Pixel-art portrait of Kunal Madoliya"
           width={120}
           height={120}

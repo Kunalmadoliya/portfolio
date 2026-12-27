@@ -1,12 +1,15 @@
 import { CLIENT_WORK, EXPERIENCE, MANUAL_STATS, PROFILE, PROJECTS, CERTIFICATES } from '@/content'
+import type { Project } from '@/content'
 
 export const SITE_URL = 'https://www.kunalmadoliya.me'
 export const SITE_NAME = 'Kunal Madoliya'
 export const OG_IMAGE = `${SITE_URL}/og-image.jpg`
 
+export const UPDATED = '2026-12-27'
+
 export const TITLE = 'Kunal Madoliya | AI Engineer building RAG apps and AI agents'
 export const DESCRIPTION =
-  "Kunal Madoliya is an AI engineer in New Delhi. I build AI apps for real problems: RAG systems, AI agents, and a form builder that writes forms from one sentence."
+  "Kunal Madoliya is an AI engineer in New Delhi. I build RAG apps and AI agents for real problems, like Joblessly, which finds HR contacts for job seekers."
 
 export const KEYWORDS = [
   'Kunal Madoliya',
@@ -26,6 +29,7 @@ export const KEYWORDS = [
   'Full stack AI developer',
   'TypeScript',
   'Next.js',
+  'Joblessly',
   'PolicyExtract',
   'FillTheForm',
   'CopyPenLM',
@@ -163,6 +167,27 @@ export function personSchema() {
   }
 }
 
+export function breadcrumbs(trail: { name: string; path: string }[]) {
+  return {
+    '@type': 'BreadcrumbList',
+    itemListElement: [{ name: 'Home', path: '/' }, ...trail].map((b, i) => ({ '@type': 'ListItem', position: i + 1, name: b.name, item: absolute(b.path) })),
+  }
+}
+
+export function appSchema(p: Project) {
+  return {
+    '@type': 'SoftwareApplication',
+    name: p.name,
+    description: p.summary,
+    applicationCategory: 'WebApplication',
+    operatingSystem: 'Web',
+    url: p.demo ?? `${SITE_URL}/work/${p.slug}`,
+    ...(p.code ? { sameAs: p.code } : {}),
+    author: { '@id': PERSON_ID },
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  }
+}
+
 export function homeSchema() {
   return {
     '@context': 'https://schema.org',
@@ -183,26 +208,16 @@ export function homeSchema() {
         name: TITLE,
         isPartOf: { '@id': `${SITE_URL}/#website` },
         mainEntity: { '@id': PERSON_ID },
-        dateModified: new Date().toISOString().slice(0, 10),
+        dateModified: UPDATED,
       },
       personSchema(),
       {
         '@type': 'ItemList',
-        name: 'AI apps built by Kunal Madoliya',
+        name: 'Apps built by Kunal Madoliya',
         itemListElement: PROJECTS.map((p, i) => ({
           '@type': 'ListItem',
           position: i + 1,
-          item: {
-            '@type': 'SoftwareApplication',
-            name: p.name,
-            description: p.summary,
-            applicationCategory: 'WebApplication',
-            operatingSystem: 'Web',
-            url: p.demo ?? p.code,
-            ...(p.code ? { codeRepository: p.code } : {}),
-            author: { '@id': PERSON_ID },
-            offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-          },
+          item: appSchema(p),
         })),
       },
       {

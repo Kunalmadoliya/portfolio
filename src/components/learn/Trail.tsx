@@ -1,5 +1,6 @@
 import type { CSSProperties } from 'react'
 import { PROFILE } from '@/content'
+import { MysteryCertificate } from './MysteryCertificate'
 import { STATE_LABEL, classState, formatClassDate } from '@/lib/attendance'
 import { trailLayout } from '@/lib/journey'
 import type { Stop } from '@/lib/journey'
@@ -9,8 +10,7 @@ const percent = (n: number, of: number) => `${((n / of) * 100).toFixed(3)}%`
 
 function look(stop: Stop, now: number, known: boolean) {
   if (stop.kind === 'earned') return { state: 'earned', face: null, label: `${stop.name}: certificate earned` }
-  if (stop.kind === 'goal') return { state: 'goal', face: '?', label: `${stop.name}: certificate not earned yet` }
-  if (stop.kind === 'start') return { state: 'start', face: 'SD', label: `${stop.name}, ${formatClassDate(stop.date)}` }
+  if (stop.kind === 'goal') return { state: 'goal', face: null, label: `${stop.name}: certificate not earned yet` }
   const state = classState(stop.row, now)
   const number = /(\d+)\s*$/.exec(stop.row.title)?.[1] ?? stop.row.title.charAt(0)
   if (!known) return { state: 'upcoming', face: number, label: `${stop.row.title}, ${formatClassDate(stop.row.date)}` }
@@ -18,7 +18,8 @@ function look(stop: Stop, now: number, known: boolean) {
 }
 
 function Face({ stop, state, face }: { stop: Stop; state: string; face: string | null }) {
-  if (stop.kind === 'earned') return <img src={stop.image} alt="" width={1000} height={708} />
+  if (stop.kind === 'earned') return <img src={stop.tiny} alt="" width={240} height={170} loading="lazy" decoding="async" />
+  if (stop.kind === 'goal') return <MysteryCertificate />
   if (state === 'live' || state === 'missed') {
     return (
       <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -88,7 +89,7 @@ export function Trail({ stops, here, now, known = true, selected, onSelect }: { 
                   {inside}
                 </span>
               )}
-              {i === here && <img className="trail-me" src={PROFILE.avatar} alt="" width={96} height={96} />}
+              {i === here && <img className="trail-me" src={PROFILE.avatarSmall} alt="" width={96} height={96} />}
               {stop.kind === 'class' && stop.month && (
                 <span className="trail-month" aria-hidden="true">
                   {stop.month}

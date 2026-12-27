@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring } from 'framer-motion'
+import { AnimatePresence, m, useMotionValue, useReducedMotion, useSpring } from 'framer-motion'
 
 const W = 320
 const H = 200
@@ -74,14 +74,14 @@ export function HoverPreview() {
   if (!enabled) return null
 
   return (
-    <motion.div
+    <m.div
       className="hover-preview"
       style={{ left: reduce ? x : sx, top: reduce ? y : sy, width: W, height: H }}
       aria-hidden="true"
     >
       <AnimatePresence>
         {src && (
-          <motion.div
+          <m.div
             key={src}
             className="hover-preview-card"
             initial={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.94, rotate: -1.5 }}
@@ -91,9 +91,9 @@ export function HoverPreview() {
           >
             <img src={src} alt="" />
             {label && <span className="hover-preview-label">{label}</span>}
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
-    </motion.div>
+    </m.div>
   )
 }
