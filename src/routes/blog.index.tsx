@@ -149,7 +149,7 @@ function BlogPage() {
 
       <header className="blog-top">
         <h1 className="blog-title">Writing about building with AI, in plain English</h1>
-        <AuthorCard stats={stats} compact />
+        <AuthorCard stats={stats} />
       </header>
 
       <div className="blog-tools" ref={listRef}>

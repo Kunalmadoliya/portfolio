@@ -201,7 +201,7 @@ function ArticlePage() {
           )}
         </footer>
 
-        <AuthorCard compact />
+        <AuthorCard />
       </article>
 
       <Highlighter key={a.slug} slug={a.slug} title={a.title} url={`${SITE_URL}/blog/${a.slug}`} proseRef={proseRef} />

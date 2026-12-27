@@ -855,18 +855,22 @@ html.js .hero-foot:not(.in) { opacity: 0; transform: translateY(6px); animation:
 .crumb-current { max-width: 40ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ink); }
 
 .blog-head { padding: 2.5rem 0 2rem; border-bottom: 1.5px solid var(--ink); }
+.author { display: grid; grid-template-columns: 10rem minmax(0, 1fr); gap: 1.6rem; align-items: center; }
+.author-photo { display: block; overflow: hidden; border-radius: 20px; }
+.author-photo img { display: block; width: 100%; height: auto; aspect-ratio: 1; background: var(--heat); scale: 1.06; transition: scale 0.25s var(--ease-out); }
+.author-name { margin: 0; font-size: var(--t-lg); font-weight: 650; line-height: 1.15; letter-spacing: -0.03em; }
+.author-bio { margin: 0.45rem 0 0; max-width: 28em; line-height: 1.4; color: var(--graphite); text-wrap: pretty; }
+.author-facts { margin: 0.45rem 0 0; font-size: var(--t-sm); color: var(--graphite); }
+.author-facts b { font-weight: 600; color: var(--ink); }
+.author-links { list-style: none; display: flex; gap: 0.6rem; margin: 1rem 0 0; padding: 0; }
+.author-links a { display: block; border-radius: 10px; transition: translate 0.16s var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { .author-photo:hover img { scale: 1.12; } .author-links a:hover { translate: 0 -2px; } }
+@media (prefers-reduced-motion: reduce) { .author-photo img, .author-links a { transition: none; } .author-photo:hover img { scale: 1.06; } .author-links a:hover { translate: none; } }
 .blog-title { margin: 2.25rem 0 0; max-width: 18em; font-size: clamp(2rem, 5vw, 3.4rem); font-weight: 600; letter-spacing: -0.035em; line-height: 1.04; text-wrap: balance; }
 
-.author { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 1.5rem; align-items: center; }
-.author-photo img { display: block; width: 100%; height: auto; aspect-ratio: 1; border: 1.5px solid var(--ink); border-radius: 12px; image-rendering: pixelated; background: var(--heat); }
-.author-name { margin: 0; font-size: var(--t-lg); font-weight: 700; letter-spacing: -0.02em; }
-.author-name a:hover { color: var(--signal); }
-.author-bio { margin: 0.35rem 0 0; max-width: 38em; color: var(--graphite); }
-.author-links { display: flex; flex-wrap: wrap; gap: 0.25rem 1.1rem; margin-top: 0.8rem; font-size: var(--t-sm); font-weight: 600; }
-.author-links a { color: var(--signal); }
-.author-links a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
 @media (max-width: 560px) {
-  .author { grid-template-columns: 5rem minmax(0, 1fr); gap: 1rem; align-items: start; }
+  .author { grid-template-columns: 6.5rem minmax(0, 1fr); gap: 1.1rem; align-items: start; }
+  .author-photo { border-radius: 14px; }
 }
 
 .blog-tools { display: grid; gap: 1rem; padding-top: 2rem; scroll-margin-top: 5rem; }
@@ -1490,14 +1494,8 @@ button.step:active { scale: 0.94; }
 .work-late { color: var(--miss); }
 .desk-form .desk-link { flex: 1 1 18rem; }
 
-.blog-top { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 2rem 4rem; align-items: end; padding: 2rem 0 1rem; }
+.blog-top { display: grid; grid-template-columns: minmax(0, 1fr) 27rem; gap: 2.5rem 4rem; align-items: center; padding: 2rem 0 1rem; }
 .blog-top .blog-title { margin: 0; }
-.author-compact { grid-template-columns: 4rem minmax(0, 1fr); gap: 1.1rem; align-items: start; }
-.author-compact .author-name { font-size: var(--t-base); }
-.author-compact .author-bio { margin-top: 0.1rem; font-size: var(--t-sm); }
-.author-compact .author-links { margin-top: 0.5rem; }
-.author-facts { list-style: none; display: flex; flex-wrap: wrap; gap: 0.1rem 1rem; margin: 0.4rem 0 0; padding: 0; font-size: var(--t-sm); color: var(--graphite); }
-.author-facts strong { color: var(--ink); }
 .blog-tools { grid-template-columns: minmax(14rem, 20rem) minmax(0, 1fr); align-items: center; gap: 1rem 2.5rem; }
 .blog-tools .search { height: 2.75rem; padding: 0; border: 0; border-bottom: 1.5px solid var(--ink); border-radius: 0; background: none; }
 .blog-tools .search:focus-within { box-shadow: 0 1.5px 0 var(--signal); border-color: var(--signal); }
@@ -1716,3 +1714,4 @@ button.page { padding: 0; border: 0; background: none; font: 500 1rem/1 var(--sa
   .app-head { padding: 1.5rem 0 2.25rem; }
 }
 .journey-block h2 + .subjects { margin-top: 2.25rem; }
+@media (max-width: 1080px) { .blog-top { grid-template-columns: minmax(0, 1fr); } }
