@@ -1,9 +1,3 @@
-// dev.to puts its own widgets into an article's HTML: link cards, an author card with a
-// Follow button, and tweet iframes that rely on dev.to's scripts. None of that works or
-// looks right outside dev.to, so each one is swapped for a small card of our own.
-//
-// Cards are built from <a> and <span> only, because some embeds sit inside a <p>.
-
 import { PROFILE } from '@/content'
 
 const DEVTO_USER = PROFILE.devtoUser
@@ -18,13 +12,11 @@ function formatDate(iso: string) {
   return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
 }
 
-/** dev.to links to my own articles open the same article on this site instead. */
 function localHref(url: string) {
   const m = url.match(new RegExp(`^https?://dev\\.to/${DEVTO_USER}/([a-z0-9-]+)/?$`, 'i'))
   return m ? `/blog/${m[1]}` : null
 }
 
-/** Find the element that opens at `start` and return where its matching close tag ends. */
 function blockEnd(html: string, start: number, tag = 'div') {
   const re = new RegExp(`<${tag}\\b|</${tag}>`, 'gi')
   re.lastIndex = start

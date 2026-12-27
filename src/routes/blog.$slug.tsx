@@ -3,18 +3,18 @@ import { motion, useReducedMotion, useScroll, useSpring } from 'framer-motion'
 import { useRef } from 'react'
 import { AuthorCard } from '@/components/blog/AuthorCard'
 import { Highlighter } from '@/components/blog/Highlighter'
+import { PostBody } from '@/components/blog/PostBody'
 import { getArticle } from '@/lib/data'
+import { PROFILE } from '@/content'
 import { notesForTags } from '@/notes'
 import { ShareLinks } from '@/components/site/ShareLinks'
-import { PERSON_ID, SITE_URL, pageMeta, personSchema, ldScript } from '@/lib/site'
+import { PERSON_ID, SITE_URL, absolute, pageMeta, personSchema, ldScript } from '@/lib/site'
 
 export const Route = createFileRoute('/blog/$slug')({
   loader: async ({ params }) => {
-    try {
-      return await getArticle({ data: params.slug })
-    } catch {
-      throw notFound()
-    }
+    const found = await getArticle({ data: params.slug })
+    if (!found) throw notFound()
+    return found
   },
   staleTime: 10 * 60_000,
   head: ({ loaderData, params }) => {
@@ -25,7 +25,7 @@ export const Route = createFileRoute('/blog/$slug')({
       title: `${a.title} | Kunal Madoliya`.length <= 62 ? `${a.title} | Kunal Madoliya` : a.title,
       description: a.description,
       path,
-      image: a.cover ?? undefined,
+      image: a.cover ? absolute(a.cover) : undefined,
       type: 'article',
     })
     return {
@@ -42,19 +42,23 @@ export const Route = createFileRoute('/blog/$slug')({
                 mainEntityOfPage: `${SITE_URL}${path}`,
                 datePublished: a.publishedAt,
                 dateModified: a.editedAt ?? a.publishedAt,
-                ...(a.cover ? { image: [a.cover] } : {}),
+                ...(a.cover ? { image: [absolute(a.cover)] } : {}),
                 keywords: a.tags.join(', '),
                 timeRequired: `PT${a.readingMinutes}M`,
                 inLanguage: 'en',
                 author: { '@id': PERSON_ID },
                 publisher: { '@id': PERSON_ID },
                 isPartOf: { '@id': `${SITE_URL}/blog#blog` },
-                sameAs: a.url,
-                interactionStatistic: {
-                  '@type': 'InteractionCounter',
-                  interactionType: 'https://schema.org/LikeAction',
-                  userInteractionCount: a.reactions,
-                },
+                ...(a.source === 'devto'
+                  ? {
+                      sameAs: a.url,
+                      interactionStatistic: {
+                        '@type': 'InteractionCounter',
+                        interactionType: 'https://schema.org/LikeAction',
+                        userInteractionCount: a.reactions,
+                      },
+                    }
+                  : {}),
               },
               {
                 '@type': 'BreadcrumbList',
@@ -95,6 +99,7 @@ export const Route = createFileRoute('/blog/$slug')({
 
 function ArticlePage() {
   const { article: a, more } = Route.useLoaderData()
+  const quizSize = a.segments.filter((s) => s.type === 'quiz').length
   const reduce = useReducedMotion()
   const { scrollYProgress } = useScroll()
   const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 30 })
@@ -119,34 +124,45 @@ function ArticlePage() {
       </nav>
 
       <article className="post-page">
-        <AuthorCard compact />
-
         <header className="post-header">
-          <p className="post-meta">
-            <time dateTime={a.publishedAt}>{a.date}</time>
-            <span>{a.readingMinutes} min read</span>
-            <span>{a.reactions} reactions</span>
-          </p>
           <h1 className="post-h1">{a.title}</h1>
           {a.description && !/(\.\.\.|…)$/.test(a.description.trim()) && (
             <p className="post-lead">{a.description}</p>
           )}
-          <ul className="post-tags" aria-label="Topics">
-            {a.tags.map((t) => (
-              <li key={t}>
-                <Link to="/blog" search={{ tag: t }} className="tag" data-hover>
-                  #{t}
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <div className="byline">
+            <img src={PROFILE.avatar} alt="" width={96} height={96} />
+            <p>
+              <Link to="/" data-hover>
+                Kunal Madoliya
+              </Link>
+              <span>
+                <time dateTime={a.publishedAt}>{a.date}</time>, {a.readingMinutes} min read
+                {a.reactions !== null && `, ${a.reactions} reactions`}
+              </span>
+            </p>
+            {quizSize > 0 && (
+              <a href="#quiz" className="byline-quiz" data-hover>
+                {quizSize === 1 ? 'Quiz at the end' : `${quizSize}-question quiz at the end`}
+              </a>
+            )}
+          </div>
         </header>
 
         {a.cover && (
           <img className="post-hero" src={a.cover} alt="" width={1000} height={420} fetchPriority="high" />
         )}
 
-        <div className="prose" ref={proseRef} dangerouslySetInnerHTML={{ __html: a.html }} />
+        <PostBody key={a.slug} postId={String(a.id)} segments={a.segments} title={a.title} url={`${SITE_URL}/blog/${a.slug}`} proseRef={proseRef} />
+
+        <ul className="post-tags" aria-label="Topics">
+          {a.tags.map((t) => (
+            <li key={t}>
+              <Link to="/blog" search={{ tag: t }} className="tag" data-hover>
+                #{t}
+              </Link>
+            </li>
+          ))}
+        </ul>
 
         {notesForTags(a.tags).length > 0 && (
           <aside className="post-notes" aria-label="Related notes">
@@ -168,13 +184,24 @@ function ArticlePage() {
         <ShareLinks label="Share this article" text={a.title} />
 
         <footer className="post-end">
-          <p>
-            First published on dev.to, where you can react and leave a comment.
-          </p>
-          <a className="btn btn-solid" href={a.url} target="_blank" rel="noopener noreferrer" data-hover>
-            Discuss on dev.to
-          </a>
+          {a.source === 'devto' ? (
+            <>
+              <p>First published on dev.to, where you can react and leave a comment.</p>
+              <a className="btn btn-solid" href={a.url} target="_blank" rel="noopener noreferrer" data-hover>
+                Discuss on dev.to
+              </a>
+            </>
+          ) : (
+            <>
+              <p>Spotted a mistake, or want to talk about it?</p>
+              <a className="btn btn-solid" href={PROFILE.x} target="_blank" rel="noopener noreferrer" data-hover>
+                Message me on X
+              </a>
+            </>
+          )}
         </footer>
+
+        <AuthorCard compact />
       </article>
 
       <Highlighter key={a.slug} slug={a.slug} title={a.title} url={`${SITE_URL}/blog/${a.slug}`} proseRef={proseRef} />

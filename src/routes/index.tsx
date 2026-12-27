@@ -6,12 +6,17 @@ import { Dashboard } from '@/components/site/Dashboard'
 import { Writing } from '@/components/site/Writing'
 import { Experience } from '@/components/site/Experience'
 import { Contact } from '@/components/site/Contact'
+import { Learning } from '@/components/site/Learning'
+import { getLearnState } from '@/lib/learn.functions'
 import { getHomeData } from '@/lib/data'
 import { DESCRIPTION, TITLE, homeSchema, pageMeta, ldScript } from '@/lib/site'
 import { PROFILE } from '@/content'
 
 export const Route = createFileRoute('/')({
-  loader: () => getHomeData(),
+  loader: async () => {
+    const [home, learn] = await Promise.all([getHomeData(), getLearnState()])
+    return { ...home, learn }
+  },
   staleTime: 5 * 60_000,
   head: () => {
     const base = pageMeta({ title: TITLE, description: DESCRIPTION, path: '/', type: 'profile' })
@@ -33,7 +38,7 @@ export const Route = createFileRoute('/')({
 })
 
 function HomePage() {
-  const { articles, stats } = Route.useLoaderData()
+  const { articles, stats, learn } = Route.useLoaderData()
 
   return (
     <main id="main">
@@ -41,6 +46,7 @@ function HomePage() {
       <Work />
       <ClientWork />
       <Dashboard stats={stats} />
+      <Learning initial={learn} />
       <Writing articles={articles} />
       <Experience />
       <Contact />

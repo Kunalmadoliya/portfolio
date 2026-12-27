@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import { Link } from '@tanstack/react-router'
 import { PROFILE, PROJECTS } from '@/content'
 import { ResumePopover } from './ResumePopover'
 
@@ -33,7 +34,6 @@ function tokenize(parts: Part[]): Token[] {
 
 export function Hero({ articleCount }: { articleCount: number }) {
   const tokens = useMemo(() => tokenize(ANSWER), [])
-  // Server render shows the full answer; the client replays the stream.
   const [shown, setShown] = useState(tokens.length)
   const [live, setLive] = useState(false)
   const done = shown >= tokens.length
@@ -55,6 +55,10 @@ export function Hero({ articleCount }: { articleCount: number }) {
 
   return (
     <section id="top" className="hero wrap" aria-labelledby="hero-name">
+      <Link to="/journey" className="whats-new" data-hover>
+        <span className="new-tag">New</span>
+        <span className="whats-new-text">My 2027 plans. Can I do this?</span>
+      </Link>
       <div className="message">
         <img
           className="avatar"

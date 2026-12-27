@@ -8,6 +8,7 @@ import tailwindcss from '@tailwindcss/vite'
 import { nitro } from 'nitro/vite'
 
 const PAGE_CACHE = 'public, max-age=0, s-maxage=300, stale-while-revalidate=86400'
+const LIVE_CACHE = 'public, max-age=0, s-maxage=30, stale-while-revalidate=300'
 
 const config = defineConfig({
   resolve: { tsconfigPaths: true },
@@ -15,13 +16,15 @@ const config = defineConfig({
     devtools(),
     nitro({
       rollupConfig: { external: [/^@sentry\//] },
-      // Let Vercel's CDN keep pages for 5 minutes and serve a stale copy while it refreshes,
-      // so visitors and crawlers rarely wait on the server.
       routeRules: {
         '/': { headers: { 'cache-control': PAGE_CACHE } },
         '/blog': { headers: { 'cache-control': PAGE_CACHE } },
         '/blog/**': { headers: { 'cache-control': PAGE_CACHE } },
         '/notes': { headers: { 'cache-control': PAGE_CACHE } },
+        '/journey': { headers: { 'cache-control': LIVE_CACHE } },
+        '/learn/**': { headers: { 'cache-control': LIVE_CACHE } },
+        '/logintheblog/**': { headers: { 'cache-control': 'private, no-store' } },
+        '/logintheblog': { headers: { 'cache-control': 'private, no-store' } },
         '/notes/**': { headers: { 'cache-control': PAGE_CACHE } },
       },
     }),

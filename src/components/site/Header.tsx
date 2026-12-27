@@ -15,8 +15,9 @@ const SECTIONS = [
 ]
 
 const PAGES = [
-  { to: '/blog', label: 'Blog', note: 'Articles' },
-  { to: '/notes', label: 'Notes', note: 'What I learned' },
+  { to: '/journey', label: 'Journey', note: 'New: my 2027 plans', isNew: true },
+  { to: '/blog', label: 'Blog', note: 'Articles', isNew: false },
+  { to: '/notes', label: 'Notes', note: 'What I learned', isNew: false },
 ] as const
 
 export function Header() {
@@ -40,7 +41,6 @@ export function Header() {
     return followSystem(setTheme)
   }, [])
 
-  // Close the menu whenever the page or hash changes.
   useEffect(() => {
     setOpen(false)
   }, [location.pathname, location.hash])
@@ -87,6 +87,7 @@ export function Header() {
             {PAGES.map((p) => (
               <Link key={p.to} to={p.to} data-hover activeProps={{ 'aria-current': 'page' }}>
                 {p.label}
+                {p.isNew && <span className="nav-new">New</span>}
               </Link>
             ))}
           </nav>
@@ -102,7 +103,6 @@ export function Header() {
               onClick={(e) => {
                 const next: Theme = dark ? 'light' : 'dark'
                 cue(next === 'dark' ? 'toggleOff' : 'toggle')
-                // flushSync so the button's icon is already updated when the reveal is captured.
                 switchTheme(next, e.currentTarget, () => flushSync(() => setTheme(next)))
               }}
             >

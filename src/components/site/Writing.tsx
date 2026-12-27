@@ -4,7 +4,6 @@ import { PROFILE } from '@/content'
 import type { ArticleSummary } from '@/lib/data'
 
 export function Writing({ articles }: { articles: ArticleSummary[] }) {
-  // AI writing first, newest first within each group.
   const sorted = [
     ...articles.filter((a) => a.tags.includes('ai')),
     ...articles.filter((a) => !a.tags.includes('ai')),
@@ -29,7 +28,7 @@ export function Writing({ articles }: { articles: ArticleSummary[] }) {
                     params={{ slug: a.slug }}
                     data-hover
                     data-preview={a.cover ?? undefined}
-                    data-preview-label={`${a.reactions} reactions`}
+                    data-preview-label={a.reactions === null ? undefined : `${a.reactions} reactions`}
                   >
                     <span className="article-title">{a.title}</span>
                   </Link>

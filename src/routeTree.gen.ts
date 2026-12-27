@@ -10,16 +10,28 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as JourneyRouteImport } from './routes/journey'
 import { Route as LlmsDottxtRouteImport } from './routes/llms[.]txt'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
+import { Route as LearnIndexRouteImport } from './routes/learn.index'
+import { Route as LearnTrackRouteImport } from './routes/learn.$track'
+import { Route as LogintheblogIndexRouteImport } from './routes/logintheblog.index'
 import { Route as NotesIndexRouteImport } from './routes/notes.index'
 import { Route as NotesTopicRouteImport } from './routes/notes.$topic'
+import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
+import { Route as ApiImageIdRouteImport } from './routes/api/image.$id'
+import { Route as LogintheblogWriteIdRouteImport } from './routes/logintheblog.write.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const JourneyRoute = JourneyRouteImport.update({
+  id: '/journey',
+  path: '/journey',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LlmsDottxtRoute = LlmsDottxtRouteImport.update({
@@ -42,6 +54,21 @@ const BlogSlugRoute = BlogSlugRouteImport.update({
   path: '/blog/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LearnIndexRoute = LearnIndexRouteImport.update({
+  id: '/learn/',
+  path: '/learn/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LearnTrackRoute = LearnTrackRouteImport.update({
+  id: '/learn/$track',
+  path: '/learn/$track',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LogintheblogIndexRoute = LogintheblogIndexRouteImport.update({
+  id: '/logintheblog/',
+  path: '/logintheblog/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const NotesIndexRoute = NotesIndexRouteImport.update({
   id: '/notes/',
   path: '/notes/',
@@ -52,73 +79,137 @@ const NotesTopicRoute = NotesTopicRouteImport.update({
   path: '/notes/$topic',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
+  id: '/api/auth/$',
+  path: '/api/auth/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiImageIdRoute = ApiImageIdRouteImport.update({
+  id: '/api/image/$id',
+  path: '/api/image/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LogintheblogWriteIdRoute = LogintheblogWriteIdRouteImport.update({
+  id: '/logintheblog/write/$id',
+  path: '/logintheblog/write/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/journey': typeof JourneyRoute
   '/llms.txt': typeof LlmsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/learn/$track': typeof LearnTrackRoute
   '/notes/$topic': typeof NotesTopicRoute
   '/blog/': typeof BlogIndexRoute
+  '/learn/': typeof LearnIndexRoute
+  '/logintheblog/': typeof LogintheblogIndexRoute
   '/notes/': typeof NotesIndexRoute
+  '/api/auth/$': typeof ApiAuthSplatRoute
+  '/api/image/$id': typeof ApiImageIdRoute
+  '/logintheblog/write/$id': typeof LogintheblogWriteIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/journey': typeof JourneyRoute
   '/llms.txt': typeof LlmsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/learn/$track': typeof LearnTrackRoute
   '/notes/$topic': typeof NotesTopicRoute
   '/blog': typeof BlogIndexRoute
+  '/learn': typeof LearnIndexRoute
+  '/logintheblog': typeof LogintheblogIndexRoute
   '/notes': typeof NotesIndexRoute
+  '/api/auth/$': typeof ApiAuthSplatRoute
+  '/api/image/$id': typeof ApiImageIdRoute
+  '/logintheblog/write/$id': typeof LogintheblogWriteIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/journey': typeof JourneyRoute
   '/llms.txt': typeof LlmsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/learn/$track': typeof LearnTrackRoute
   '/notes/$topic': typeof NotesTopicRoute
   '/blog/': typeof BlogIndexRoute
+  '/learn/': typeof LearnIndexRoute
+  '/logintheblog/': typeof LogintheblogIndexRoute
   '/notes/': typeof NotesIndexRoute
+  '/api/auth/$': typeof ApiAuthSplatRoute
+  '/api/image/$id': typeof ApiImageIdRoute
+  '/logintheblog/write/$id': typeof LogintheblogWriteIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/journey'
     | '/llms.txt'
     | '/sitemap.xml'
     | '/blog/$slug'
+    | '/learn/$track'
     | '/notes/$topic'
     | '/blog/'
+    | '/learn/'
+    | '/logintheblog/'
     | '/notes/'
+    | '/api/auth/$'
+    | '/api/image/$id'
+    | '/logintheblog/write/$id'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/journey'
     | '/llms.txt'
     | '/sitemap.xml'
     | '/blog/$slug'
+    | '/learn/$track'
     | '/notes/$topic'
     | '/blog'
+    | '/learn'
+    | '/logintheblog'
     | '/notes'
+    | '/api/auth/$'
+    | '/api/image/$id'
+    | '/logintheblog/write/$id'
   id:
     | '__root__'
     | '/'
+    | '/journey'
     | '/llms.txt'
     | '/sitemap.xml'
     | '/blog/$slug'
+    | '/learn/$track'
     | '/notes/$topic'
     | '/blog/'
+    | '/learn/'
+    | '/logintheblog/'
     | '/notes/'
+    | '/api/auth/$'
+    | '/api/image/$id'
+    | '/logintheblog/write/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  JourneyRoute: typeof JourneyRoute
   LlmsDottxtRoute: typeof LlmsDottxtRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   BlogSlugRoute: typeof BlogSlugRoute
+  LearnTrackRoute: typeof LearnTrackRoute
   NotesTopicRoute: typeof NotesTopicRoute
   BlogIndexRoute: typeof BlogIndexRoute
+  LearnIndexRoute: typeof LearnIndexRoute
+  LogintheblogIndexRoute: typeof LogintheblogIndexRoute
   NotesIndexRoute: typeof NotesIndexRoute
+  ApiAuthSplatRoute: typeof ApiAuthSplatRoute
+  ApiImageIdRoute: typeof ApiImageIdRoute
+  LogintheblogWriteIdRoute: typeof LogintheblogWriteIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -128,6 +219,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/journey': {
+      id: '/journey'
+      path: '/journey'
+      fullPath: '/journey'
+      preLoaderRoute: typeof JourneyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/llms.txt': {
@@ -158,6 +256,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/learn/': {
+      id: '/learn/'
+      path: '/learn'
+      fullPath: '/learn/'
+      preLoaderRoute: typeof LearnIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/learn/$track': {
+      id: '/learn/$track'
+      path: '/learn/$track'
+      fullPath: '/learn/$track'
+      preLoaderRoute: typeof LearnTrackRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/logintheblog/': {
+      id: '/logintheblog/'
+      path: '/logintheblog'
+      fullPath: '/logintheblog/'
+      preLoaderRoute: typeof LogintheblogIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/notes/': {
       id: '/notes/'
       path: '/notes'
@@ -172,17 +291,45 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof NotesTopicRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/auth/$': {
+      id: '/api/auth/$'
+      path: '/api/auth/$'
+      fullPath: '/api/auth/$'
+      preLoaderRoute: typeof ApiAuthSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/image/$id': {
+      id: '/api/image/$id'
+      path: '/api/image/$id'
+      fullPath: '/api/image/$id'
+      preLoaderRoute: typeof ApiImageIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/logintheblog/write/$id': {
+      id: '/logintheblog/write/$id'
+      path: '/logintheblog/write/$id'
+      fullPath: '/logintheblog/write/$id'
+      preLoaderRoute: typeof LogintheblogWriteIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  JourneyRoute: JourneyRoute,
   LlmsDottxtRoute: LlmsDottxtRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   BlogSlugRoute: BlogSlugRoute,
+  LearnTrackRoute: LearnTrackRoute,
   NotesTopicRoute: NotesTopicRoute,
   BlogIndexRoute: BlogIndexRoute,
+  LearnIndexRoute: LearnIndexRoute,
+  LogintheblogIndexRoute: LogintheblogIndexRoute,
   NotesIndexRoute: NotesIndexRoute,
+  ApiAuthSplatRoute: ApiAuthSplatRoute,
+  ApiImageIdRoute: ApiImageIdRoute,
+  LogintheblogWriteIdRoute: LogintheblogWriteIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

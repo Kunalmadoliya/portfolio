@@ -5,8 +5,8 @@ import type { Stats } from '@/lib/data'
 
 export function AuthorCard({ stats, compact = false }: { stats?: Stats; compact?: boolean }) {
   const facts: { value: string; label: string }[] = []
-  if (stats?.devto) facts.push({ value: String(stats.devto.articles), label: 'articles' })
-  if (MANUAL_STATS.blogViews) facts.push({ value: MANUAL_STATS.blogViews, label: 'views' })
+  if (stats?.devto && !compact) facts.push({ value: String(stats.devto.articles), label: 'articles' })
+  if (stats && MANUAL_STATS.blogViews) facts.push({ value: MANUAL_STATS.blogViews, label: 'views' })
   if (stats?.devto) facts.push({ value: String(stats.devto.reactions), label: 'reactions' })
   if (stats?.github) facts.push({ value: String(stats.github.followers), label: 'GitHub followers' })
 
@@ -33,7 +33,7 @@ export function AuthorCard({ stats, compact = false }: { stats?: Stats; compact?
             ? 'AI engineer in New Delhi. I build AI apps and write about what I learn.'
             : 'I’m an AI engineer in New Delhi. I build AI apps for problems I’ve run into myself, and I write here about what I learn along the way: RAG, AI agents, and building for the web.'}
         </p>
-        {!compact && facts.length > 0 && (
+        {facts.length > 0 && (
           <ul className="author-facts">
             {facts.map((f) => (
               <li key={f.label}>

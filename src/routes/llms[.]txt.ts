@@ -1,15 +1,15 @@
 import { NOTE_TOPICS } from '@/notes'
+import { TRACKS } from '@/learn'
 import { createFileRoute } from '@tanstack/react-router'
 import { CLIENT_WORK, EXPERIENCE, MANUAL_STATS, PROFILE, PROJECTS, CERTIFICATES } from '@/content'
-import { loadArticles } from '@/lib/data'
+import { loadAllArticles } from '@/lib/articles.server'
 import { SITE_URL } from '@/lib/site'
 
-// A plain-text summary for AI assistants and agents (https://llmstxt.org).
 export const Route = createFileRoute('/llms.txt')({
   server: {
     handlers: {
       GET: async () => {
-        const articles = await loadArticles().catch(() => [])
+        const articles = await loadAllArticles().catch(() => [])
         const lines = [
           `# Kunal Madoliya`,
           ``,
@@ -52,6 +52,12 @@ export const Route = createFileRoute('/llms.txt')({
           `Summaries of my handwritten study notes: ${SITE_URL}/notes`,
           ``,
           ...NOTE_TOPICS.map((t) => `- [${t.name} notes](${SITE_URL}/notes/${t.slug}) (${t.when}, ${t.size}): ${t.summary} Covers ${t.covered.join(', ')}.`),
+          ``,
+          `## Learning in 2027`,
+          ``,
+          `Live roadmap and class attendance: ${SITE_URL}/journey`,
+          ``,
+          ...TRACKS.map((t) => `- [${t.name} roadmap](${SITE_URL}/learn/${t.slug}): ${t.summary}`),
           ``,
           `## Optional`,
           ``,

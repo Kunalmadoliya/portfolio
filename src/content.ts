@@ -12,8 +12,6 @@ export const PROFILE = {
   devtoUser: 'kunal_dev',
 }
 
-// Numbers that can't be fetched from a public API. Set a value to null to hide it.
-// Numbers the public APIs don't give us. Update them by hand now and then.
 export const MANUAL_STATS = {
   blogViews: '2k+',
   xFollowers: 266 as number | null,
@@ -205,7 +203,6 @@ export type ClientWork = {
   href?: string
   hrefLabel?: string
   preview?: string
-  /** Shown on the screenshot when it isn't Kunal's own work, e.g. a company site. */
   shotNote?: string
 }
 
@@ -277,6 +274,21 @@ export const CERTIFICATES: Certificate[] = [
     note: 'A hands-on program covering the whole web stack, from the browser to the database.',
     verify: 'https://courses.chaicode.com/learn/certificate/10355358-250927',
     image: '/certificates/web-dev-cohort-2026.webp',
+  },
+]
+
+export const UPCOMING_CERTIFICATES = [
+  {
+    name: 'Software Development Cohort',
+    issuer: 'ChaiCode',
+    starts: 'starts 16 Jan 2027',
+    href: 'https://www.chaicode.com/cohorts/software-dev',
+  },
+  {
+    name: 'System Design Cohort',
+    issuer: 'ChaiCode',
+    starts: 'starts 1 Feb 2027',
+    href: 'https://www.chaicode.com/cohorts/system-design',
   },
 ]
 

@@ -1,5 +1,3 @@
-// My 2026 learning recap. Each topic links to the handwritten notes in Google Drive.
-
 const DRIVE = 'https://drive.google.com/drive/folders/'
 
 export const NOTES_FOLDER = `${DRIVE}1NOdZ6jQmTP1m5MuWSEmDdpmSECsoDv6C`
@@ -8,11 +6,9 @@ export type NoteTopic = {
   slug: string
   name: string
   when: string
-  /** ISO month the notes started, for structured data */
   started: string
   size: string
   summary: string
-  /** Short index of what the notes cover */
   covered: string[]
   href: string
 }
@@ -136,17 +132,14 @@ const TAG_TO_TOPIC: Record<string, string> = {
   dsa: 'dsa', algorithms: 'dsa', datastructures: 'dsa', leetcode: 'dsa',
 }
 
-/** Note topics related to an article, by its tags, at most two. */
 export function notesForTags(tags: string[]) {
   const slugs = [...new Set(tags.map((t) => TAG_TO_TOPIC[t.toLowerCase()]).filter(Boolean))]
   return slugs.map((s) => NOTE_TOPICS.find((t) => t.slug === s)!).slice(0, 2)
 }
 
 export type NoteSeo = {
-  /** Page title, written the way people search for it */
   title: string
   description: string
-  /** Two or three plain sentences about what the notes cover */
   intro: string
   keywords: string[]
 }
@@ -215,7 +208,6 @@ export function topicBySlug(slug: string) {
   return t ? { ...t, seo: NOTE_SEO[slug] } : null
 }
 
-/** Article tags that belong to a topic, for "related articles". */
 export function articleMatchesTopic(tags: string[], slug: string) {
   return tags.some((t) => TAG_TO_TOPIC[t.toLowerCase()] === slug)
 }

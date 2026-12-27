@@ -1,4 +1,4 @@
-import { CERTIFICATES, EXPERIENCE } from '@/content'
+import { EXPERIENCE } from '@/content'
 
 export function Experience() {
   return (
@@ -37,30 +37,6 @@ export function Experience() {
           </li>
         ))}
       </ol>
-
-      <div className="certs">
-        <h3 className="sub-title">Certificates</h3>
-        <ul className="cert-list">
-          {CERTIFICATES.map((c) => (
-            <li key={c.verify} className="cert">
-              <a className="cert-shot" href={c.verify} target="_blank" rel="noopener noreferrer" tabIndex={-1} aria-hidden="true">
-                <img src={c.image} alt="" loading="lazy" decoding="async" width={1000} height={708} />
-              </a>
-              <div className="cert-body">
-                <p className="cert-meta">
-                  {c.issuer}, {c.year}
-                </p>
-                <h4 className="cert-name">{c.name}</h4>
-                <p className="cert-note">{c.note}</p>
-                <a className="cert-verify" href={c.verify} target="_blank" rel="noopener noreferrer" data-hover>
-                  Verify certificate
-                  <span className="sr-only"> for {c.name} on ChaiCode</span>
-                </a>
-              </div>
-            </li>
-          ))}
-        </ul>
-      </div>
     </section>
   )
 }

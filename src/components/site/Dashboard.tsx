@@ -53,7 +53,6 @@ export function Dashboard({ stats }: { stats: Stats }) {
   const dv = stats.devto
   const reduce = useReducedMotion()
   const graphRef = useRef<HTMLDivElement>(null)
-  // On narrow screens the graph scrolls sideways; start at the latest months, not January.
   const showLatest = () => {
     const el = graphRef.current
     if (el) el.scrollLeft = el.scrollWidth

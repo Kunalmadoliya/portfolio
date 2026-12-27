@@ -5,8 +5,6 @@ const W = 320
 const H = 200
 const OFFSET = 22
 
-// A single floating preview that follows the cursor. Any element with
-// data-preview="<image url>" shows it while hovered. Fine pointers only.
 export function HoverPreview() {
   const reduce = useReducedMotion()
   const [enabled, setEnabled] = useState(false)

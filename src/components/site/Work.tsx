@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { PROJECTS, type Project } from '@/content'
+import { Flow } from './Flow'
 import { cue } from '@/lib/feedback'
 
 export function Work() {
@@ -76,32 +77,22 @@ function ProjectRow({
             transition={{ duration: 0.32, ease: [0.2, 0.7, 0.2, 1] }}
           >
             <div className="panel-inner">
-              <p className="problem">{project.why}</p>
-
-              <ol className="pipeline" aria-label={`${project.name} pipeline`}>
-                {project.pipeline.map((s, i) => (
-                  <motion.li
-                    key={s.name}
-                    className="stage"
-                    initial={reduce ? false : { opacity: 0.25 }}
-                    animate={{ opacity: 1 }}
-                    transition={{ delay: 0.12 + i * 0.07, duration: 0.2 }}
-                    data-hover
-                  >
-                    <span className="stage-n">{String(i + 1).padStart(2, '0')}</span>
-                    <span className="stage-name">{s.name}</span>
-                    <span className="stage-detail">{s.detail}</span>
-                  </motion.li>
-                ))}
-              </ol>
-
-              <div className="panel-foot">
-                <ul className="built">
-                  {project.results.map((b) => (
-                    <li key={b}>{b}</li>
-                  ))}
-                </ul>
-                <div className="panel-side">
+              <div className="panel-top">
+                <div className="panel-story">
+                  <p className="problem">{project.why}</p>
+                  <div className="panel-links">
+                    {project.demo && (
+                      <a className="btn btn-solid" href={project.demo} target="_blank" rel="noopener noreferrer" data-hover>
+                        Open live app
+                      </a>
+                    )}
+                    {project.code && (
+                      <a className="btn" href={project.code} target="_blank" rel="noopener noreferrer" data-hover>
+                        Read the code
+                      </a>
+                    )}
+                  </div>
+                </div>
                 <a
                   className="panel-shot"
                   href={project.demo ?? project.code}
@@ -113,20 +104,15 @@ function ProjectRow({
                 >
                   <img src={project.preview} alt="" loading="lazy" width={800} height={500} />
                 </a>
-                <div className="panel-links">
-                  {project.demo && (
-                    <a className="btn btn-solid" href={project.demo} target="_blank" rel="noopener noreferrer" data-hover>
-                      Open live app
-                    </a>
-                  )}
-                  {project.code && (
-                    <a className="btn" href={project.code} target="_blank" rel="noopener noreferrer" data-hover>
-                      Read the code
-                    </a>
-                  )}
-                </div>
-                </div>
               </div>
+
+              <Flow name={project.name} stages={project.pipeline} />
+
+              <ul className="built">
+                {project.results.map((b) => (
+                  <li key={b}>{b}</li>
+                ))}
+              </ul>
             </div>
           </motion.div>
         )}

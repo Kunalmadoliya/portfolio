@@ -1,17 +1,8 @@
-// UI sounds and haptics.
-//
-// The sounds are the "sine" kit from SND (https://snd.dev), free for personal and
-// commercial use. The kit's audio is one short sprite file, self-hosted in
-// /public/sounds, and each cue plays a slice of it through Web Audio. The file is
-// fetched only after the visitor first interacts with the page, as browsers require
-// for audio, so it never slows down the first load.
-
 type Cue = 'hover' | 'press' | 'open' | 'close' | 'toggle' | 'toggleOff'
 
 const STORAGE_KEY = 'km-sound'
 const listeners = new Set<(on: boolean) => void>()
 
-/** Where each sound sits in the sprite, in seconds: [start, end]. */
 const SPRITE = {
   button: [0, 0.1],
   tap_01: [30, 30.01],
@@ -27,7 +18,6 @@ const SPRITE = {
 type Sound = keyof typeof SPRITE
 const TAPS: Sound[] = ['tap_01', 'tap_02', 'tap_03', 'tap_04', 'tap_05']
 
-/** How loud each cue plays, from 0 to 1. Hover stays barely audible. */
 const VOLUME: Record<Cue, number> = {
   hover: 0.1,
   press: 0.45,
@@ -79,7 +69,6 @@ function audio() {
   return ctx
 }
 
-/** Ogg is smallest; Safari gets the m4a copy. */
 function spriteUrl() {
   const probe = document.createElement('audio')
   return probe.canPlayType('audio/ogg; codecs="vorbis"') ? '/sounds/snd-sine.ogg' : '/sounds/snd-sine.m4a'
@@ -93,16 +82,11 @@ function loadSprite(ac: AudioContext) {
       sprite = decoded
     })
     .catch(() => {
-      // Sound is a nicety: if it fails to load, the site simply stays quiet.
       loading = null
     })
   return loading
 }
 
-/**
- * Play one slice of the sprite. `pitch` below 1 lowers it (0.6 is about a fifth
- * down), and `lowpass` cuts the bright top end, in Hz.
- */
 function play(sound: Sound, volume: number, { pitch = 1, lowpass = 0 } = {}) {
   const ac = ctx
   if (!ac || !master || !sprite) return
@@ -129,7 +113,6 @@ function vibrate(ms: number) {
     try {
       navigator.vibrate(ms)
     } catch {
-      /* unsupported */
     }
   }
 }
@@ -146,7 +129,6 @@ export function cue(kind: Cue) {
   if (!ac) return
   if (ac.state === 'suspended') void ac.resume()
   if (!sprite) {
-    // The first interaction starts the download; this one cue stays silent.
     void loadSprite(ac)
     return
   }
@@ -156,7 +138,6 @@ export function cue(kind: Cue) {
       const now = performance.now()
       if (now - lastHover < 120) return
       lastHover = now
-      // Lower and darker than the kit's tap, so hover is a soft, bassy thud.
       play(TAPS[Math.floor(Math.random() * TAPS.length)], VOLUME.hover, { pitch: 0.6, lowpass: 900 })
       break
     }
@@ -178,13 +159,9 @@ export function cue(kind: Cue) {
   }
 }
 
-// One delegated listener set for the whole page: links and buttons click,
-// anything marked data-hover ticks under a fine pointer.
 export function attachGlobalFeedback() {
   const fine = window.matchMedia('(pointer: fine)').matches
 
-  // Start fetching the sprite on the first real interaction, so the very first
-  // click already has its sound.
   const warm = () => {
     if (!enabled) return
     const ac = audio()

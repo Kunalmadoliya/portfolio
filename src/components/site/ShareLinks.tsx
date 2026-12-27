@@ -2,7 +2,6 @@ import { useState } from 'react'
 import { useRouterState } from '@tanstack/react-router'
 import { SITE_URL } from '@/lib/site'
 
-/** Plain share links: no third-party scripts, works without JavaScript except "Copy link". */
 export function ShareLinks({ label = 'Share', text }: { label?: string; text?: string }) {
   const path = useRouterState({ select: (s) => s.location.pathname })
   const url = `${SITE_URL}${path === '/' ? '/' : path}`

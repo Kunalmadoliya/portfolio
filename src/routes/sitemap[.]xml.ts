@@ -1,7 +1,8 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { loadArticles } from '@/lib/data'
+import { loadAllArticles } from '@/lib/articles.server'
 import { SITE_URL } from '@/lib/site'
 import { NOTE_TOPICS } from '@/notes'
+import { TRACKS } from '@/learn'
 
 const PER_PAGE = 9
 
@@ -13,7 +14,7 @@ export const Route = createFileRoute('/sitemap.xml')({
   server: {
     handlers: {
       GET: async () => {
-        const articles = await loadArticles().catch(() => [])
+        const articles = await loadAllArticles().catch(() => [])
         const today = new Date().toISOString().slice(0, 10)
         const newest = articles[0]?.publishedAt.slice(0, 10) ?? today
         const pages = Math.max(1, Math.ceil(articles.length / PER_PAGE))
@@ -22,6 +23,8 @@ export const Route = createFileRoute('/sitemap.xml')({
           { loc: `${SITE_URL}/`, lastmod: today, changefreq: 'weekly', priority: '1.0', image: `${SITE_URL}/og-image.jpg` },
           { loc: `${SITE_URL}/blog`, lastmod: newest, changefreq: 'weekly', priority: '0.9' },
           { loc: `${SITE_URL}/notes`, lastmod: today, changefreq: 'monthly', priority: '0.8' },
+          { loc: `${SITE_URL}/journey`, lastmod: today, changefreq: 'daily', priority: '0.8' },
+          ...TRACKS.map((t) => ({ loc: `${SITE_URL}/learn/${t.slug}`, lastmod: today, changefreq: 'weekly', priority: '0.7' })),
           ...NOTE_TOPICS.map((t) => ({ loc: `${SITE_URL}/notes/${t.slug}`, lastmod: today, changefreq: 'monthly', priority: '0.7' })),
           ...Array.from({ length: pages - 1 }, (_, i) => ({
             loc: `${SITE_URL}/blog?page=${i + 2}`,

@@ -38,7 +38,6 @@ export function absolute(path: string) {
   return path.startsWith('http') ? path : `${SITE_URL}${path}`
 }
 
-/** Standard meta set for a page. */
 export function pageMeta({
   title,
   description,
@@ -71,7 +70,6 @@ export function pageMeta({
   }
 }
 
-/** A JSON-LD <script> for a route's head().scripts, safe against </script> breakouts. */
 export function ldScript(data: unknown) {
   return {
     type: 'application/ld+json',
@@ -112,7 +110,6 @@ export function personSchema() {
       name: 'Dr. Akhilesh Das Gupta Institute of Professional Studies',
       parentOrganization: { '@type': 'CollegeOrUniversity', name: 'Guru Gobind Singh Indraprastha University' },
     },
-    // Follower counts, as Google's ProfilePage markup expects them.
     interactionStatistic: [
       ...(MANUAL_STATS.linkedinFollowers
         ? [followers(MANUAL_STATS.linkedinFollowers, 'LinkedIn', PROFILE.linkedin)]

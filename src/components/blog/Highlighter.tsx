@@ -1,13 +1,7 @@
-import { useCallback, useEffect, useRef, useState, type RefObject } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import type { RefObject } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { cue } from '@/lib/feedback'
-
-// A floating toolbar on blog posts for reading with a pen in hand: highlight passages,
-// erase highlights, email them to yourself, or print the article with them.
-//
-// Highlights are saved in this browser only (localStorage), keyed by the post. Each one
-// is stored as a start and end position in the article's text, so it can be painted
-// back on the next visit even though the article HTML is rebuilt on every load.
 
 type Mode = 'off' | 'highlight' | 'erase'
 type Highlight = { id: string; start: number; end: number; text: string }
@@ -33,28 +27,32 @@ function save(slug: string, list: Highlight[]) {
     if (list.length) localStorage.setItem(storageKey(slug), JSON.stringify(list))
     else localStorage.removeItem(storageKey(slug))
   } catch {
-    /* storage full or blocked: highlights just won't persist */
   }
 }
 
-/** Character offset of a point inside `root`, counted over its text. */
+function readable(range: Range) {
+  const copy = range.cloneContents()
+  copy.querySelectorAll('[data-widget]').forEach((w) => w.remove())
+  return copy.textContent
+}
+
 function offsetOf(root: HTMLElement, node: Node, offset: number) {
   const r = document.createRange()
   r.selectNodeContents(root)
   r.setEnd(node, offset)
-  return r.toString().length
+  return readable(r).length
 }
 
-/** Wrap the text between two offsets in <mark> elements, one per text node it crosses. */
 function paint(root: HTMLElement, h: Highlight) {
-  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT)
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, (n) =>
+    n instanceof HTMLElement ? (n.dataset.widget === undefined ? NodeFilter.FILTER_SKIP : NodeFilter.FILTER_REJECT) : n.nodeType === Node.TEXT_NODE ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP,
+  )
   const parts: { node: Text; from: number; to: number }[] = []
   let pos = 0
   for (let n = walker.nextNode() as Text | null; n; n = walker.nextNode() as Text | null) {
     const len = n.data.length
     const from = Math.max(h.start, pos)
     const to = Math.min(h.end, pos + len)
-    // Skip the blank text between block elements, so marks never land inside a <ul> or <table>.
     if (from < to && n.data.slice(from - pos, to - pos).trim()) parts.push({ node: n, from: from - pos, to: to - pos })
     pos += len
     if (pos >= h.end) break
@@ -73,8 +71,11 @@ function paint(root: HTMLElement, h: Highlight) {
 
 function unpaint(root: HTMLElement, id?: string) {
   const marks = root.querySelectorAll<HTMLElement>(id ? `mark.${MARK}[data-hl="${id}"]` : `mark.${MARK}`)
-  marks.forEach((m) => m.replaceWith(...Array.from(m.childNodes)))
-  root.normalize()
+  marks.forEach((m) => {
+    const parent = m.parentNode
+    m.replaceWith(...Array.from(m.childNodes))
+    parent?.normalize()
+  })
 }
 
 function selectionIn(root: HTMLElement): Range | null {
@@ -113,12 +114,13 @@ export function Highlighter({
     [slug],
   )
 
-  // Paint saved highlights back on when the article loads.
   useEffect(() => {
     const root = proseRef.current
     if (!root) return
     const saved = loadSaved(slug)
-    const total = root.textContent?.length ?? 0
+    const all = document.createRange()
+    all.selectNodeContents(root)
+    const total = readable(all).length
     const valid = saved.filter((h) => h.end <= total)
     valid.forEach((h) => paint(root, h))
     listRef.current = valid
@@ -132,8 +134,7 @@ export function Highlighter({
       if (!root) return false
       const start = offsetOf(root, range.startContainer, range.startOffset)
       const end = offsetOf(root, range.endContainer, range.endOffset)
-      const text = range.toString().replace(/\s+/g, ' ').trim()
-      // A selection is used once: forget it so a later tap can't apply it again.
+      const text = readable(range).replace(/\s+/g, ' ').trim()
       lastRange.current = null
       window.getSelection()?.removeAllRanges()
       if (!text || end <= start) return false
@@ -171,8 +172,6 @@ export function Highlighter({
     [eraseIds, proseRef],
   )
 
-  // Remember the latest selection inside the article, so a tap on the toolbar can still use it
-  // after a phone has cleared the visible selection.
   useEffect(() => {
     const onPointer = (e: PointerEvent) => setTouch(e.pointerType === 'touch')
     document.addEventListener('pointerdown', onPointer, { passive: true })
@@ -190,7 +189,6 @@ export function Highlighter({
     return () => document.removeEventListener('selectionchange', onChange)
   }, [proseRef])
 
-  // With a mouse or keyboard, letting go of a selection applies the current tool right away.
   useEffect(() => {
     const root = proseRef.current
     if (!root || mode === 'off') return
@@ -203,8 +201,6 @@ export function Highlighter({
       if (mode === 'highlight') addFromRange(range)
       else eraseInRange(range)
     }
-    // A finger is still adjusting the selection handles when it lifts, so touch waits for
-    // the "Highlight selection" button instead.
     const onUp = (e: PointerEvent) => {
       if (e.pointerType !== 'touch') window.setTimeout(apply, 0)
     }
@@ -229,7 +225,6 @@ export function Highlighter({
     }
   }, [mode, proseRef, addFromRange, eraseInRange, eraseIds])
 
-  // Escape leaves either tool.
   useEffect(() => {
     if (mode === 'off') return
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setMode('off')
@@ -247,7 +242,6 @@ export function Highlighter({
   }
 
   const onHighlighter = () => {
-    // If text is already selected, the marker just marks it.
     const range = pendingRange()
     if (range && addFromRange(range)) {
       lastRange.current = null
@@ -304,8 +298,6 @@ export function Highlighter({
       : mode === 'erase'
         ? 'Click a highlight to erase it.'
         : null
-  // Keep the toolbar's own selection-preserving behaviour: pressing a button must not
-  // clear a phone's text selection before the click handler can read it.
   const keepSelection = (e: React.PointerEvent | React.MouseEvent) => e.preventDefault()
 
   return (
