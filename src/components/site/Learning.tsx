@@ -1,4 +1,5 @@
 import { Link } from '@tanstack/react-router'
+import { Gym } from '@/components/learn/Gym'
 import { StreakNumbers } from '@/components/learn/Streaks'
 import { Subjects } from '@/components/learn/Subjects'
 import { MysteryCertificate } from '@/components/learn/MysteryCertificate'
@@ -12,7 +13,7 @@ import type { LearnState } from '@/lib/learn.functions'
 const SHOWN = 10
 
 export function Learning({ initial }: { initial: LearnState }) {
-  const { ok, classes, work, done, now } = useLearn(initial, false)
+  const { ok, classes, work, done, gym, gymReady, gymGoal, now } = useLearn(initial, false)
   const known = ok && classes.length > 0
   const road = known ? classes : plannedClasses()
   const all = journeyStops(road, now)
@@ -30,10 +31,17 @@ export function Learning({ initial }: { initial: LearnState }) {
       </div>
 
       <Trail stops={stops} here={here} now={now} known={known} />
-      {known && <StreakNumbers classes={classes} work={work} now={now} />}
+      {known && <StreakNumbers classes={classes} work={work} gym={gym} now={now} />}
       <Link to="/journey" className="btn btn-solid more-btn" data-hover>
         See my full journey
       </Link>
+
+      {gymReady && (
+        <>
+          <h3 className="sub-title">Getting fit too</h3>
+          <Gym days={gym} goal={gymGoal} now={now} />
+        </>
+      )}
 
       <h3 className="sub-title">What I’m learning</h3>
       <Subjects done={new Set(done)} />

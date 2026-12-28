@@ -1,14 +1,5 @@
-import {
-  STATE_LABEL,
-  WORK_KINDS,
-  WORK_NAME,
-  classState,
-  formatClassDate,
-  whenLabel,
-  workLabel,
-  workState,
-} from '@/lib/attendance'
-import type { WorkRow } from '@/lib/attendance'
+import { STATE_LABEL, WORK_NAME, classState, formatClassDate, whenLabel } from '@/lib/attendance'
+import type { WorkItem } from '@/lib/attendance'
 import type { Stop } from '@/lib/journey'
 
 export function StopDetail({
@@ -18,7 +9,7 @@ export function StopDetail({
   known,
 }: {
   stop: Stop
-  work: WorkRow[]
+  work: WorkItem[]
   now: number
   known: boolean
 }) {
@@ -38,29 +29,22 @@ export function StopDetail({
               <dt>Class</dt>
               <dd>{STATE_LABEL[state]}</dd>
             </div>
-            {state !== 'upcoming' &&
-              state !== 'off' &&
-              WORK_KINDS.map((kind) => {
-                const item = work.find(
-                  (w) => w.classId === stop.id && w.kind === kind,
-                )
-                const s = workState(stop.row, kind, item, now)
-                return (
-                  <div key={kind} className={`fact fact-${s}`}>
-                    <dt>{WORK_NAME[kind]}</dt>
-                    <dd>
-                      {item?.url ? (
-                        <a href={item.url} data-hover>
-                          {workLabel(kind, s)}
-                          <span className="sr-only">, open it</span>
-                        </a>
-                      ) : (
-                        workLabel(kind, s)
-                      )}
-                    </dd>
-                  </div>
-                )
-              })}
+            {work
+              .filter((w) => w.classId === stop.id)
+              .map((w) => (
+                <div key={w.id} className="fact">
+                  <dt>{WORK_NAME[w.kind]}</dt>
+                  <dd>
+                    {w.url ? (
+                      <a href={w.url} data-hover>
+                        {w.title}
+                      </a>
+                    ) : (
+                      w.title
+                    )}
+                  </dd>
+                </div>
+              ))}
           </dl>
         )}
       </div>

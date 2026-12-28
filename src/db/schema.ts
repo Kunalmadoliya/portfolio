@@ -91,6 +91,33 @@ export const classWork = pgTable(
   (t) => [primaryKey({ columns: [t.classId, t.kind] })],
 )
 
+export const work = pgTable(
+  'work',
+  {
+    id: text('id').primaryKey(),
+    kind: text('kind').$type<'notes' | 'blog' | 'assignment'>().notNull(),
+    title: text('title').notNull(),
+    url: text('url'),
+    date: date('date', { mode: 'string' }).notNull(),
+    classId: text('class_id').references(() => classes.id, { onDelete: 'set null' }),
+    createdAt: at('created_at').notNull().defaultNow(),
+  },
+  (t) => [index('work_date_idx').on(t.date)],
+)
+
+export const gymDays = pgTable('gym_days', {
+  date: date('date', { mode: 'string' }).primaryKey(),
+  status: text('status').$type<'done' | 'rest' | 'missed'>().notNull(),
+  parts: text('parts').array().notNull().default([]),
+  updatedAt: at('updated_at').notNull().defaultNow(),
+})
+
+export const goals = pgTable('goals', {
+  key: text('key').primaryKey(),
+  text: text('text').notNull(),
+  updatedAt: at('updated_at').notNull().defaultNow(),
+})
+
 export const topicProgress = pgTable('topic_progress', {
   topicId: text('topic_id').primaryKey(),
   doneAt: at('done_at').notNull().defaultNow(),

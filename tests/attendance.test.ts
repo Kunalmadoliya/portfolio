@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest'
-import { classState, daysUntil, liveStreak, tally, workState, workStreak } from '@/lib/attendance'
+import { classState, daysUntil, liveStreak, tally } from '@/lib/attendance'
 import { journeyStops, nearbyStops, trailLayout } from '@/lib/journey'
+import { gymState, gymStats, monthDays, shiftMonth } from '@/lib/gym'
+import type { GymDay } from '@/lib/gym'
 import { TOPIC_IDS, TRACKS, cohortClasses, topicCount } from '@/learn'
 
 const at = (iso: string) => Date.parse(iso)
@@ -51,17 +53,33 @@ describe('roadmap', () => {
   })
 })
 
-describe('class work', () => {
-  const now = at('2027-02-03T12:00:00+05:30')
-  it('gives notes and assignments a week, and never punishes a missing blog', () => {
-    expect(workState(row('2027-01-31', 'live'), 'notes', undefined, now)).toBe('open')
-    expect(workState(row('2027-01-16', 'live'), 'notes', undefined, now)).toBe('late')
-    expect(workState(row('2027-01-16', 'live'), 'blog', undefined, now)).toBe('none')
-    expect(workState(row('2027-01-16', 'off'), 'assignment', undefined, now)).toBe('none')
-    expect(workState(row('2027-01-16', 'live'), 'notes', { state: 'done' }, now)).toBe('done')
+describe('gym', () => {
+  const now = at('2027-01-13T22:00:00+05:30')
+  const day = (date: string, status: GymDay['status'] = 'done'): GymDay => ({ date, status, parts: [] })
+  it('does not count anything before the first marked day', () => {
+    expect(gymState('2027-01-13', [], now)).toBe('none')
+    expect(gymState('2027-01-01', [day('2027-01-10')], now)).toBe('none')
+    expect(gymStats([], now)).toEqual({ streak: 0, week: 0, month: 0, total: 0 })
   })
-  it('counts work in a row, skipping what wasn’t due', () => {
-    expect(workStreak(['done', 'late', 'done', 'none', 'done', 'open', 'upcoming'])).toBe(2)
+  it('gives one extra day to mark, then shows a miss', () => {
+    const days = [day('2027-01-10')]
+    expect(gymState('2027-01-11', days, now)).toBe('missed')
+    expect(gymState('2027-01-12', days, now)).toBe('pending')
+    expect(gymState('2027-01-14', days, now)).toBe('upcoming')
+  })
+  it('keeps the streak on rest days and breaks it on missed ones', () => {
+    const days = [day('2027-01-07'), day('2027-01-09'), day('2027-01-10', 'rest'), day('2027-01-11'), day('2027-01-12')]
+    expect(gymStats(days, now)).toEqual({ streak: 3, week: 2, month: 4, total: 4 })
+  })
+  it('starts the week on Monday, also on Sundays and in a new year', () => {
+    expect(gymStats([day('2026-12-28'), day('2027-01-03')], at('2027-01-03T10:00:00+05:30'))).toMatchObject({ week: 2, month: 1 })
+  })
+  it('lays out months from Monday', () => {
+    expect(monthDays('2027-02')).toMatchObject({ blanks: 0 })
+    expect(monthDays('2027-02').days).toHaveLength(28)
+    expect(monthDays('2026-12').blanks).toBe(1)
+    expect(shiftMonth('2026-12', 1)).toBe('2027-01')
+    expect(shiftMonth('2027-01', -1)).toBe('2026-12')
   })
 })
 

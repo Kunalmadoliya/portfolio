@@ -10,20 +10,10 @@ export type ClassRow = {
 }
 
 export type WorkKind = 'notes' | 'blog' | 'assignment'
-export type WorkRow = { classId: string; kind: WorkKind; state: 'done' | 'none'; url: string | null }
-export type WorkState = 'done' | 'none' | 'open' | 'late' | 'upcoming'
+export type WorkItem = { id: string; kind: WorkKind; title: string; url: string | null; date: string; classId: string | null; auto?: boolean }
 
 export const WORK_KINDS: WorkKind[] = ['notes', 'blog', 'assignment']
 export const WORK_NAME: Record<WorkKind, string> = { notes: 'Notes', blog: 'Blog', assignment: 'Assignment' }
-export const WORK_DAYS = 7
-
-export function workLabel(kind: WorkKind, state: WorkState) {
-  if (state === 'done') return kind === 'assignment' ? 'Submitted' : 'Published'
-  if (state === 'late') return 'Not done in time'
-  if (state === 'open') return 'Not yet'
-  if (state === 'upcoming') return 'Coming up'
-  return kind === 'blog' ? 'No blog for this one' : 'Nothing due'
-}
 
 export const MARKS: Mark[] = ['live', 'recording', 'missed', 'off']
 
@@ -69,24 +59,6 @@ export function liveStreak(rows: Pick<ClassRow, 'date' | 'status'>[], now: numbe
     else if (state === 'missed' || state === 'recording') current = 0
   }
   return { current, best }
-}
-
-export function workState(row: Pick<ClassRow, 'date' | 'status'>, kind: WorkKind, work: Pick<WorkRow, 'state'> | undefined, now: number): WorkState {
-  if (work) return work.state
-  if (row.status === 'off') return 'none'
-  const days = daysUntil(row.date, now)
-  if (days > 0) return 'upcoming'
-  if (days >= -WORK_DAYS) return 'open'
-  return kind === 'blog' ? 'none' : 'late'
-}
-
-export function workStreak(states: WorkState[]) {
-  let current = 0
-  for (const s of states) {
-    if (s === 'done') current++
-    else if (s === 'late') current = 0
-  }
-  return current
 }
 
 export function formatClassDate(date: string) {

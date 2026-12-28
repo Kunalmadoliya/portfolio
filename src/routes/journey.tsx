@@ -1,5 +1,7 @@
 import { useRef, useState } from 'react'
 import { Link, createFileRoute } from '@tanstack/react-router'
+import { Gym } from '@/components/learn/Gym'
+import { Made } from '@/components/learn/Made'
 import { StopDetail } from '@/components/learn/StopDetail'
 import { Streaks } from '@/components/learn/Streaks'
 import { Subjects } from '@/components/learn/Subjects'
@@ -7,7 +9,6 @@ import { Trail } from '@/components/learn/Trail'
 import { useLearn } from '@/components/learn/useLearn'
 import { UPCOMING_CERTIFICATES } from '@/content'
 import { TRACKS } from '@/learn'
-import { WORK_DAYS } from '@/lib/attendance'
 import { journeyStops, plannedClasses } from '@/lib/journey'
 import { getLearnState } from '@/lib/learn.functions'
 import {
@@ -21,7 +22,7 @@ import {
 
 const TITLE = 'My 2027 plans, class by class | Kunal Madoliya'
 const DESCRIPTION =
-  'My 2027 learning journey in the open: software development, DSA, system design and generative AI. Every class I attend or miss, with my notes, blogs and assignments.'
+  'My 2027 learning journey in the open: software development, DSA, system design and generative AI. Every class I attend or miss, the notes and blogs I write, and my gym calendar.'
 
 export const Route = createFileRoute('/journey')({
   loader: () => getLearnState(),
@@ -59,7 +60,7 @@ export const Route = createFileRoute('/journey')({
 })
 
 function JourneyPage() {
-  const { ok, classes, work, done, now } = useLearn(Route.useLoaderData())
+  const { ok, classes, work, done, gym, gymReady, gymGoal, now } = useLearn(Route.useLoaderData())
   const known = ok && classes.length > 0
   const road = known ? classes : plannedClasses()
   const { stops, here } = journeyStops(road, now)
@@ -85,8 +86,8 @@ function JourneyPage() {
         </h1>
         <p className="journey-lede">
           {count} classes, {TRACKS.length} subjects and{' '}
-          {UPCOMING_CERTIFICATES.length} certificates to earn. One step at a
-          time.
+          {UPCOMING_CERTIFICATES.length} certificates to earn, and a gym
+          habit to build. One step at a time.
         </p>
       </header>
 
@@ -108,10 +109,26 @@ function JourneyPage() {
         <section aria-labelledby="streaks-title" className="journey-block">
           <h2 id="streaks-title">Am I keeping up?</h2>
           <p className="journey-note">
-            If I miss a class, it shows here. I get {WORK_DAYS} days to finish
-            the notes and assignment for each one.
+            I want to be there live for every class. If I miss one, it shows here.
           </p>
-          <Streaks classes={classes} work={work} now={now} />
+          <Streaks classes={classes} now={now} />
+        </section>
+      )}
+
+      {gymReady && (
+        <section aria-labelledby="gym-title" className="journey-block">
+          <h2 id="gym-title">Getting fit too</h2>
+          <p className="journey-note">
+            I mark every gym day, rest day and missed day here.
+          </p>
+          <Gym days={gym} goal={gymGoal} now={now} />
+        </section>
+      )}
+
+      {work.length > 0 && (
+        <section aria-labelledby="made-title" className="journey-block">
+          <h2 id="made-title">What I’ve made so far</h2>
+          <Made work={work} />
         </section>
       )}
 

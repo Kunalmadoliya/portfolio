@@ -1,13 +1,15 @@
 import { useState } from 'react'
 import { TRACKS } from '@/learn'
 import type { TrackSlug } from '@/learn'
-import { STATE_LABEL, WORK_KINDS, WORK_NAME, classState, daysUntil, formatClassDate, istToday, whenLabel, workLabel, workState } from '@/lib/attendance'
-import type { ClassRow, Mark, WorkKind, WorkRow } from '@/lib/attendance'
-import { addClass, deleteClass, editClass, getAdminState, markClass, setTopic, setWork } from '@/lib/learn.functions'
+import { STATE_LABEL, classState, daysUntil, formatClassDate, istToday, whenLabel } from '@/lib/attendance'
+import type { ClassRow, Mark } from '@/lib/attendance'
+import { addClass, deleteClass, editClass, getAdminState, markClass, setTopic } from '@/lib/learn.functions'
 import type { LearnState } from '@/lib/learn.functions'
 import { cue } from '@/lib/feedback'
+import { GymDesk } from './GymDesk'
+import { WorkDesk } from './WorkDesk'
 
-type Run = (optimistic: (s: LearnState) => LearnState, work: () => Promise<unknown>) => Promise<boolean>
+export type Run = (optimistic: (s: LearnState) => LearnState, work: () => Promise<unknown>) => Promise<boolean>
 
 const OTHER_MARKS: { mark: Mark; label: string }[] = [
   { mark: 'recording', label: 'Recording' },
@@ -60,6 +62,8 @@ export function AdminDesk({ initial, links }: { initial: LearnState; links: { ur
         ))}
       </datalist>
 
+      <GymDesk state={state} run={run} />
+
       <section aria-labelledby="due-title" className="learn-block">
         <div className="learn-block-head">
           <h2 id="due-title">Classes so far</h2>
@@ -69,7 +73,7 @@ export function AdminDesk({ initial, links }: { initial: LearnState; links: { ur
         ) : (
           <ul className="desk">
             {due.map((c) => (
-              <DeskRow key={c.id} row={c} work={state.work.filter((w) => w.classId === c.id)} now={now} run={run} />
+              <DeskRow key={c.id} row={c} now={now} run={run} />
             ))}
           </ul>
         )}
@@ -81,7 +85,7 @@ export function AdminDesk({ initial, links }: { initial: LearnState; links: { ur
         </div>
         <ul className="desk">
           {(showAll ? ahead : ahead.slice(0, 4)).map((c) => (
-            <DeskRow key={c.id} row={c} work={[]} now={now} run={run} />
+            <DeskRow key={c.id} row={c} now={now} run={run} />
           ))}
         </ul>
         {!showAll && ahead.length > 4 && (
@@ -92,14 +96,15 @@ export function AdminDesk({ initial, links }: { initial: LearnState; links: { ur
         <AddClass today={istToday(now)} run={run} />
       </section>
 
+      <WorkDesk state={state} run={run} />
+
       <Topics done={new Set(state.done)} run={run} />
     </>
   )
 }
 
-function DeskRow({ row, work, now, run }: { row: ClassRow; work: WorkRow[]; now: number; run: Run }) {
+function DeskRow({ row, now, run }: { row: ClassRow; now: number; run: Run }) {
   const [editing, setEditing] = useState(false)
-  const [open, setOpen] = useState<WorkKind | null>(null)
   const state = classState(row, now)
   const future = daysUntil(row.date, now) > 0
 
@@ -149,63 +154,9 @@ function DeskRow({ row, work, now, run }: { row: ClassRow; work: WorkRow[]; now:
         </button>
       </div>
 
-      {!future && row.status !== 'off' && (
-        <div className="desk-work" role="group" aria-label={`What I made after ${row.title}`}>
-          {WORK_KINDS.map((kind) => {
-            const s = workState(row, kind, work.find((w) => w.kind === kind), now)
-            return (
-              <button key={kind} type="button" className={`work-btn work-${s}`} aria-expanded={open === kind} onClick={() => setOpen(open === kind ? null : kind)}>
-                <b>{WORK_NAME[kind]}</b> {workLabel(kind, s)}
-              </button>
-            )
-          })}
-        </div>
-      )}
-      {open && <WorkForm key={open} row={row} kind={open} item={work.find((w) => w.kind === open)} run={run} close={() => setOpen(null)} />}
-
       {state === 'missed' && !row.status && <p className="desk-note">{STATE_LABEL.missed} automatically, because it wasn’t ticked in time.</p>}
       {editing && <EditClass row={row} run={run} close={() => setEditing(false)} />}
     </li>
-  )
-}
-
-function WorkForm({ row, kind, item, run, close }: { row: ClassRow; kind: WorkKind; item?: WorkRow; run: Run; close: () => void }) {
-  const [url, setUrl] = useState(item?.url ?? '')
-  const save = (next: WorkRow['state'] | null) => {
-    cue(next ? 'toggle' : 'toggleOff')
-    const link = next === 'done' ? url.trim() : ''
-    void run(
-      (s) => {
-        const rest = s.work.filter((w) => !(w.classId === row.id && w.kind === kind))
-        return { ...s, work: next ? [...rest, { classId: row.id, kind, state: next, url: link || null }] : rest }
-      },
-      () => setWork({ data: { id: row.id, kind, state: next, url: link } }),
-    ).then((ok) => ok && close())
-  }
-  return (
-    <form
-      className="desk-form"
-      onSubmit={(e) => {
-        e.preventDefault()
-        save('done')
-      }}
-    >
-      <label className="desk-link">
-        Link to the {WORK_NAME[kind].toLowerCase()}, if there is one
-        <input value={url} list="own-posts" placeholder="https:// or pick one of your posts" onChange={(e) => setUrl(e.target.value)} />
-      </label>
-      <button type="submit" className="btn btn-solid">
-        Mark as done
-      </button>
-      <button type="button" className="btn" onClick={() => save('none')}>
-        {workLabel(kind, 'none')}
-      </button>
-      {item && (
-        <button type="button" className="btn" onClick={() => save(null)}>
-          Clear
-        </button>
-      )}
-    </form>
   )
 }
 
