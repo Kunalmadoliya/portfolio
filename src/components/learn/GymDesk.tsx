@@ -68,7 +68,7 @@ export function GymDesk({ state, run }: { state: LearnState; run: Run }) {
               </div>
             )}
             <p className="learn-rule">
-              Counting starts from the first day you mark. After that, a day you don’t mark by the next night shows as missed, so mark your rest days too.
+              Click a day, then mark it. Click the same button again to clear it. From 28 Dec on, once you’ve started, a day you don’t mark by the next night shows as missed, so mark rest days too.
             </p>
             <form
               className="desk-form"

@@ -61,6 +61,13 @@ describe('gym', () => {
     expect(gymState('2027-01-01', [day('2027-01-10')], now)).toBe('none')
     expect(gymStats([], now)).toEqual({ streak: 0, week: 0, month: 0, total: 0 })
   })
+  it('never fills in misses for days before the tracker existed', () => {
+    const night = at('2026-12-28T21:00:00+05:30')
+    const days = [day('2026-12-19', 'missed')]
+    expect(gymState('2026-12-19', days, night)).toBe('missed')
+    for (const d of ['2026-12-18', '2026-12-20', '2026-12-26', '2026-12-27', '2026-12-28']) expect(gymState(d, days, night)).toBe('none')
+    expect(gymStats([day('2026-12-20'), day('2026-12-24'), day('2026-12-28')], night).streak).toBe(1)
+  })
   it('gives one extra day to mark, then shows a miss', () => {
     const days = [day('2027-01-10')]
     expect(gymState('2027-01-11', days, now)).toBe('missed')

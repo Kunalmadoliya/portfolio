@@ -12,8 +12,10 @@ export const GYM_LABEL: Record<GymState, string> = {
   missed: 'Missed',
   pending: 'Not marked yet',
   upcoming: 'Coming up',
-  none: 'Before I started',
+  none: 'Not marked',
 }
+
+export const GYM_SINCE = '2026-12-28'
 
 const DAY = 86_400_000
 
@@ -22,7 +24,7 @@ export function addDays(date: string, n: number) {
 }
 
 export function gymStart(days: GymDay[]) {
-  return days.reduce<string | null>((first, d) => (!first || d.date < first ? d.date : first), null)
+  return days.reduce<string | null>((first, d) => (d.date >= GYM_SINCE && (!first || d.date < first) ? d.date : first), null)
 }
 
 export function gymState(date: string, days: GymDay[], now: number): GymState {
@@ -41,11 +43,11 @@ export function gymStats(days: GymDay[], now: number) {
   const monday = addDays(today, -weekday)
   const count = (from: string) => days.filter((d) => d.status === 'done' && d.date >= from && d.date <= today).length
   let streak = 0
-  const start = gymStart(days)
-  for (let d = start ?? addDays(today, 1); d <= today; d = addDays(d, 1)) {
+  const first = days.reduce((a, d) => (d.date < a ? d.date : a), addDays(today, 1))
+  for (let d = first; d <= today; d = addDays(d, 1)) {
     const state = gymState(d, days, now)
     if (state === 'done') streak++
-    else if (state === 'missed') streak = 0
+    else if (state === 'missed' || state === 'none') streak = 0
   }
   return { streak, week: count(monday), month: count(`${today.slice(0, 7)}-01`), total: count('0000-01-01') }
 }
