@@ -16,6 +16,7 @@ export type ArticleSummary = {
   readingMinutes: number
   reactions: number | null
   comments: number
+  views: number | null
   tags: string[]
 }
 
@@ -67,5 +68,6 @@ export const getArticle = createServerFn({ method: 'GET' })
     }
     const all = await loadAllArticles().catch(() => [] as ArticleSummary[])
     const more = all.filter((a) => a.slug !== slug).slice(0, 3)
-    return { article, more }
+    const views = all.find((a) => a.slug === slug)?.views ?? null
+    return { article: { ...article, views }, more }
   })

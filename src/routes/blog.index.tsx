@@ -6,6 +6,8 @@ import { getBlogData } from '@/lib/data'
 import type { ArticleSummary } from '@/lib/data'
 import { PERSON_ID, SITE_URL, absolute, pageMeta, personSchema, ldScript } from '@/lib/site'
 import { cue } from '@/lib/feedback'
+import { formatViews } from '@/lib/views'
+import { coverSet } from '@/lib/utils'
 
 const PER_PAGE = 9
 
@@ -306,10 +308,7 @@ function BlogPage() {
   )
 }
 
-function coverSizes(cover: string) {
-  if (!cover.includes('width=1000,height=420')) return undefined
-  return [500, 750, 1000].map((w) => `${cover.replace('width=1000,height=420', `width=${w},height=${w * 0.42}`)} ${w}w`).join(', ')
-}
+const LEAD_SIZES = '(max-width: 820px) 92vw, 40rem'
 
 function PostCard({ article: a, first }: { article: ArticleSummary; first: boolean }) {
   const day = new Date(a.publishedAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata' })
@@ -317,7 +316,7 @@ function PostCard({ article: a, first }: { article: ArticleSummary; first: boole
     <Link to="/blog/$slug" params={{ slug: a.slug }} className="post-card-link" data-hover>
       <span className="post-card-cover" aria-hidden="true">
         {a.cover ? (
-          <img src={a.cover} srcSet={coverSizes(a.cover)} sizes={first ? '(max-width: 820px) 92vw, 40rem' : '(max-width: 640px) 14rem, 34rem'} alt="" loading={first ? 'eager' : 'lazy'} fetchPriority={first ? 'high' : 'auto'} decoding="async" width={1000} height={420} />
+          <img src={a.cover} srcSet={coverSet(a.cover)} sizes={first ? LEAD_SIZES : '(max-width: 640px) 14rem, 34rem'} alt="" loading={first ? 'eager' : 'lazy'} fetchPriority={first ? 'high' : 'auto'} decoding="async" width={1000} height={420} />
         ) : (
           <span className="post-card-blank">{a.tags[0] ?? 'blog'}</span>
         )}
@@ -327,6 +326,7 @@ function PostCard({ article: a, first }: { article: ArticleSummary; first: boole
         <span className="post-card-desc">{a.description}</span>
         <span className="post-card-meta">
           <time dateTime={a.publishedAt}>{day}</time>, {a.readingMinutes} min read
+          {a.views !== null && `, ${formatViews(a.views)}`}
         </span>
       </span>
     </Link>

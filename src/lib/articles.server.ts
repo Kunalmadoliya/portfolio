@@ -3,25 +3,13 @@ import { PROFILE } from '@/content'
 import { getDb, hasDb } from '@/db/client.server'
 import { posts } from '@/db/schema'
 import { readingMinutes } from '@/lib/blocks'
+import { cached } from '@/lib/cache.server'
 import { SITE_URL } from '@/lib/site'
 import { renderBody } from '@/lib/markdown'
 import type { Article, ArticleSummary, Stats } from '@/lib/data'
 import { cleanDevtoHtml } from '@/lib/devtoEmbeds'
-
-const cache = new Map<string, { at: number; value: unknown }>()
-
-async function cached<T>(key: string, ttlMs: number, load: () => Promise<T>): Promise<T> {
-  const hit = cache.get(key)
-  if (hit && Date.now() - hit.at < ttlMs) return hit.value as T
-  try {
-    const value = await load()
-    cache.set(key, { at: Date.now(), value })
-    return value
-  } catch (err) {
-    if (hit) return hit.value as T
-    throw err
-  }
-}
+import { blogPage, publicViews } from '@/lib/views'
+import { loadViewCounts } from '@/lib/views.server'
 
 async function getJson<T>(url: string): Promise<T> {
   const res = await fetch(url, {
@@ -69,6 +57,7 @@ function toSummary(a: DevtoArticle): ArticleSummary {
     readingMinutes: a.reading_time_minutes,
     reactions: a.public_reactions_count,
     comments: a.comments_count,
+    views: null,
     tags: Array.isArray(a.tag_list)
       ? a.tag_list
       : a.tag_list.split(',').map((t) => t.trim()).filter(Boolean),
@@ -94,6 +83,7 @@ function fromOwn(p: OwnRow): ArticleSummary {
     readingMinutes: readingMinutes(p.body),
     reactions: null,
     comments: 0,
+    views: null,
     tags: p.tags,
   }
 }
@@ -120,14 +110,14 @@ export async function loadOwnPost(slug: string): Promise<Article | null> {
 }
 
 export async function loadAllArticles() {
-  const [own, devto] = await Promise.allSettled([loadOwnPosts(), loadArticles()])
+  const [[own, devto], counts] = await Promise.all([Promise.allSettled([loadOwnPosts(), loadArticles()]), loadViewCounts()])
   if (own.status === 'rejected') console.error('Own posts could not be loaded', own.reason)
   if (devto.status === 'rejected' && (own.status === 'rejected' || !own.value.length)) throw devto.reason
   const mine = own.status === 'fulfilled' ? own.value : []
   const rest = devto.status === 'fulfilled' ? devto.value : []
   const taken = new Set(mine.flatMap((p) => [p.slug, p.url]))
   return [...mine, ...rest.filter((a) => !taken.has(a.slug) && !taken.has(a.canonical))]
-    .map(({ canonical: _, ...a }: ArticleSummary & { canonical?: string }): ArticleSummary => a)
+    .map(({ canonical: _, ...a }: ArticleSummary & { canonical?: string }): ArticleSummary => ({ ...a, views: publicViews(counts[blogPage(a.slug)]) }))
     .sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt))
 }
 

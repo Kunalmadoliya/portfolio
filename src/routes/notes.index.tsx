@@ -1,4 +1,6 @@
 import { Link, createFileRoute } from '@tanstack/react-router'
+import { formatViews } from '@/lib/views'
+import { getNoteViews } from '@/lib/views.functions'
 import { NOTES_FOLDER, NOTE_TOPICS } from '@/notes'
 import { PERSON_ID, SITE_URL, ldScript, pageMeta, personSchema } from '@/lib/site'
 
@@ -7,6 +9,8 @@ const DESCRIPTION =
   'Free handwritten notes in plain English: generative AI and RAG, system design, Docker, JavaScript, HTML interview questions, SQL and DSA.'
 
 export const Route = createFileRoute('/notes/')({
+  loader: async () => ({ views: await getNoteViews().catch((): Record<string, number | null> => ({})) }),
+  staleTime: 5 * 60_000,
   head: () => {
     const base = pageMeta({ title: TITLE, description: DESCRIPTION, path: '/notes' })
     return {
@@ -67,6 +71,7 @@ export const Route = createFileRoute('/notes/')({
 })
 
 function NotesPage() {
+  const { views } = Route.useLoaderData()
   return (
     <main id="main" className="blog wrap">
       <nav aria-label="Breadcrumb" className="crumbs">
@@ -99,11 +104,14 @@ function NotesPage() {
       </header>
 
       <ol className="topics">
-        {NOTE_TOPICS.map((t) => (
+        {NOTE_TOPICS.map((t) => {
+          const seen = views[t.slug] ?? null
+          return (
           <li key={t.slug} id={t.slug} className="topic">
             <div className="topic-when">
               <span>{t.when}</span>
               <span>{t.size}</span>
+              {seen !== null && <span>{formatViews(seen)}</span>}
             </div>
             <div className="topic-main">
               <h2 className="topic-name">
@@ -129,7 +137,8 @@ function NotesPage() {
               </a>
             </div>
           </li>
-        ))}
+          )
+        })}
       </ol>
     </main>
   )

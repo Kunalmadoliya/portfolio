@@ -8,7 +8,12 @@ import { getArticle } from '@/lib/data'
 import { PROFILE } from '@/content'
 import { notesForTags } from '@/notes'
 import { ShareLinks } from '@/components/site/ShareLinks'
+import { useReadView } from '@/components/useReadView'
+import { coverSet } from '@/lib/utils'
+import { blogPage, formatViews } from '@/lib/views'
 import { PERSON_ID, SITE_URL, absolute, pageMeta, personSchema, ldScript } from '@/lib/site'
+
+const HERO_SIZES = '(max-width: 820px) 92vw, 48rem'
 
 export const Route = createFileRoute('/blog/$slug')({
   loader: async ({ params }) => {
@@ -104,6 +109,7 @@ function ArticlePage() {
   const { scrollYProgress } = useScroll()
   const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 30 })
   const proseRef = useRef<HTMLDivElement>(null)
+  useReadView(blogPage(a.slug))
 
   return (
     <main id="main" className="blog wrap">
@@ -138,6 +144,7 @@ function ArticlePage() {
               <span>
                 <time dateTime={a.publishedAt}>{a.date}</time>, {a.readingMinutes} min read
                 {a.reactions !== null && `, ${a.reactions} reactions`}
+                {a.views !== null && `, ${formatViews(a.views)}`}
               </span>
             </p>
             {quizSize > 0 && (
@@ -149,7 +156,7 @@ function ArticlePage() {
         </header>
 
         {a.cover && (
-          <img className="post-hero" src={a.cover} alt="" width={1000} height={420} fetchPriority="high" />
+          <img className="post-hero" src={a.cover} srcSet={coverSet(a.cover)} sizes={HERO_SIZES} alt="" width={1000} height={420} fetchPriority="high" />
         )}
 
         <PostBody key={a.slug} postId={String(a.id)} segments={a.segments} title={a.title} url={`${SITE_URL}/blog/${a.slug}`} proseRef={proseRef} />
@@ -225,6 +232,7 @@ function ArticlePage() {
                 </Link>
                 <span className="article-meta">
                     {m.date}, {m.readingMinutes} min read
+                    {m.views !== null && `, ${formatViews(m.views)}`}
                 </span>
               </li>
             ))}

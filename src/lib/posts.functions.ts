@@ -1,5 +1,5 @@
 import { createServerFn } from '@tanstack/react-start'
-import { getCookie, getRequest, setCookie, setResponseHeader } from '@tanstack/react-start/server'
+import { getRequest, setResponseHeader } from '@tanstack/react-start/server'
 import { and, count, desc, eq, inArray, ne } from 'drizzle-orm'
 import { z } from 'zod'
 import { getDb } from '@/db/client.server'
@@ -8,6 +8,7 @@ import { requireAdmin, requireSameOrigin } from '@/lib/admin.server'
 import { authConfigured, isAdmin } from '@/lib/auth.server'
 import { parseBody, withBlockIds } from '@/lib/blocks'
 import { loadArticles } from '@/lib/articles.server'
+import { ensureVoter, readVoter } from '@/lib/voter.server'
 
 export type PostRow = {
   id: string
@@ -159,8 +160,6 @@ export const deletePost = createServerFn({ method: 'POST' })
 export type BlockResult = { mine: string; counts: Record<string, number> }
 export type Results = Record<string, BlockResult>
 
-const VOTER = 'km_voter'
-
 async function resultsFor(postId: string, voter: string): Promise<Results> {
   const db = await getDb()
   const mine = await db
@@ -187,11 +186,6 @@ async function resultsFor(postId: string, voter: string): Promise<Results> {
   return out
 }
 
-function readVoter() {
-  const value = getCookie(VOTER)
-  return value && z.uuid().safeParse(value).success ? value : null
-}
-
 export const getResults = createServerFn({ method: 'GET' })
   .validator(check(id))
   .handler(async ({ data }) => {
@@ -214,17 +208,7 @@ export const sendAnswer = createServerFn({ method: 'POST' })
     const block = post && parseBody(post.body).parts.find((p) => p.type !== 'md' && p.id === data.blockId)
     if (!block || block.type === 'md' || !block.options.includes(data.choice)) throw new Error('That option isn’t there any more')
 
-    let voter = readVoter()
-    if (!voter) {
-      voter = crypto.randomUUID()
-      setCookie(VOTER, voter, {
-        httpOnly: true,
-        sameSite: 'lax',
-        secure: !import.meta.env.DEV,
-        path: '/',
-        maxAge: 60 * 60 * 24 * 365,
-      })
-    }
+    const voter = ensureVoter()
     await db.insert(answers).values({ ...data, voter }).onConflictDoNothing()
     return resultsFor(data.postId, voter)
   })

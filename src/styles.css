@@ -1281,6 +1281,8 @@ html.js .hero-foot:not(.in) { opacity: 0; transform: translateY(6px); animation:
 .admin-error { color: var(--miss); font-weight: 500; }
 .admin-error:empty { margin: 0; }
 .desk { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+.learn-rule + .desk { margin-top: 1rem; }
+.desk-views { font-size: 1.35rem; font-weight: 650; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
 .desk-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.85rem 1.5rem; padding: 1.1rem 0; border-bottom: 1px solid var(--rule); }
 .desk-id { flex: 1 1 16rem; display: grid; gap: 0.15rem; min-width: 0; }
 .desk-title { font-size: var(--t-md); font-weight: 600; letter-spacing: -0.015em; overflow-wrap: anywhere; }
@@ -1652,6 +1654,7 @@ button.step:active { scale: 0.94; }
   .flow-dot { width: 1.85rem; height: 1.85rem; border-width: 2px; font-size: 0.78rem; }
   .flow-line { height: 1.25rem; top: 0.3rem; }
   .byline { flex-wrap: wrap; }
+  .byline p { flex: 1; min-width: 0; }
   .byline-quiz { margin-left: 0; width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -1872,7 +1875,9 @@ a.made-title:hover { color: var(--signal); }
   .trail-window { overflow: hidden; padding-top: 1.25rem; }
   .trail-window .trail { margin-top: 0; }
   .section .trail-window { margin-inline: -0.3rem; }
-  .trail-window.is-short { aspect-ratio: 5.5 / 3.5; box-sizing: border-box; mask-image: linear-gradient(#000 72%, transparent); }
+  .trail-window.is-short { aspect-ratio: 5.5 / 3.5; box-sizing: border-box; position: relative; }
+  .trail-window.is-short::after { content: ""; position: absolute; inset: 72% 0 0; z-index: 3; background: linear-gradient(transparent, var(--paper)); pointer-events: none; }
+  .is-short .trail-far { display: none; }
   .trail-window.is-short .trail { margin-top: calc(var(--trail-from) * -23.636%); }
   .trail-more { display: flex; justify-content: center; width: 100%; margin-top: 0.5rem; }
 
@@ -1943,7 +1948,7 @@ a.made-title:hover { color: var(--signal); }
 
   .journey-head { padding: 2.75rem 0 0; }
   .journey-lede { margin-top: 0.9rem; font-size: 1.05rem; }
-  .journey-block { padding-top: 2.75rem; }
+  .journey-block { padding-top: 2.75rem; content-visibility: auto; contain-intrinsic-size: auto 420px; }
   .journey-block h2 { font-size: 1.6rem; }
   .journey-note { margin: 0.4rem 0 1.1rem; font-size: 0.95rem; }
   .journey-block h2 + .subjects { margin-top: 1.25rem; }
@@ -1955,6 +1960,7 @@ a.made-title:hover { color: var(--signal); }
   .author { grid-template-columns: 4.5rem minmax(0, 1fr); gap: 0.9rem; }
   .author-photo { width: 4.5rem; }
   .posts { display: block; }
+  .posts .post-card:nth-child(n + 4) { content-visibility: auto; contain-intrinsic-size: auto 118px; }
   .post-lead-card { margin-bottom: 1rem; }
   .post-lead-card .post-card-title { font-size: 1.4rem; line-height: 1.2; }
   .post-card-desc { font-size: 0.93rem; }

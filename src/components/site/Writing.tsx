@@ -2,6 +2,7 @@ import { Link } from '@tanstack/react-router'
 import { SocialTile } from './SocialIcon'
 import { PROFILE } from '@/content'
 import { coverAt } from '@/lib/utils'
+import { formatViews } from '@/lib/views'
 import type { ArticleSummary } from '@/lib/data'
 
 export function Writing({ articles }: { articles: ArticleSummary[] }) {
@@ -36,6 +37,7 @@ export function Writing({ articles }: { articles: ArticleSummary[] }) {
                   {a.cover && <img className="article-thumb" src={coverAt(a.cover, 500)} alt="" loading="lazy" decoding="async" width={500} height={210} />}
                   <span className="article-meta">
                       {a.date}, {a.readingMinutes} min read
+                      {a.views !== null && `, ${formatViews(a.views)}`}
                   </span>
                 </li>
               ))}

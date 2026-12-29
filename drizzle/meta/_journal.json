@@ -36,6 +36,13 @@
       "when": 1798472097202,
       "tag": "0004_gym",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1798523601247,
+      "tag": "0005_views",
+      "breakpoints": true
     }
   ]
 }

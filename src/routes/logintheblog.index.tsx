@@ -2,9 +2,12 @@ import { useState } from 'react'
 import { createFileRoute, redirect, useRouter } from '@tanstack/react-router'
 import { AdminDesk } from '@/components/learn/AdminDesk'
 import { PostList } from '@/components/blog/PostList'
+import { ViewsDesk } from '@/components/blog/ViewsDesk'
 import { authClient } from '@/lib/auth-client'
 import { getAdminState } from '@/lib/learn.functions'
+import { getBlogData } from '@/lib/data'
 import { listPosts } from '@/lib/posts.functions'
+import { getViewReport } from '@/lib/views.functions'
 
 export const Route = createFileRoute('/logintheblog/')({
   validateSearch: (s: Record<string, unknown>): { error?: string } => ({
@@ -15,8 +18,15 @@ export const Route = createFileRoute('/logintheblog/')({
   },
   loader: async () => {
     const admin = await getAdminState()
-    const posts = admin.access === 'admin' ? await listPosts().catch(() => null) : null
-    return { ...admin, posts }
+    if (admin.access !== 'admin') return { ...admin, posts: null, report: null, titles: {} as Record<string, string> }
+    const [posts, report, titles] = await Promise.all([
+      listPosts().catch(() => null),
+      getViewReport().catch(() => null),
+      getBlogData()
+        .then(({ articles }): Record<string, string> => Object.fromEntries(articles.map((a) => [a.slug, a.title])))
+        .catch((): Record<string, string> => ({})),
+    ])
+    return { ...admin, posts, report, titles }
   },
   gcTime: 0,
   head: () => ({ meta: [{ title: 'Sign in | Kunal Madoliya' }, { name: 'robots', content: 'noindex, nofollow' }] }),
@@ -44,6 +54,7 @@ function AdminPage() {
           </button>
         </header>
         <PostList posts={data.posts} />
+        <ViewsDesk report={data.report} titles={data.titles} />
         <AdminDesk
           initial={data.state}
           links={(data.posts ?? []).filter((p) => p.status === 'published').map((p) => ({ url: `/blog/${p.slug}`, title: p.title }))}

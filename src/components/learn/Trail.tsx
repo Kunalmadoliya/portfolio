@@ -138,6 +138,9 @@ export function Trail({
             return (
               <li
                 key={stop.id}
+                className={
+                  i < from * 5 || i >= (from + 3) * 5 ? 'trail-far' : undefined
+                }
                 style={
                   {
                     '--xw': percent(a.x, wide.width),

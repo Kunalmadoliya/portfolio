@@ -148,6 +148,16 @@ export const images = pgTable('images', {
   createdAt: at('created_at').notNull().defaultNow(),
 })
 
+export const views = pgTable(
+  'views',
+  {
+    page: text('page').notNull(),
+    visitor: text('visitor').notNull(),
+    viewedAt: at('viewed_at').notNull().defaultNow(),
+  },
+  (t) => [primaryKey({ columns: [t.page, t.visitor] })],
+)
+
 export const answers = pgTable(
   'answers',
   {

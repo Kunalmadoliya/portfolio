@@ -1,6 +1,9 @@
 import { Link, createFileRoute, notFound } from '@tanstack/react-router'
 import { getBlogData } from '@/lib/data'
 import { NOTE_TOPICS, articleMatchesTopic, topicBySlug } from '@/notes'
+import { useReadView } from '@/components/useReadView'
+import { formatViews, notesPage } from '@/lib/views'
+import { getNoteViews } from '@/lib/views.functions'
 import { ShareLinks } from '@/components/site/ShareLinks'
 import { PERSON_ID, SITE_URL, ldScript, pageMeta, personSchema } from '@/lib/site'
 
@@ -8,9 +11,12 @@ export const Route = createFileRoute('/notes/$topic')({
   loader: async ({ params }) => {
     const topic = topicBySlug(params.topic)
     if (!topic) throw notFound()
-    const { articles } = await getBlogData().catch(() => ({ articles: [] as never[] }))
+    const [{ articles }, views] = await Promise.all([
+      getBlogData().catch(() => ({ articles: [] as never[] })),
+      getNoteViews().catch((): Record<string, number | null> => ({})),
+    ])
     const related = articles.filter((a) => articleMatchesTopic(a.tags, topic.slug)).slice(0, 4)
-    return { slug: topic.slug, related }
+    return { slug: topic.slug, related, views: views[topic.slug] ?? null }
   },
   staleTime: 10 * 60_000,
   head: ({ params }) => {
@@ -72,7 +78,8 @@ export const Route = createFileRoute('/notes/$topic')({
 })
 
 function TopicPage() {
-  const { slug, related } = Route.useLoaderData()
+  const { slug, related, views } = Route.useLoaderData()
+  useReadView(notesPage(slug))
   const t = topicBySlug(slug)!
   const i = NOTE_TOPICS.findIndex((x) => x.slug === slug)
   const others = NOTE_TOPICS.filter((x) => x.slug !== slug)
@@ -98,6 +105,7 @@ function TopicPage() {
           <span>{t.when}</span>
           <span>{t.size}</span>
           <span>Handwritten</span>
+          {views !== null && <span>{formatViews(views)}</span>}
         </p>
         <h1 className="post-h1">{t.name} notes</h1>
         <p className="post-lead">{t.seo.intro}</p>
@@ -136,6 +144,7 @@ function TopicPage() {
                   </Link>
                   <span className="article-meta">
                       {a.date}, {a.readingMinutes} min read
+                      {a.views !== null && `, ${formatViews(a.views)}`}
                   </span>
                 </li>
               ))}
