@@ -32,7 +32,7 @@ export function Experience() {
                   e.org
                 )}
               </p>
-              <p className="event-note">{e.note}</p>
+              <p className={e.note.includes('See it above') ? 'event-note wide-only' : 'event-note'}>{e.note}</p>
             </div>
           </li>
         ))}

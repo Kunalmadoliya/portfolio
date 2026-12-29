@@ -1,5 +1,6 @@
 import { Link } from '@tanstack/react-router'
 import { PROFILE } from '@/content'
+import { PixelFigure } from '@/components/learn/PixelMe'
 import { ShareLinks } from './ShareLinks'
 
 export function Footer() {
@@ -7,7 +8,7 @@ export function Footer() {
     <footer className="wrap footer">
       <div className="footer-main">
         <span>© {new Date().getFullYear()} Kunal Madoliya, AI engineer in New Delhi, India.</span>
-        <ShareLinks label="Share this page" />
+        <ShareLinks label="Share" />
       </div>
       <nav aria-label="Footer" className="footer-links">
         <Link to="/work" data-hover>
@@ -26,6 +27,7 @@ export function Footer() {
           Resume
         </a>
       </nav>
+      <PixelFigure />
     </footer>
   )
 }

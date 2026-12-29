@@ -39,7 +39,7 @@ export function Learning({ initial }: { initial: LearnState }) {
       {gymReady && (
         <>
           <h3 className="sub-title">Getting fit too</h3>
-          <Gym days={gym} goal={gymGoal} now={now} />
+          <Gym days={gym} goal={gymGoal} now={now} brief />
         </>
       )}
 

@@ -43,6 +43,18 @@ export function Work() {
         ))}
       </ul>
 
+      <ul className="project-grid">
+        {PROJECTS.slice(0, PER_PAGE).map((p) => (
+          <li key={p.slug}>
+            <Link to="/work/$slug" params={{ slug: p.slug }}>
+              <img src={p.preview} alt="" loading="lazy" decoding="async" width={800} height={500} />
+              <span className="grid-name">{p.name}</span>
+              <span className="grid-note">{p.summary}</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+
       <nav className="pager" aria-label="Project pages">
         <button type="button" className="btn" disabled={page === 1} onClick={() => goTo(page - 1)} data-cue="none" data-hover>
           Previous
@@ -63,7 +75,7 @@ export function Work() {
       </nav>
       <p className="all-projects">
         <Link to="/work" className="more" data-hover>
-          See all projects on one page
+          See all {PROJECTS.length} projects
         </Link>
       </p>
     </section>

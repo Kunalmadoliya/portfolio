@@ -12,7 +12,7 @@ const COLORS: Record<string, string> = {
   T: '#c9bea5',
   p: '#3b4af0',
   P: '#2733a8',
-  d: '#4a544d',
+  d: 'var(--px-iron, #4a544d)',
   m: '#c3cbc4',
 }
 
@@ -125,7 +125,7 @@ const HAIRDO = paint(HAIR, 0, -2)
 const UP = [...paint(DUMBBELL, -7, 9), ...paint(ARM_UP, -5, 9)]
 const DOWN = [...paint(DUMBBELL, -4, 29), ...paint(ARM_DOWN, -3, 18)]
 
-const Pixels = ({ of }: { of: [string, string][] }) => of.map(([c, d], i) => <path key={i} d={d} fill={COLORS[c]} />)
+const Pixels = ({ of }: { of: [string, string][] }) => of.map(([c, d], i) => <path key={i} d={d} style={{ fill: COLORS[c] }} />)
 
 function Arms({ flip }: { flip?: boolean }) {
   return (
@@ -140,16 +140,30 @@ function Arms({ flip }: { flip?: boolean }) {
   )
 }
 
+function Figure() {
+  return (
+    <g shapeRendering="crispEdges">
+      <Pixels of={BODY} />
+      <Pixels of={HAIRDO} />
+      <Arms />
+      <Arms flip />
+    </g>
+  )
+}
+
+export function PixelFigure() {
+  return (
+    <svg className="footer-me" viewBox="-8 -3 48 41" aria-hidden="true">
+      <Figure />
+    </svg>
+  )
+}
+
 export function PixelMe({ x, y, size }: { x: number; y: number; size: number }) {
   return (
     <g transform={`translate(${(x - 16 * size).toFixed(1)} ${(y - 37 * size).toFixed(1)}) scale(${size})`}>
       <ellipse cx="16" cy="37" rx="13" ry="3.2" className="pixel-shadow" />
-      <g shapeRendering="crispEdges">
-        <Pixels of={BODY} />
-        <Pixels of={HAIRDO} />
-        <Arms />
-        <Arms flip />
-      </g>
+      <Figure />
     </g>
   )
 }

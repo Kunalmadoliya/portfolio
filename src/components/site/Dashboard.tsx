@@ -51,7 +51,6 @@ function figures(...items: Array<Figure | false | null | undefined | 0 | ''>): F
 export function Dashboard({ stats }: { stats: Stats }) {
   const gh = stats.github
   const dv = stats.devto
-  const reduce = useReducedMotion()
   const graphRef = useRef<HTMLDivElement>(null)
   const showLatest = () => {
     const el = graphRef.current
@@ -128,7 +127,7 @@ export function Dashboard({ stats }: { stats: Stats }) {
 
       <m.ul
         className="platforms"
-        initial={reduce ? false : 'hidden'}
+        initial="hidden"
         whileInView="shown"
         viewport={{ once: true, margin: '-60px' }}
         variants={{ shown: { transition: { staggerChildren: 0.09 } } }}

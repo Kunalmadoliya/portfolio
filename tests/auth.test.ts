@@ -57,7 +57,7 @@ describe('admin sign-in', () => {
   it('turns away every other GitHub account', async () => {
     const { isAdmin } = await import('@/lib/auth.server')
     const res = await signIn(42)
-    expect(res.headers.get('location')).toContain('error=')
+    expect(res.headers.get('location')).toContain('/logintheblog?error=unable_to_get_user_info')
     expect(await db.select().from(schema.user)).toHaveLength(0)
     expect(await isAdmin(new Headers({ cookie: jar(res) }))).toBe(false)
   })

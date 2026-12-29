@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react'
-import { m, useReducedMotion } from 'framer-motion'
+import { m } from 'framer-motion'
 import { PixelMe } from './PixelMe'
 
 const U = 30
@@ -48,12 +48,12 @@ const BAR = { y: 2.6, z: 3.15 }
 const PLATE = 0.24
 
 function Plate({ i, side }: { i: number; side: -1 | 1 }) {
-  const reduce = useReducedMotion()
   const x = side > 0 ? 8.35 + i * PLATE : 3.4 - i * PLATE
   const [dx, dy] = flat([side * 1.6, 0, 0])
   return (
     <m.g
-      initial={reduce ? false : { opacity: 0, x: dx, y: dy }}
+      className="gym-plate"
+      initial={{ opacity: 0, x: dx, y: dy }}
       whileInView={{ opacity: 1, x: 0, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.45, delay: 0.15 + i * 0.09, ease: [0.23, 1, 0.32, 1] }}

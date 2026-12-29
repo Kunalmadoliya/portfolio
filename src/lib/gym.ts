@@ -23,6 +23,10 @@ export function addDays(date: string, n: number) {
   return new Date(Date.parse(date) + n * DAY).toISOString().slice(0, 10)
 }
 
+export function weekStart(date: string) {
+  return addDays(date, -((new Date(date).getUTCDay() + 6) % 7))
+}
+
 export function gymStart(days: GymDay[]) {
   return days.reduce<string | null>((first, d) => (d.date >= GYM_SINCE && (!first || d.date < first) ? d.date : first), null)
 }
@@ -39,8 +43,7 @@ export function gymState(date: string, days: GymDay[], now: number): GymState {
 
 export function gymStats(days: GymDay[], now: number) {
   const today = istToday(now)
-  const weekday = (new Date(today).getUTCDay() + 6) % 7
-  const monday = addDays(today, -weekday)
+  const monday = weekStart(today)
   const count = (from: string) => days.filter((d) => d.status === 'done' && d.date >= from && d.date <= today).length
   let streak = 0
   const first = days.reduce((a, d) => (d.date < a ? d.date : a), addDays(today, 1))

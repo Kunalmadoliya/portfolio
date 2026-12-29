@@ -72,7 +72,8 @@ export function Hero({ articleCount }: { articleCount: number }) {
 
       <div>
       <h1 id="hero-name" className="hero-name">
-        <strong>Kunal Madoliya</strong>, AI engineer building RAG apps and AI agents
+        <strong>Kunal Madoliya</strong>
+        <span className="wide-only">,</span> AI engineer building RAG apps and AI agents
       </h1>
       <p id="hero-answer" className={`answer${live ? ' live' : ''}`}>
         <span className="sr-only">{ANSWER.map((p) => (typeof p === 'string' ? p : '')).join('')}</span>

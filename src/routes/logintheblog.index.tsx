@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { createFileRoute, useRouter } from '@tanstack/react-router'
+import { createFileRoute, redirect, useRouter } from '@tanstack/react-router'
 import { AdminDesk } from '@/components/learn/AdminDesk'
 import { PostList } from '@/components/blog/PostList'
 import { authClient } from '@/lib/auth-client'
@@ -10,6 +10,9 @@ export const Route = createFileRoute('/logintheblog/')({
   validateSearch: (s: Record<string, unknown>): { error?: string } => ({
     error: typeof s.error === 'string' ? s.error : undefined,
   }),
+  beforeLoad: ({ search }) => {
+    if (search.error === 'unable_to_get_user_info') throw redirect({ to: '/' })
+  },
   loader: async () => {
     const admin = await getAdminState()
     const posts = admin.access === 'admin' ? await listPosts().catch(() => null) : null

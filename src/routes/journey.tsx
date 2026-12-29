@@ -65,6 +65,7 @@ function JourneyPage() {
   const road = known ? classes : plannedClasses()
   const { stops, here } = journeyStops(road, now)
   const [picked, setPicked] = useState<string | null>(null)
+  const [whole, setWhole] = useState(false)
   const detail = useRef<HTMLDivElement>(null)
   const stop = stops.find((s) => s.id === picked) ?? stops[here]
   const pick = (id: string) => {
@@ -99,7 +100,16 @@ function JourneyPage() {
           known={known}
           selected={stop.id}
           onSelect={pick}
+          short={!whole}
         />
+        <button
+          type="button"
+          className="btn trail-more"
+          aria-expanded={whole}
+          onClick={() => setWhole(!whole)}
+        >
+          {whole ? 'Show less' : `Show all ${count} classes`}
+        </button>
         <div ref={detail} className="stop-spot">
           <StopDetail stop={stop} work={work} now={now} known={known} />
         </div>

@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { daysUntil, formatClassDate, istToday } from '@/lib/attendance'
-import { GYM_LABEL, gymState, monthDays, monthName, shiftMonth } from '@/lib/gym'
+import { GYM_LABEL, addDays, gymState, monthDays, monthName, shiftMonth, weekStart } from '@/lib/gym'
 import type { GymDay } from '@/lib/gym'
 import { Dot } from './Dot'
 
@@ -13,9 +13,60 @@ export function dayText(date: string, days: GymDay[], now: number) {
   return `${GYM_LABEL[gymState(date, days, now)]}${parts.length ? `: ${parts.join(', ').toLowerCase()}` : ''}`
 }
 
+type DayProps = { date: string; days: GymDay[]; now: number; selected: string; onSelect: (date: string) => void; all?: boolean; column?: number }
+
+function Day({ date, days, now, selected, onSelect, all, column }: DayProps) {
+  const state = gymState(date, days, now)
+  const label = `${formatClassDate(date)}: ${dayText(date, days, now)}`
+  const open = all ? daysUntil(date, now) <= 0 : state !== 'none' && state !== 'upcoming'
+  const inside = (
+    <>
+      <span className="gymcal-n" aria-hidden="true">
+        {Number(date.slice(8))}
+      </span>
+      {state === 'none' || state === 'upcoming' ? <i className="dot-blank" aria-hidden="true" /> : <Dot look={state === 'rest' ? 'none' : state} />}
+      <span className="sr-only">{label}</span>
+    </>
+  )
+  return (
+    <li style={column ? { gridColumnStart: column } : undefined} data-today={date === istToday(now) || undefined}>
+      {open ? (
+        <button type="button" className="gymcal-day" title={label} aria-pressed={selected === date} onClick={() => onSelect(date)} data-hover>
+          {inside}
+        </button>
+      ) : (
+        <span className="gymcal-day">{inside}</span>
+      )}
+    </li>
+  )
+}
+
+function Weekdays() {
+  return (
+    <div className="gymcal-week" aria-hidden="true">
+      {WEEKDAYS.map((d) => (
+        <span key={d}>{d}</span>
+      ))}
+    </div>
+  )
+}
+
+export function GymWeek(props: Omit<DayProps, 'date' | 'column'>) {
+  const monday = weekStart(istToday(props.now))
+  return (
+    <div className="gymcal gymweek">
+      <Weekdays />
+      <ol className="gymcal-days">
+        {WEEKDAYS.map((d, i) => (
+          <Day key={d} date={addDays(monday, i)} {...props} />
+        ))}
+      </ol>
+    </div>
+  )
+}
+
 export function GymCalendar({ days, now, selected, onSelect, all = false }: { days: GymDay[]; now: number; selected: string; onSelect: (date: string) => void; all?: boolean }) {
-  const today = istToday(now)
-  const thisMonth = today.slice(0, 7)
+  const thisMonth = istToday(now).slice(0, 7)
   const [month, setMonth] = useState(thisMonth)
   const last = thisMonth > LAST_MONTH ? thisMonth : LAST_MONTH
   const { blanks, days: dates } = monthDays(month)
@@ -37,37 +88,11 @@ export function GymCalendar({ days, now, selected, onSelect, all = false }: { da
           </svg>
         </button>
       </div>
-      <div className="gymcal-week" aria-hidden="true">
-        {WEEKDAYS.map((d) => (
-          <span key={d}>{d}</span>
-        ))}
-      </div>
+      <Weekdays />
       <ol className="gymcal-days">
-        {dates.map((date, i) => {
-          const state = gymState(date, days, now)
-          const label = `${formatClassDate(date)}: ${dayText(date, days, now)}`
-          const inside = (
-            <>
-              <span className="gymcal-n" aria-hidden="true">
-                {i + 1}
-              </span>
-              {state === 'none' || state === 'upcoming' ? <i className="dot-blank" aria-hidden="true" /> : <Dot look={state === 'rest' ? 'none' : state} />}
-              <span className="sr-only">{label}</span>
-            </>
-          )
-          const open = all ? daysUntil(date, now) <= 0 : state !== 'none' && state !== 'upcoming'
-          return (
-            <li key={date} style={i === 0 ? { gridColumnStart: blanks + 1 } : undefined} data-today={date === today || undefined}>
-              {open ? (
-                <button type="button" className="gymcal-day" title={label} aria-pressed={selected === date} onClick={() => onSelect(date)} data-hover>
-                  {inside}
-                </button>
-              ) : (
-                <span className="gymcal-day">{inside}</span>
-              )}
-            </li>
-          )
-        })}
+        {dates.map((date, i) => (
+          <Day key={date} date={date} days={days} now={now} selected={selected} onSelect={onSelect} all={all} column={i === 0 ? blanks + 1 : undefined} />
+        ))}
       </ol>
     </div>
   )

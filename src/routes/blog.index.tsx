@@ -262,6 +262,7 @@ function BlogPage() {
                   to="/blog"
                   search={(s: BlogSearch) => ({ ...s, page: p > 1 ? p : undefined })}
                   className="page"
+                  activeOptions={{ exact: true, includeSearch: true, explicitUndefined: true }}
                   aria-current={p === page ? 'page' : undefined}
                   aria-label={`Page ${p}`}
                   resetScroll={false}
@@ -316,7 +317,7 @@ function PostCard({ article: a, first }: { article: ArticleSummary; first: boole
     <Link to="/blog/$slug" params={{ slug: a.slug }} className="post-card-link" data-hover>
       <span className="post-card-cover" aria-hidden="true">
         {a.cover ? (
-          <img src={a.cover} srcSet={coverSizes(a.cover)} sizes={first ? '(max-width: 820px) 92vw, 40rem' : '(max-width: 640px) 92vw, 34rem'} alt="" loading={first ? 'eager' : 'lazy'} fetchPriority={first ? 'high' : 'auto'} decoding="async" width={1000} height={420} />
+          <img src={a.cover} srcSet={coverSizes(a.cover)} sizes={first ? '(max-width: 820px) 92vw, 40rem' : '(max-width: 640px) 14rem, 34rem'} alt="" loading={first ? 'eager' : 'lazy'} fetchPriority={first ? 'high' : 'auto'} decoding="async" width={1000} height={420} />
         ) : (
           <span className="post-card-blank">{a.tags[0] ?? 'blog'}</span>
         )}
