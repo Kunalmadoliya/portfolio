@@ -81,7 +81,7 @@ export function Dashboard({ stats }: { stats: Stats }) {
       short: 'Follow',
       live: false,
       figures: figures(
-        MANUAL_STATS.xFollowers != null && { value: MANUAL_STATS.xFollowers, label: 'Followers' },
+        MANUAL_STATS.xFollowers != null && { value: `${MANUAL_STATS.xFollowers}+`, label: 'Followers' },
         MANUAL_STATS.xFollowing != null && { value: MANUAL_STATS.xFollowing, label: 'Following' },
       ),
     },
@@ -107,7 +107,7 @@ export function Dashboard({ stats }: { stats: Stats }) {
       short: 'Read',
       live: !!dv,
       figures: figures(
-        dv && { value: dv.articles, label: 'Articles' },
+        dv && { value: dv.articles < 10 ? dv.articles : `${Math.floor(dv.articles / 10) * 10}+`, label: 'Articles' },
         !!MANUAL_STATS.blogViews && { value: MANUAL_STATS.blogViews, label: 'Article views' },
       ),
     },

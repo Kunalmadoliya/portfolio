@@ -16,7 +16,7 @@ export const PROFILE = {
 
 export const MANUAL_STATS = {
   blogViews: '2k+',
-  xFollowers: 266 as number | null,
+  xFollowers: 300 as number | null,
   xFollowing: 70 as number | null,
   linkedinFollowers: 442 as number | null,
   linkedinConnections: 410 as number | null,
