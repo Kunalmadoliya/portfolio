@@ -29,7 +29,7 @@ This repository is my personal website: **[kunalmadoliya.me](https://www.kunalma
 
 ## I also write
 
-I write about what I learn while building with AI, in plain English. There are 40+ articles so far, with 2k+ views.
+I write about what I learn while building with AI, in plain English. There are 40+ articles so far, with 3k+ views.
 
 - On my site: [kunalmadoliya.me/blog](https://www.kunalmadoliya.me/blog)
 - On dev.to: [dev.to/kunal_dev](https://dev.to/kunal_dev)
